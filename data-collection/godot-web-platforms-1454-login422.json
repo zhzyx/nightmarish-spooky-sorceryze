@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "request_id": "godot-web-platforms-20261118",
+  "issue_number": 1454,
+  "issue_url": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/1454",
+  "bug": 1540,
+  "authority_ref": "codex:user-screenshot-20261119-login422",
+  "source_main": "b36efb37347d46dc9f72ddfa7d25b8aaaea25000",
+  "state": "request_validation_failure_confirmed_specific_cause_unknown",
+  "new_evidence": "User screenshot explicitly shows login failed (422), superseding earlier generic invalid-key/permission characterization. Password remains masked; neither value nor length can be inferred from screenshot.",
+  "server_controls": [
+    {
+      "case": "synthetic empty key",
+      "http_status": 422,
+      "error_type": "string_too_short",
+      "location": [
+        "body",
+        "key"
+      ],
+      "min_length": 1
+    },
+    {
+      "case": "synthetic 259-character key",
+      "http_status": 422,
+      "error_type": "string_too_long",
+      "location": [
+        "body",
+        "key"
+      ],
+      "max_length": 256
+    }
+  ],
+  "native_control": {
+    "method": "Hidden isolated actual native backend; set synthetic DOM value without firing React onChange, invoke deployed enclosing login handler",
+    "http_status": 422,
+    "error_visible": true,
+    "post_error_dom_length": 0,
+    "exit_code": 0,
+    "log_sha256": "317c760f8ec28858ca80ecbe4a53efbf9b3953ed5610c4c3ec84b908b614f1ca",
+    "source_sha256": "2b07f0bbe58403c52085e47369f582b8bf2deadd7315eed5738a448bcb70098d",
+    "limitation": "Artificial stale-state simulation, not a reproduction of actual password-manager autofill or the user failure. Post-error empty field differs from screenshot; do not attribute root cause to Godot or autofill."
+  },
+  "interpretation": "Request validation precedes key lookup. Screenshot is not evidence of key expiry, revocation or role denial. The key source, actual submitted type/length and validation error remain unknown.",
+  "next_input": "Non-secret key provenance requested: Tianxuan administrator-issued personal access key or another platform credential. Never request key contents.",
+  "mutations": {
+    "product_code": false,
+    "server": false,
+    "engine_binary": false,
+    "credentials_read_or_copied": false
+  },
+  "acceptance": {
+    "1540": "open: login remains unresolved",
+    "1454": "open",
+    "1474": "open; no successful authenticated business session verified"
+  },
+  "intake_recovery": "Initial missing explicit tenant binding corrected; intermittent GitHub read failure recovered; formal intake returned same open in-progress issue on unchanged main.",
+  "kuafu_reporting": {
+    "role_received": true,
+    "assessment": "pending: repeated GitHub network failures before Diting event creation; private attempt logs retained",
+    "incident": "6a653e15a7f05b6a63eca74a9f0831057c0bcdd085dc5c023aa1c0e92f1cba6c"
+  }
+}
