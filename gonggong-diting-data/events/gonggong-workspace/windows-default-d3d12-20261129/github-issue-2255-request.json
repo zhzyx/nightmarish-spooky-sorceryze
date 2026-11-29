@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "github-issue-2255-request",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "windows-default-d3d12-20261129",
+  "kind": "request",
+  "occurred_at": "2026-11-29T07:49:14Z",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2255",
+  "agent": {
+    "id": "codex-current-operator-host",
+    "version": "not-reported-by-host",
+    "definition_sha256": "87b82d26b741a04d787155b012076b32cdf14fcbec3ff51823fe83751ce89462",
+    "origin": "github-issue-readback"
+  },
+  "payload": {
+    "issue_number": 2255,
+    "title": "Windows 默认使用 D3D12 渲染驱动",
+    "issue_body_sha256": "8f69fa43de219ddeeccddfd70376b04f115bec23f549517a4ff1dc2c3fa74fdd",
+    "issue_author": "1401213887"
+  },
+  "evidence_refs": [],
+  "sha256": "e98ed928a730ee6087b18483df56286c7e7cfa12df5a61de0a5118c663ed07b3"
+}

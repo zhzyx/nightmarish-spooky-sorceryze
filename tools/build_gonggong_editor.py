@@ -28,7 +28,7 @@ def build(root, jobs, use_mingw=False, cache_path=None, cache_limit=8):
         extra_suffix="",
         tests="yes",
         accesskit="no",
-        d3d12="no",
+        d3d12="yes",
         angle="no",
     )
     if use_mingw:
