@@ -2820,13 +2820,10 @@ void RenderingDeviceDriverD3D12::command_buffer_end(CommandBufferID p_cmd_buffer
 // D3D12 bundles cannot record compute dispatches. Submit a pre-recorded DIRECT
 // list between two parts of the original list, in the same ExecuteCommandLists call.
 void RenderingDeviceDriverD3D12::AppendUpscalingCommands(CommandBufferID stBuffer, ID3D12GraphicsCommandList *pExternal,
-		ID3D12GraphicsCommandList *pContinuation, VectorView<TextureID> arrTextures)
-{
+		ID3D12GraphicsCommandList *pContinuation, VectorView<TextureID> arrTextures) {
 	CommandBufferInfo *pBuffer = reinterpret_cast<CommandBufferInfo *>(stBuffer.id);
-	if (!barrier_capabilities.enhanced_barriers_supported)
-	{
-		for (uint32_t nIndex = 0; nIndex < arrTextures.size(); ++nIndex)
-		{
+	if (!barrier_capabilities.enhanced_barriers_supported) {
+		for (uint32_t nIndex = 0; nIndex < arrTextures.size(); ++nIndex) {
 			TextureInfo *pTexture = reinterpret_cast<TextureInfo *>(arrTextures[nIndex].id);
 			const D3D12_RESOURCE_STATES eState = nIndex + 1 == arrTextures.size() ? D3D12_RESOURCE_STATE_UNORDERED_ACCESS : D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
 			_resource_transition_batch(pBuffer, pTexture, 0, 1, eState);
@@ -2835,8 +2832,7 @@ void RenderingDeviceDriverD3D12::AppendUpscalingCommands(CommandBufferID stBuffe
 	}
 #ifdef PIX_ENABLED
 	// PIX scopes belong to a single command list. Preserve open scopes across the split.
-	for (uint32_t nLabel = pBuffer->arrPixLabels.size(); nLabel > 0; --nLabel)
-	{
+	for (uint32_t nLabel = pBuffer->arrPixLabels.size(); nLabel > 0; --nLabel) {
 		PIXEndEvent(pBuffer->cmd_list.Get());
 	}
 #endif
@@ -2848,8 +2844,7 @@ void RenderingDeviceDriverD3D12::AppendUpscalingCommands(CommandBufferID stBuffe
 	pContinuation->QueryInterface(pBuffer->cmd_list_5.ReleaseAndGetAddressOf());
 	pContinuation->QueryInterface(pBuffer->cmd_list_7.ReleaseAndGetAddressOf());
 #ifdef PIX_ENABLED
-	for (const CommandBufferInfo::PixLabel &stLabel : pBuffer->arrPixLabels)
-	{
+	for (const CommandBufferInfo::PixLabel &stLabel : pBuffer->arrPixLabels) {
 		PIXBeginEvent(pContinuation, stLabel.nColor, "%s", stLabel.strName.get_data());
 	}
 #endif

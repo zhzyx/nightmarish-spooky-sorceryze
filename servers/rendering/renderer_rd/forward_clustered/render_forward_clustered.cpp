@@ -90,11 +90,9 @@ void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_voxelgi() 
 	}
 }
 
-RendererRD::FSR2Context *RenderForwardClustered::RenderBufferDataForwardClustered::GetFsr2Context(RendererRD::FSR2Effect *pEffect, uint32_t nView)
-{
+RendererRD::FSR2Context *RenderForwardClustered::RenderBufferDataForwardClustered::GetFsr2Context(RendererRD::FSR2Effect *pEffect, uint32_t nView) {
 	ERR_FAIL_INDEX_V(nView, RendererSceneRender::MAX_RENDER_VIEWS, nullptr);
-	if (!fsr2Contexts[nView])
-	{
+	if (!fsr2Contexts[nView]) {
 		fsr2Contexts[nView] = pEffect->create_context(render_buffers->get_internal_size(), render_buffers->get_target_size());
 	}
 	return fsr2Contexts[nView];

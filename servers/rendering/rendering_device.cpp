@@ -8147,16 +8147,14 @@ void RenderingDevice::sync() {
 	local_device_processing = false;
 }
 
-RDD::TextureID RenderingDevice::GetCallbackTexture(RID ridTexture)
-{
+RDD::TextureID RenderingDevice::GetCallbackTexture(RID ridTexture) {
 	ERR_RENDER_THREAD_GUARD_V(RDD::TextureID());
 	const Texture *pTexture = texture_owner.get_or_null(ridTexture);
 	ERR_FAIL_NULL_V(pTexture, RDD::TextureID());
 	return pTexture->driver_id;
 }
 
-void RenderingDevice::RetainForGpuFrame(const Ref<RefCounted> &refObject)
-{
+void RenderingDevice::RetainForGpuFrame(const Ref<RefCounted> &refObject) {
 	ERR_RENDER_THREAD_GUARD();
 	frames[frame].retained_gpu_objects.push_back(refObject);
 	frames_pending_resources_for_processing = uint32_t(frames.size());

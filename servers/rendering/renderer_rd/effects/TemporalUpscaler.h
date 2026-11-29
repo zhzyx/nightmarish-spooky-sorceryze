@@ -35,14 +35,15 @@
 
 class RenderSceneBuffersRD;
 
-namespace RendererRD {
+namespace RendererRD
+{
 
 // Owned by one render buffer. SDK state is retained by the submitting GPU frame.
 class TemporalUpscaler final
 {
 public:
 	bool Dispatch(const Ref<RenderSceneBuffersRD> &refBuffers, const FSR2Effect::Parameters &stFrame,
-			const Transform3D &stCamera, uint32_t nView);
+				  const Transform3D &stCamera, uint32_t nView);
 	void Reset();
 
 private:
@@ -53,4 +54,4 @@ private:
 	bool bHasHistory = false;
 	Transform3D stLastCamera;
 };
-}
+} //namespace RendererRD

@@ -503,13 +503,11 @@ private:
 		// Store a self list reference to be used by the command pool.
 		SelfList<CommandBufferInfo> command_buffer_info_elem{ this };
 
-		struct SubmittedList
-		{
+		struct SubmittedList {
 			Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> pList;
 		};
 		LocalVector<SubmittedList> precedingLists;
-		struct PixLabel
-		{
+		struct PixLabel {
 			CharString strName;
 			uint32_t nColor;
 		};

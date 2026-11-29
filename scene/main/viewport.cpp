@@ -5105,13 +5105,11 @@ void Viewport::set_scaling_3d_mode(Scaling3DMode p_scaling_3d_mode) {
 	RS::get_singleton()->viewport_set_scaling_3d_mode(viewport, (RSE::ViewportScaling3DMode)(int)p_scaling_3d_mode);
 }
 
-Dictionary Viewport::GetUpscalingInfo() const
-{
+Dictionary Viewport::GetUpscalingInfo() const {
 	return RS::get_singleton()->GetUpscalingInfo(viewport);
 }
 
-void Viewport::ResetUpscalingHistory()
-{
+void Viewport::ResetUpscalingHistory() {
 	RS::get_singleton()->ResetUpscalingHistory(viewport);
 }
 

@@ -1253,28 +1253,24 @@ RSE::ViewportUpdateMode RendererViewport::viewport_get_update_mode(RID p_viewpor
 	return viewport->update_mode;
 }
 
-Dictionary RendererViewport::GetUpscalingInfo(RID ridViewport) const
-{
+Dictionary RendererViewport::GetUpscalingInfo(RID ridViewport) const {
 	const Viewport *pViewport = viewport_owner.get_or_null(ridViewport);
 	ERR_FAIL_NULL_V(pViewport, Dictionary());
 	Dictionary stInfo;
 	stInfo["requested_mode"] = (int)pViewport->scaling_3d_mode;
 	stInfo["input_size"] = pViewport->internal_size;
 	stInfo["output_size"] = pViewport->size;
-	if (pViewport->render_buffers.is_valid())
-	{
+	if (pViewport->render_buffers.is_valid()) {
 		stInfo["implementation"] = pViewport->render_buffers->strUpscalerImplementation;
 		stInfo["fallback_reason"] = pViewport->render_buffers->strUpscalerFallback;
 	}
 	return stInfo;
 }
 
-void RendererViewport::ResetUpscalingHistory(RID ridViewport)
-{
+void RendererViewport::ResetUpscalingHistory(RID ridViewport) {
 	Viewport *pViewport = viewport_owner.get_or_null(ridViewport);
 	ERR_FAIL_NULL(pViewport);
-	if (pViewport->render_buffers.is_valid())
-	{
+	if (pViewport->render_buffers.is_valid()) {
 		++pViewport->render_buffers->nHistoryGeneration;
 	}
 }

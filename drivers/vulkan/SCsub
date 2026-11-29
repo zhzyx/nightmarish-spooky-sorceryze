@@ -69,8 +69,11 @@ env.drivers_sources += thirdparty_obj
 env_driver_sources = env.Clone()
 # Only an editor/template with the optional SDK requests NGX Vulkan extensions.
 import os
+
 if env["platform"] == "windows" and env["arch"] == "x86_64" and not env["use_mingw"]:
-    if os.path.isfile(Dir("#.cache/temporal-sdk/nvidia/lib/Windows_x86_64/x64").abspath + "/nvsdk_ngx_s.lib") and os.path.isfile(Dir("#.cache/temporal-sdk/amd/Kits/FidelityFX/upscalers/include").abspath + "/ffx_upscale.h"):
+    if os.path.isfile(
+        Dir("#.cache/temporal-sdk/nvidia/lib/Windows_x86_64/x64").abspath + "/nvsdk_ngx_s.lib"
+    ) and os.path.isfile(Dir("#.cache/temporal-sdk/amd/Kits/FidelityFX/upscalers/include").abspath + "/ffx_upscale.h"):
         env_driver_sources.Append(CPPDEFINES=["GODOT_NGX_EXTENSIONS"])
 
 # Godot source files

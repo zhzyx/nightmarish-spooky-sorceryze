@@ -34,26 +34,30 @@
 #include "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.h"
 
 #ifdef TEMPORAL_SDK_VULKAN
-#include "drivers/vulkan/rendering_device_driver_vulkan.h"
 #include "drivers/vulkan/UpscalerExtensions.h"
+#include "drivers/vulkan/rendering_device_driver_vulkan.h"
 #ifdef D3D12_ENABLED
 #include "drivers/d3d12/rendering_device_driver_d3d12.h"
+
 #include <dxgi1_5.h>
 #include <ffx_api.h>
 #include <ffx_api_types.h>
 // The vendor headers reuse callback typedef names with backend-specific signatures.
-namespace AmdDx12 {
+namespace AmdDx12
+{
 #include <dx12/ffx_api_dx12.h>
 }
 #endif
 #include <windows.h>
+
+#include <ffx_api_loader.h>
+#include <ffx_upscale.h>
 #include <nvsdk_ngx_helpers.h>
 #include <nvsdk_ngx_helpers_vk.h>
-#include <ffx_api_loader.h>
 #include <vk/ffx_api_vk.h>
-#include <ffx_upscale.h>
 
-namespace {
+namespace
+{
 using Frame = RendererRD::FSR2Effect::Parameters;
 
 bool IsDirectX()
@@ -94,7 +98,7 @@ struct NativeImage
 		if (IsDirectX())
 		{
 			return AmdDx12::ffxApiGetResourceDX12((ID3D12Resource *)image,
-					bOutput ? FFX_API_RESOURCE_STATE_UNORDERED_ACCESS : FFX_API_RESOURCE_STATE_COMPUTE_READ);
+												  bOutput ? FFX_API_RESOURCE_STATE_UNORDERED_ACCESS : FFX_API_RESOURCE_STATE_COMPUTE_READ);
 		}
 #endif
 		VkImageCreateInfo stInfo{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO };
@@ -105,7 +109,7 @@ struct NativeImage
 		stInfo.mipLevels = 1;
 		stInfo.usage = bOutput ? VK_IMAGE_USAGE_STORAGE_BIT : VK_IMAGE_USAGE_SAMPLED_BIT;
 		return ffxApiGetResourceVK((void *)image, ffxApiGetImageResourceDescriptionVK(image, stInfo, 0),
-				bOutput ? FFX_API_RESOURCE_STATE_UNORDERED_ACCESS : FFX_API_RESOURCE_STATE_COMPUTE_READ);
+								   bOutput ? FFX_API_RESOURCE_STATE_UNORDERED_ACCESS : FFX_API_RESOURCE_STATE_COMPUTE_READ);
 	}
 
 	NVSDK_NGX_Resource_VK AsDlss(bool bOutput, VkImageAspectFlags nAspect = VK_IMAGE_ASPECT_COLOR_BIT) const
@@ -164,7 +168,7 @@ public:
 		ffxCreateBackendVKDesc stBackend = {};
 		stBackend.header.type = FFX_API_CREATE_CONTEXT_DESC_TYPE_BACKEND_VK;
 		stBackend.deviceContext = { (VkDevice)pDevice->get_driver_resource(RD::DRIVER_RESOURCE_LOGICAL_DEVICE),
-			(VkPhysicalDevice)pDevice->get_driver_resource(RD::DRIVER_RESOURCE_PHYSICAL_DEVICE), vkGetDeviceProcAddr };
+									(VkPhysicalDevice)pDevice->get_driver_resource(RD::DRIVER_RESOURCE_PHYSICAL_DEVICE), vkGetDeviceProcAddr };
 		ffxCreateContextDescUpscale stDesc = {};
 		ffxCreateContextDescUpscaleVersion stVersionDesc = {};
 		stVersionDesc.header = { FFX_API_CREATE_CONTEXT_DESC_TYPE_UPSCALE_VERSION, pBackend ? pBackend : &stBackend.header };
@@ -258,16 +262,16 @@ public:
 		if (IsDirectX())
 		{
 			eResult = NVSDK_NGX_D3D12_Init_with_ProjectID("646bdd3d-5875-4fe1-8a27-79f87141ae0c", NVSDK_NGX_ENGINE_TYPE_CUSTOM,
-					"Godot 4.8", (const wchar_t *)strData.get_data(), (ID3D12Device *)stDevice, &stInfo);
+														  "Godot 4.8", (const wchar_t *)strData.get_data(), (ID3D12Device *)stDevice, &stInfo);
 		}
 		else
 #endif
 		{
 			eResult = NVSDK_NGX_VULKAN_Init_with_ProjectID("646bdd3d-5875-4fe1-8a27-79f87141ae0c",
-				NVSDK_NGX_ENGINE_TYPE_CUSTOM, "Godot 4.8", (const wchar_t *)strData.get_data(),
-				(VkInstance)pRD->get_driver_resource(RD::DRIVER_RESOURCE_TOPMOST_OBJECT),
-				(VkPhysicalDevice)pRD->get_driver_resource(RD::DRIVER_RESOURCE_PHYSICAL_DEVICE), stDevice,
-				vkGetInstanceProcAddr, vkGetDeviceProcAddr, &stInfo);
+														   NVSDK_NGX_ENGINE_TYPE_CUSTOM, "Godot 4.8", (const wchar_t *)strData.get_data(),
+														   (VkInstance)pRD->get_driver_resource(RD::DRIVER_RESOURCE_TOPMOST_OBJECT),
+														   (VkPhysicalDevice)pRD->get_driver_resource(RD::DRIVER_RESOURCE_PHYSICAL_DEVICE), stDevice,
+														   vkGetInstanceProcAddr, vkGetDeviceProcAddr, &stInfo);
 		}
 		if (NVSDK_NGX_FAILED(eResult))
 		{
@@ -377,9 +381,9 @@ public:
 			unsigned int nOptimalW = 0, nOptimalH = 0, nMaxW = 0, nMaxH = 0, nMinW = 0, nMinH = 0;
 			float fSharpness = 0.0f;
 			NVSDK_NGX_Result eSettings = NGX_DLSS_GET_OPTIMAL_SETTINGS(pParams, stImages.output.width, stImages.output.height,
-					stCreate.Feature.InPerfQualityValue, &nOptimalW, &nOptimalH, &nMaxW, &nMaxH, &nMinW, &nMinH, &fSharpness);
+																	   stCreate.Feature.InPerfQualityValue, &nOptimalW, &nOptimalH, &nMaxW, &nMaxH, &nMinW, &nMinH, &fSharpness);
 			if (NVSDK_NGX_FAILED(eSettings) || stImages.color.width < nMinW || stImages.color.width > nMaxW ||
-					stImages.color.height < nMinH || stImages.color.height > nMaxH)
+				stImages.color.height < nMinH || stImages.color.height > nMaxH)
 			{
 				WARN_PRINT(vformat("DLSS input %dx%d falls outside the supported range %dx%d to %dx%d for this preset.", stImages.color.width, stImages.color.height, nMinW, nMinH, nMaxW, nMaxH));
 				return false;
@@ -543,8 +547,8 @@ public:
 			stNative.stVulkan = stCommands;
 		}
 		Images stImages = { NativeImage::FromRid(stFrame.color, stFrame.internal_size),
-			NativeImage::FromRid(stFrame.depth, stFrame.internal_size), NativeImage::FromRid(stFrame.velocity, stFrame.internal_size),
-			NativeImage::FromRid(stFrame.reactive, stFrame.internal_size), NativeImage::FromRid(stFrame.output, vOutput) };
+							NativeImage::FromRid(stFrame.depth, stFrame.internal_size), NativeImage::FromRid(stFrame.velocity, stFrame.internal_size),
+							NativeImage::FromRid(stFrame.reactive, stFrame.internal_size), NativeImage::FromRid(stFrame.output, vOutput) };
 		if (!refBackend->Record(stNative, stFrame, stImages, bReset))
 		{
 			return false;
@@ -553,8 +557,7 @@ public:
 		if (IsDirectX())
 		{
 			ID3D12Device *pDxDevice = (ID3D12Device *)pDevice->get_driver_resource(RD::DRIVER_RESOURCE_LOGICAL_DEVICE);
-			if (FAILED(pCommands->Close()) || FAILED(pDxDevice->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT,
-					pAllocator.Get(), nullptr, IID_PPV_ARGS(pContinuation.GetAddressOf()))))
+			if (FAILED(pCommands->Close()) || FAILED(pDxDevice->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, pAllocator.Get(), nullptr, IID_PPV_ARGS(pContinuation.GetAddressOf()))))
 			{
 				return false;
 			}
@@ -566,7 +569,7 @@ public:
 		}
 		else
 #endif
-		if (vkEndCommandBuffer(stCommands) != VK_SUCCESS)
+				if (vkEndCommandBuffer(stCommands) != VK_SUCCESS)
 		{
 			return false;
 		}
@@ -592,7 +595,7 @@ public:
 		if (pFrame->pCommands)
 		{
 			static_cast<RenderingDeviceDriverD3D12 *>(pDriver)->AppendUpscalingCommands(stPrimary, pFrame->pCommands.Get(),
-					pFrame->pContinuation.Get(), VectorView<RDD::TextureID>(pFrame->arrTextures, std::size(pFrame->arrTextures)));
+																						pFrame->pContinuation.Get(), VectorView<RDD::TextureID>(pFrame->arrTextures, std::size(pFrame->arrTextures)));
 			return;
 		}
 #endif
@@ -607,7 +610,7 @@ public:
 		}
 	}
 };
-}
+} //namespace
 #endif
 
 #ifdef TEMPORAL_SDK_VULKAN
@@ -658,7 +661,7 @@ void RendererRD::TemporalUpscaler::Reset()
 }
 
 bool RendererRD::TemporalUpscaler::Dispatch(const Ref<RenderSceneBuffersRD> &refBuffers, const FSR2Effect::Parameters &stFrame,
-		const Transform3D &stCamera, uint32_t nView)
+											const Transform3D &stCamera, uint32_t nView)
 {
 #ifdef TEMPORAL_SDK_VULKAN
 	if ((OS::get_singleton()->get_current_rendering_driver_name() == "vulkan" || IsDirectX()) && refBuffers->get_view_count() == 1 && nView == 0)

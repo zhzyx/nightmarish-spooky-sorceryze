@@ -25,10 +25,16 @@ repos:
       - id: clang-format
         files: \.(c|h|cpp|hpp|cc|hh|cxx|hxx|m|mm|inc|java)$
         types_or: [text]
-        exclude: ^(editor/docks/WebPlatform[^/]*|tests/editor/TestWebPlatform[^/]*)\.(cpp|h|cc|mm)$
+        exclude: &first_party_cpp |
+          (?x)^(
+            editor/docks/WebPlatform[^/]*\.(cpp|h|cc|mm)|
+            tests/editor/TestWebPlatform[^/]*\.(cpp|h|cc|mm)|
+            drivers/vulkan/UpscalerExtensions\.h|
+            servers/rendering/renderer_rd/effects/TemporalUpscaler\.(cpp|h)
+          )$
       - id: clang-format
-        name: clang-format-web-platform
-        files: ^(editor/docks/WebPlatform[^/]*|tests/editor/TestWebPlatform[^/]*)\.(cpp|h|cc|mm)$
+        name: clang-format-first-party
+        files: *first_party_cpp
         types_or: [text]
         # New first-party code follows CPP_CODING_STANDARD.md without migrating upstream files.
         args: ['-style={BasedOnStyle: InheritParentConfig, BreakBeforeBraces: Allman, AllowShortFunctionsOnASingleLine: Empty, AllowShortLambdasOnASingleLine: None}']

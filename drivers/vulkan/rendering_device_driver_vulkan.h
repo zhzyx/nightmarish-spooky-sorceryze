@@ -413,8 +413,7 @@ private:
 	};
 
 public:
-	void ExecuteSecondary(CommandBufferID stPrimary, VkCommandBuffer stSecondary)
-	{
+	void ExecuteSecondary(CommandBufferID stPrimary, VkCommandBuffer stSecondary) {
 		CommandBufferInfo *pPrimary = reinterpret_cast<CommandBufferInfo *>(stPrimary.id);
 		vkCmdExecuteCommands(pPrimary->vk_command_buffer, 1, &stSecondary);
 	}

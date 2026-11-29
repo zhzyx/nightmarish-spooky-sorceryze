@@ -30,7 +30,7 @@
 
 #include "rendering_device_driver_vulkan.h"
 #ifdef GODOT_NGX_EXTENSIONS
-#include "UpscalerExtensions.h"
+#include "drivers/vulkan/UpscalerExtensions.h"
 #endif
 
 #include "core/config/engine.h"
@@ -631,11 +631,9 @@ Error RenderingDeviceDriverVulkan::_initialize_device_extensions() {
 
 	_register_requested_device_extension(VK_KHR_DRIVER_PROPERTIES_EXTENSION_NAME, false);
 
-	#ifdef GODOT_NGX_EXTENSIONS
-	for (const CharString &strName : GetUpscalerExtensions(context_driver->instance_get(), physical_device))
-	{
-		if (!requested_device_extensions.has(strName))
-		{
+#ifdef GODOT_NGX_EXTENSIONS
+	for (const CharString &strName : GetUpscalerExtensions(context_driver->instance_get(), physical_device)) {
+		if (!requested_device_extensions.has(strName)) {
 			_register_requested_device_extension(strName, false);
 		}
 	}
