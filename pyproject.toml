@@ -61,7 +61,21 @@ check-hidden = true
 quiet-level = 3
 builtin = ["clear", "rare", "en-GB_to_en-US"]
 # Preserve verbatim D3D12 and Windows CLI diagnostics in immutable evidence.
-ignore-regex = "\\(labelled with 'Possibly imprecise'\\)|Windows /fo spelling false positive" # codespell:ignore labelled,fo
+# Material SVT v2 signatures include the original shader comments. Match their exact phrases.
+ignore-regex = '''(?x)
+    \(labelled\ with\ 'Possibly\ imprecise'\) | Windows\ /fo\ spelling\ false\ positive  # codespell:ignore labelled,fo
+    | Show\ all\ grey  # codespell:ignore grey
+    | is\ unusuable\ when\ passing  # codespell:ignore unusuable
+    | are\ automatically\ synchronised\.  # codespell:ignore synchronised
+    | applied\ seperatley\ from\ detiling  # codespell:ignore seperatley
+    | do\ not\ interfear\ with\ material  # codespell:ignore interfear
+    | Re\-use\ index\[\]\ for\ the\ first\ lookups
+    | Vectorised\ Deocode\ of\ all\ texture\ IDs  # codespell:ignore vectorised
+    | Region\ Map\ Boundry  # codespell:ignore boundry
+    | precision\ loss\ for\ compatability\ and\ mobile  # codespell:ignore compatability
+    | square\ side\ in\ metres,\ active  # codespell:ignore metres
+    | major\-axis\ span\ in\ metres\ and\ the\ effective  # codespell:ignore metres
+'''
 skip = [
 	# Preserve the exact independently reviewed #2222 UI validation receipt.
 	"data-collection/engine-apple-gray-ui-2222-validation.json",

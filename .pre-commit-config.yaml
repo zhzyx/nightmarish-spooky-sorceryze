@@ -27,10 +27,16 @@ repos:
         types_or: [text]
         exclude: &first_party_cpp |
           (?x)^(
-            editor/docks/WebPlatform[^/]*\.(cpp|h|cc|mm)|
-            tests/editor/TestWebPlatform[^/]*\.(cpp|h|cc|mm)|
+            (editor/docks/WebPlatform[^/]*|tests/editor/TestWebPlatform[^/]*)\.(cpp|h|cc|mm)|
             drivers/vulkan/UpscalerExtensions\.h|
-            servers/rendering/renderer_rd/effects/TemporalUpscaler\.(cpp|h)
+            servers/rendering/renderer_rd/effects/TemporalUpscaler\.(cpp|h)|
+            (
+              core/config/CVars|scene/debugger/CVarConsole|tests/core/config/TestCVars|
+              (editor/scene/3d/gizmos|scene/3d|scene/resources)/RuntimeVirtualTexture[^/]*|
+              modules/terrain_3d/(editor/)?Terrain3D[^/]*|
+              servers/rendering/(renderer_rd/)?(RuntimeVirtualTexture|StreamingVirtualTexture|TerrainGPU|TerrainHeight)[^/]*|
+              tests/servers/rendering/Test(RuntimeVirtualTexture|StreamingVirtualTexture)[^/]*
+            )\.(cpp|h)
           )$
       - id: clang-format
         name: clang-format-first-party
