@@ -1,0 +1,7 @@
+{
+  "placement": "host_tool",
+  "reason": "This offline asset authoring tool runs once in an isolated editor project to produce room lightmaps. The playable sample loads the resulting resources. Its build and launch do not load the tool.",
+  "host_contract": "rebake.ps1 stages a Godot 4.8 workshop, runs prepare.gd to unwrap the meshes, and enables this EditorPlugin to invoke the native LightmapGI baker. The plugin verifies the bound Surface and populated texture array before reporting each room.",
+  "rollback": "Restore the previous bake tool from Git to repeat an earlier bake. Restore the room mesh, lightmap data, EXR and import settings together to revert a baked room.",
+  "evidence": "data-collection/requests/gilded-march-playable-sample-20261128/windcrown-playable-release.json"
+}

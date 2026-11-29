@@ -1,0 +1,166 @@
+{
+  "default_seed": 19,
+  "rules": 1,
+  "runs_per_seed": 2,
+  "seeds": [
+    {
+      "crossing": -4.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 55.0679174512625,
+      "seed": 27183,
+      "shortcut_m": 34.7681696712971,
+      "side": -1,
+      "triangles": 34031,
+      "vestry": false,
+      "replay_plan_sha256": "d38d94d3c08ae29b1b0e3479eed1cc5d8a498612c4f66bc40bda5cb962f9c62b"
+    },
+    {
+      "crossing": -4.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.2515922784805,
+      "seed": 7,
+      "shortcut_m": 46.549431361258,
+      "side": 1,
+      "triangles": 34535,
+      "vestry": true,
+      "replay_plan_sha256": "97ae77742477f684155c98f594456f2da55ec5d82fad0508dcf47821e2979ad4"
+    },
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.1331078708172,
+      "seed": 19,
+      "shortcut_m": 45.9659822136164,
+      "side": -1,
+      "triangles": 34535,
+      "vestry": true,
+      "replay_plan_sha256": "49284c0006345b4918ebe5576d90739e708273b97567d0ba6bfb4e00f4dd69c5"
+    },
+    {
+      "crossing": -4.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 55.0679174512625,
+      "seed": 42,
+      "shortcut_m": 34.7681696712971,
+      "side": 1,
+      "triangles": 34031,
+      "vestry": false,
+      "replay_plan_sha256": "c535172fa2c051dedc48d6dae524c11ec1fcf8f2b13d1001aa5531e4203720ba"
+    },
+    {
+      "crossing": -4.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.2515922784805,
+      "seed": 73,
+      "shortcut_m": 46.549431361258,
+      "side": 1,
+      "triangles": 34535,
+      "vestry": true,
+      "replay_plan_sha256": "dcea3af6625517eb428258f8c73f93f15fcc4ee6ee42eafdf6fc820579acb4e2"
+    },
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 57.8662889003754,
+      "seed": 101,
+      "shortcut_m": 37.2167131900787,
+      "side": -1,
+      "triangles": 34031,
+      "vestry": false,
+      "replay_plan_sha256": "95bbf5b70a97a0cbf4eaf649ca21399643d588b6a45fbdbbd2dcdba50030fddb"
+    },
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.1331078708172,
+      "seed": 313,
+      "shortcut_m": 45.9659822136164,
+      "side": -1,
+      "triangles": 34535,
+      "vestry": true,
+      "replay_plan_sha256": "ca7534cccf64c5bd12ef3b220b3c66cea40934cbb1437de138a8056a14495c6f"
+    },
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 57.8662889003754,
+      "seed": 817,
+      "shortcut_m": 37.2167131900787,
+      "side": -1,
+      "triangles": 34031,
+      "vestry": false,
+      "replay_plan_sha256": "1047b6438ccbd0af80cb566f92cc543b767e85460664bf7823fdaaf29cb7ba15"
+    }
+  ],
+  "grid_spacing_m": 1,
+  "grid": {
+    "19": {
+      "before": {
+        "shortest_grid_m": 60.6568541526794,
+        "boss_access": false
+      },
+      "after": {
+        "shortest_grid_m": 41.5269113779068,
+        "boss_access": true
+      }
+    },
+    "42": {
+      "before": {
+        "shortest_grid_m": 47.6568541526794,
+        "boss_access": false
+      },
+      "after": {
+        "shortest_grid_m": 33.7989895343781,
+        "boss_access": true
+      }
+    }
+  },
+  "vulkan_key_replays": [
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.1331078708172,
+      "seed": 19,
+      "shortcut_m": 45.9659822136164,
+      "side": -1,
+      "triangles": 34535,
+      "vestry": true
+    },
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.1331078708172,
+      "seed": 19,
+      "shortcut_m": 45.9659822136164,
+      "side": -1,
+      "triangles": 34535,
+      "vestry": true
+    }
+  ],
+  "main_scene_reentry": [
+    "ROAD_OK west_road",
+    "ROAD_OK east_road",
+    "REROLL 19 -> 1456976747 mode 3 ready true regions 16"
+  ],
+  "capture": "Vulkan / RTX 2070 SUPER / DLSS SR 960x540 -> 1440x810"
+}

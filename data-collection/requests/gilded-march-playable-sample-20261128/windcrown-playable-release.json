@@ -1,0 +1,99 @@
+{
+  "kind": "sample_release_verification",
+  "issue_number": 2243,
+  "request_id": "gilded-march-playable-sample-20261128",
+  "base_commit": "063412c717ba90252296a82bf2ab3597df73e7ad",
+  "reviewed_content_tree": "b648775a3f7bf6f8397d179d37774ee2ca7e4bc1",
+  "scope": "samples/gilded-march castle, routes, baked static interiors, Windows workflow and screenshots",
+  "engine": "Godot Engine v4.8.beta.custom_build.aab89dc65 (2026-11-25 02:54:00 UTC) - https://godotengine.org",
+  "renderer": "D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2070 SUPER",
+  "runtime_upscaling": "Temporal upscaling: NVIDIA DLSS SR, d3d12, (960, 540) -> (1440, 810)",
+  "fresh_cache_import": {
+    "exit_code": 0,
+    "resource_or_script_errors": 0,
+    "other_diagnostics": [
+      "ERROR: TLS handshake error: -27648"
+    ]
+  },
+  "input_and_collision": [
+    {
+      "crossing": -7.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 68.1331078708172,
+      "seed": 19,
+      "shortcut_m": 45.9659822136164,
+      "side": -1,
+      "triangles": 34747,
+      "vestry": true
+    },
+    {
+      "crossing": -4.0,
+      "failures": [],
+      "gallery_rise_m": 3.80000305175781,
+      "normal_keys": true,
+      "outbound_m": 55.0679174512625,
+      "seed": 42,
+      "shortcut_m": 34.7681696712971,
+      "side": 1,
+      "triangles": 34243,
+      "vestry": false
+    }
+  ],
+  "route_grid": [
+    "GRID 19 locked/open arena false / true goal distance 60.6568541526794 / 41.5269113779068",
+    "GRID 42 locked/open arena false / true goal distance 47.6568541526794 / 33.7989895343781"
+  ],
+  "lightmap_seed_coverage": [
+    "ROOMS_OK 0 wing_e_deep_7",
+    "ROOMS_OK 1 wing_e_short_7",
+    "ROOMS_OK 2 wing_w_deep_4",
+    "ROOMS_OK 4 wing_e_deep_4",
+    "ROOMS_OK 6 wing_w_short_4",
+    "ROOMS_OK 8 wing_w_short_7",
+    "ROOMS_OK 19 wing_w_deep_7",
+    "ROOMS_OK 20 wing_e_short_4"
+  ],
+  "lightmap_coverage": "COVERAGE 8 keys, 11 baked assets",
+  "visible_room_bindings": [
+    "BOUND Reliquary res://world/castle/lightmaps/wing_w_deep_7.lmbake Surface UV2 (810, 814) atlas 1024x1024",
+    "BOUND ThroneHall res://world/castle/lightmaps/nave.lmbake Surface UV2 (1086, 1086) atlas 2048x2048",
+    "BOUND Residence res://world/castle/lightmaps/lodging_e.lmbake Surface UV2 (654, 654) atlas 1024x1024"
+  ],
+  "independent_review": {
+    "reviewer": "Codex delivery_review",
+    "outcome": "pass",
+    "reviewed_paths": 71,
+    "scope": "Scene entry, task gates and collision, random room variants, 44 lightmap files, relative editor and rebake paths, readme links and index consistency."
+  },
+  "input_blobs": {
+    "samples/gilded-march/design/indoor-lightmap-baker/rebake.ps1": "e55aae9f8f13a65d30c4ee52dfa8e2d230edf438",
+    "samples/gilded-march/design/indoor-lightmap-baker/prepare.gd": "75e2f8ce8df39bc7f464bc7b53534abbd65071d8",
+    "samples/gilded-march/design/indoor-lightmap-baker/workshop.cfg": "200d71e54a9ce9e4ca6c032ab3e233538b3320f8",
+    "samples/gilded-march/design/indoor-lightmap-baker/addons/bake_runner/run.gd": "f4c1446ea5b72efd0547ac9ec01f2f2b717f2384",
+    "samples/gilded-march/design/indoor-lightmap-baker/addons/bake_runner/plugin.cfg": "9271a049015d8f2d5221e2fa55c23843bc740d4a",
+    "samples/gilded-march/world/castle/stone_mesh.gd": "946e224145e5737be28957f455868fd2aee563f2",
+    "samples/gilded-march/world/castle/slate.gdshader": "174799bb590b85d2ca7a7ffcd5115145842dd5c2",
+    "samples/gilded-march/world/castle/windcrown.gd": "ab822632c4bd62047d13335218206a60b60c17d5",
+    "samples/gilded-march/world/springhouse/ashlar_color.jpg": "5cd0959c98ec58d59e4928ba6de6c982b2cadfd6",
+    "samples/gilded-march/world/springhouse/ashlar_color.jpg.import": "52963036e4f45e00d197b351ce1b5321dc2ccdc5",
+    "samples/gilded-march/world/springhouse/ashlar_normal.jpg": "6d84dcbafdd607dcbc67d2994eea5cd2c22a0cd4",
+    "samples/gilded-march/world/springhouse/ashlar_normal.jpg.import": "6a8b2738d7e8f77d25b30c192e03baaa4a0f98ab",
+    "samples/gilded-march/world/springhouse/ashlar_orm.jpg": "17acf1e96a8548f6523aaba73c281f46de4538ad",
+    "samples/gilded-march/world/springhouse/ashlar_orm.jpg.import": "e726008323edff57490ced7c953951faa51090f3",
+    "samples/gilded-march/world/springhouse/portal_color.jpg": "841e6b6b14c6d4c07461d51046cd464490032b69",
+    "samples/gilded-march/world/springhouse/portal_color.jpg.import": "b1ee9339a2190f7f227888cea55c2c08fbd4efd2",
+    "samples/gilded-march/world/springhouse/portal_normal.jpg": "e593119aab51dc39f2137fabef5d42a74a19abf6",
+    "samples/gilded-march/world/springhouse/portal_normal.jpg.import": "20952b24d053f47acc542f4b34e4c426771c16b2",
+    "samples/gilded-march/world/springhouse/portal_orm.jpg": "d5d6be76a483913b374b418b1f5022638f68e26e",
+    "samples/gilded-march/world/springhouse/portal_orm.jpg.import": "eb0f8e5e9a0d0a05ab84db90f30cfff749a9867f"
+  },
+  "checks": {
+    "host_behavior": {
+      "command": "From a separate copy of the sample, run ./design/indoor-lightmap-baker/rebake.ps1 -Rooms lodging_w -EditorPath <existing Windows editor>",
+      "observed": "BAKED lodging_w ../Surface 1024. Exit code 0. Four nonempty matching outputs were copied from the isolated workshop: lodging_w.res, lodging_w.exr, lodging_w.exr.import, lodging_w.lmbake.",
+      "passed": true
+    }
+  }
+}
