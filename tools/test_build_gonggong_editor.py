@@ -59,6 +59,7 @@ class EditorCliTests(unittest.TestCase):
     def test_compile_command_and_candidate_receipts_on_hit(self):
         first = self.run_cli()
         self.assertIn("use_mingw=yes", self.calls[0])
+        self.assertIn("d3d12=yes", self.calls[0])
         self.assertIn("cache_limit=6", self.calls[0])
         self.assertIn("-j2", self.calls[0])
         self.assertTrue(all(f"{k}={v}" in self.calls[0] for k, v in self.options.items()))
