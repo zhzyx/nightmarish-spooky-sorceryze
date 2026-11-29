@@ -41,7 +41,7 @@ RuntimeVirtualTexture.bake_page_file(
     "res://terrain.svt", image,
     3,      # log2_tile_count: 2^3 = 8 pages a side
     128,    # tile_size in texels
-    4,      # tile_border: edge clamped neighbours for bilinear filtering
+    4,      # tile_border: edge clamped neighbors for bilinear filtering
     RuntimeVirtualTexture.FORMAT_BC1,   # or FORMAT_RGBA8 / FORMAT_BC7 / FORMAT_R32F
     true)   # sRGB encoded bytes (the shader include decodes once)
 ```

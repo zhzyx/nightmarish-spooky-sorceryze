@@ -259,29 +259,21 @@ void RenderingServerDefault::_init() {
 	sr->set_scene_render(RSG::rasterizer->get_scene());
 }
 
-RID RenderingServerDefault::RuntimeVirtualTextureCreate()
-{
+RID RenderingServerDefault::RuntimeVirtualTextureCreate() {
 	RID ridTexture = RSG::scene->RuntimeVirtualTextureAllocate();
-	if (Thread::get_caller_id() != server_thread)
-	{
+	if (Thread::get_caller_id() != server_thread) {
 		command_queue.push(RSG::scene, &RenderingMethod::RuntimeVirtualTextureInitialize, ridTexture);
-	}
-	else
-	{
+	} else {
 		RSG::scene->RuntimeVirtualTextureInitialize(ridTexture);
 	}
 	return ridTexture;
 }
 
-RID RenderingServerDefault::GpuDrivenTerrainCreate()
-{
+RID RenderingServerDefault::GpuDrivenTerrainCreate() {
 	RID ridTerrain = RSG::scene->GpuDrivenTerrainAllocate();
-	if (Thread::get_caller_id() != server_thread)
-	{
+	if (Thread::get_caller_id() != server_thread) {
 		command_queue.push(RSG::scene, &RenderingMethod::GpuDrivenTerrainInitialize, ridTerrain);
-	}
-	else
-	{
+	} else {
 		RSG::scene->GpuDrivenTerrainInitialize(ridTerrain);
 	}
 	return ridTerrain;

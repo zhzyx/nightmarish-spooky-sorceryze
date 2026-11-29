@@ -1,18 +1,50 @@
+/**************************************************************************/
+/*  terrain_3d_material.cpp                                               */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
+#include "terrain_3d_material.h"
+
+#include "Terrain3DGPUDriven.h"
+#include "logger.h"
+#include "terrain_3d_util.h"
+
 #include "core/config/engine.h"
-#include "modules/noise/fastnoise_lite.h"
+#include "core/io/resource_saver.h"
+#include "core/string/regex.h"
 #include "scene/resources/gradient.h"
 #include "scene/resources/image_texture.h"
-#include "modules/noise/noise_texture_2d.h"
-#include "core/string/regex.h"
 #include "servers/rendering/rendering_server.h"
-#include "core/io/resource_saver.h"
 
-#include "logger.h"
-#include "terrain_3d_material.h"
-#include "Terrain3DGPUDriven.h"
-#include "terrain_3d_util.h"
+#include "modules/noise/fastnoise_lite.h"
+#include "modules/noise/noise_texture_2d.h"
 
 ///////////////////////////
 // Private Functions
@@ -74,7 +106,7 @@ void Terrain3DMaterial::_preload_shaders() {
 
 	if (Terrain3D::debug_level >= DEBUG) {
 		Array keys = _shader_code.keys();
-		for (const StringName &key : keys) {
+		for (const StringName key : keys) {
 			LOG(DEBUG, "Loaded shader insert: ", key);
 		}
 	}
@@ -146,12 +178,10 @@ String Terrain3DMaterial::_apply_inserts(const String &p_shader, const Array &p_
 	return shader;
 }
 
-String Terrain3DMaterial::_generate_shader_code(bool bPageWriter) const
-{
+String Terrain3DMaterial::_generate_shader_code(bool bPageWriter) const {
 	LOG(INFO, "Generating default shader code");
 	Array excludes;
-	if (bPageWriter)
-	{
+	if (bPageWriter) {
 		excludes.push_back("MATERIAL_RVT_READER");
 	}
 	switch (_max_regions) {
@@ -202,8 +232,7 @@ String Terrain3DMaterial::_generate_shader_code(bool bPageWriter) const
 		excludes.push_back("WORLD_NOISE_VERTEX");
 		excludes.push_back("WORLD_NOISE_FRAGMENT");
 	}
-	if (_world_background != NONE)
-	{
+	if (_world_background != NONE) {
 		excludes.push_back("QUADTREE_NONE_CHECK");
 	}
 	switch (_texture_filtering) {
@@ -279,9 +308,6 @@ String Terrain3DMaterial::_strip_comments(const String &p_shader) const {
 	Vector<char32_t> stripped;
 	String code = p_shader;
 	int index = 0;
-	int line = 0;
-	int comment_line_open = 0;
-	int comments_open = 0;
 	int strings_open = 0;
 	const char32_t CURSOR = 0xFFFF;
 
@@ -293,7 +319,6 @@ String Terrain3DMaterial::_strip_comments(const String &p_shader) const {
 		while (index < code.length()) {
 			char32_t c = code[index++];
 			if (c == '\n') {
-				line++;
 				stripped.push_back('\n');
 			}
 			if (c == p_what) {
@@ -329,11 +354,8 @@ String Terrain3DMaterial::_strip_comments(const String &p_shader) const {
 				advance('\n');
 			} else if (p == '*') { // Start of a block comment.
 				index++;
-				comment_line_open = line;
-				comments_open++;
 				while (advance('*')) {
 					if (peek() == '/') { // End of a block comment.
-						comments_open--;
 						index++;
 						break;
 					}
@@ -342,14 +364,10 @@ String Terrain3DMaterial::_strip_comments(const String &p_shader) const {
 				stripped.push_back(c);
 			}
 		} else if (c == '*' && strings_open == 0) {
-			if (peek() == '/') { // Unmatched end of a block comment.
-				comment_line_open = line;
-				comments_open--;
-			} else {
+			if (peek() != '/') { // Skip unmatched block comment terminators.
 				stripped.push_back(c);
 			}
 		} else if (c == '\n') {
-			line++;
 			stripped.push_back(c);
 		} else {
 			stripped.push_back(c);
@@ -444,15 +462,14 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 	regex->compile("render_mode.*;?");
 	Ref<RegExMatch> match = regex->search(shader);
 	int nIdx = match.is_valid() ? match->get_end(0) : -1;
-	if (nIdx < 0)
-	{
+	if (nIdx < 0) {
 		LOG(DEBUG, "No render mode; cannot inject editor code");
 		return shader;
 	}
 	Array insert_names;
 
 	// Whilst this currently does nothing, it can serve as placeholder for future refactor
-	// when useing pre-processor headers to control shader features.
+	// when using pre-processor headers to control shader features.
 	//for (int i = 0; i < insert_names.size(); i++) {
 	//	String insert = _shader_code[insert_names[i]];
 	//	shader = shader.insert(idx, "\n\n" + insert);
@@ -464,8 +481,7 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 	regex->compile("void\\s+vertex\\s*\\(");
 	match = regex->search(shader);
 	nIdx = match.is_valid() ? match->get_start(0) - 1 : -1;
-	if (nIdx < 0)
-	{
+	if (nIdx < 0) {
 		LOG(DEBUG, "No void vertex(); cannot inject editor code");
 		return shader;
 	}
@@ -482,8 +498,8 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 		insert_names.push_back("OVERLAY_SLOPE_SETUP");
 	}
 	// Apply pending inserts
-	for (const String &name : insert_names) {
-		String insert = _shader_code[name];
+	for (const String insert_name : insert_names) {
+		String insert = _shader_code[insert_name];
 		shader = shader.insert(nIdx, "\n" + insert);
 		nIdx += insert.length();
 	}
@@ -497,8 +513,7 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 	if (match.is_valid()) {
 		int nStartIdx = match->get_end(0) - 1;
 		int pair = 0;
-		for (int i = nStartIdx; i < shader.length(); i++)
-		{
+		for (int i = nStartIdx; i < shader.length(); i++) {
 			if (shader[i] == '{') {
 				pair++;
 			} else if (shader[i] == '}') {
@@ -510,8 +525,7 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 			}
 		}
 	}
-	if (nIdx < 0)
-	{
+	if (nIdx < 0) {
 		LOG(DEBUG, "No ending bracket; cannot inject editor code");
 		return shader;
 	}
@@ -591,8 +605,7 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 	if (_terrain && _terrain->get_editor()) {
 		insert_names.push_back("EDITOR_DECAL_RENDER");
 	}
-	if (bMaterialRvtEnabled && !_shader_override_enabled && insert_names.is_empty())
-	{
+	if (bMaterialRvtEnabled && !_shader_override_enabled && insert_names.is_empty()) {
 		// Keep editor overlays and shader overrides on the direct Terrain3D material.
 		// Placing the branch outside the source expression skips all texture layer work on hits.
 		const String strRead = R"(
@@ -651,19 +664,17 @@ String Terrain3DMaterial::_inject_editor_code(const String &p_shader) const {
 )");
 		shader = shader.insert(match->get_end(0), strRead);
 		String strModes = "shader_type spatial;\n#define T3D_MATERIAL_RVT_READER";
-		if (_output_roughness_enabled)
-		{
+		if (_output_roughness_enabled) {
 			strModes += "\n#define T3D_MATERIAL_RVT_ROUGHNESS";
 		}
-		if (_output_specular_enabled)
-		{
+		if (_output_specular_enabled) {
 			strModes += "\n#define T3D_MATERIAL_RVT_SPECULAR";
 		}
 		shader = shader.replace("shader_type spatial;", strModes);
 	}
 	// Apply pending inserts
-	for (const String &name : insert_names) {
-		String insert = _shader_code[name];
+	for (const String insert_name : insert_names) {
+		String insert = _shader_code[insert_name];
 		shader = shader.insert(nIdx, "\n" + insert);
 		nIdx += insert.length();
 	}
@@ -690,8 +701,7 @@ void Terrain3DMaterial::_update_shader() {
 	} else {
 		code = _generate_shader_code();
 	}
-	if (refRvtWriterShader.is_valid())
-	{
+	if (refRvtWriterShader.is_valid()) {
 		refRvtWriterShader->set_code(_generate_shader_code(true).replace("shader_type spatial;", "shader_type spatial;\n#define T3D_MATERIAL_RVT_WRITER"));
 	}
 	_shader->set_code(_inject_editor_code(code));
@@ -730,7 +740,7 @@ void Terrain3DMaterial::_update_shader() {
 	}
 
 	// Fetch saved shader parameters, converting textures to RIDs
-	for (const StringName &param : _active_params) {
+	for (const StringName param : _active_params) {
 		Variant value = _shader_params[param];
 		if (value.get_type() == Variant::OBJECT) {
 			Ref<Texture> tex = value;
@@ -751,8 +761,7 @@ void Terrain3DMaterial::_update_shader() {
 	TERRAIN_RS->material_set_param(_material, "_background_mode", _world_background);
 
 	// If no noise texture, generate one
-	if (_active_params.has("noise_texture") && TERRAIN_RS->material_get_param(_material, "noise_texture").get_type() == Variant::NIL)
-	{
+	if (_active_params.has("noise_texture") && TERRAIN_RS->material_get_param(_material, "noise_texture").get_type() == Variant::NIL) {
 		LOG(INFO, "Generating default noise_texture for shader");
 		Ref<FastNoiseLite> fnoise;
 		fnoise.instantiate();
@@ -787,8 +796,7 @@ void Terrain3DMaterial::_update_shader() {
 		_set("noise_texture", noise_tex);
 	}
 
-	if (GetMaterialRvtRid().is_valid())
-	{
+	if (GetMaterialRvtRid().is_valid()) {
 		SyncRvtWriters(UPDATE_ARRAYS);
 		InvalidateMaterialRvt();
 	}
@@ -973,8 +981,7 @@ void Terrain3DMaterial::update(uint32_t p_flags) {
 	_update_uniforms(_material, p_flags);
 	IS_INIT(VOID);
 	SyncRvtWriters(p_flags);
-	if (GetMaterialRvtRid().is_valid())
-	{
+	if (GetMaterialRvtRid().is_valid()) {
 		const AABB aabbEdited = (p_flags == REGION_ARRAYS && _terrain->get_data()) ? _terrain->get_data()->GetLastUpdateArea() : AABB();
 		InvalidateMaterialRvt(aabbEdited);
 	}
@@ -989,8 +996,7 @@ void Terrain3DMaterial::set_displacement_scale(const real_t p_displacement_scale
 	SET_IF_DIFF(_displacement_scale, CLAMP(p_displacement_scale, 0.f, 2.f));
 	LOG(INFO, "Setting displacement scale: ", _displacement_scale);
 	update();
-	if (_terrain && _terrain->GetGpuDriven())
-	{
+	if (_terrain && _terrain->GetGpuDriven()) {
 		_terrain->GetGpuDriven()->UpdateInstance();
 	}
 }
@@ -1014,10 +1020,8 @@ void Terrain3DMaterial::set_texture_filtering(const TextureFiltering p_filtering
 	SET_IF_DIFF(_texture_filtering, p_filtering);
 	LOG(INFO, "Setting texture filtering: ", _texture_filtering);
 	const bool bAnisotropic = _texture_filtering == LINEAR_ANISOTROPIC || _texture_filtering == NEAREST_ANISOTROPIC;
-	for (const MaterialPageWriter &stWriter : arrRvtWriters)
-	{
-		if (stWriter.ridSurface.is_valid())
-		{
+	for (const MaterialPageWriter &stWriter : arrRvtWriters) {
+		if (stWriter.ridSurface.is_valid()) {
 			TERRAIN_RS->RuntimeVirtualTextureSetMaterialWriter(stWriter.ridSurface, stWriter.ridInstance, bAnisotropic ? 4 : 1);
 		}
 	}
@@ -1049,7 +1053,7 @@ void Terrain3DMaterial::set_projection_enabled(const bool p_enabled) {
 }
 
 void Terrain3DMaterial::set_max_regions(const RegionMaximum p_max) {
-	SET_IF_DIFF(_max_regions, RegionMaximum(CLAMP(Math::closest_power_of_2(uint32_t(p_max)), 64, 1024)));
+	SET_IF_DIFF(_max_regions, RegionMaximum(CLAMP(Math::closest_power_of_2(uint32_t(p_max)), 64U, 1024U)));
 	LOG(INFO, "Set max region count: ", _max_regions);
 	_update_shader();
 }
@@ -1088,8 +1092,7 @@ void Terrain3DMaterial::set_buffer_shader_override(const Ref<Shader> &p_shader) 
 
 void Terrain3DMaterial::set_shader_param(const StringName &p_name, const Variant &p_value) {
 	LOG(INFO, "Setting shader parameter: ", p_name, " = ", p_value);
-	if (String(p_name).begins_with("_") && _material.is_valid())
-	{
+	if (String(p_name).begins_with("_") && _material.is_valid()) {
 		TERRAIN_RS->material_set_param(_material, p_name, p_value);
 	} else {
 		_set(p_name, p_value);
@@ -1099,8 +1102,7 @@ void Terrain3DMaterial::set_shader_param(const StringName &p_name, const Variant
 Variant Terrain3DMaterial::get_shader_param(const StringName &p_name) const {
 	LOG(INFO, "Getting shader parameter: ", p_name);
 	Variant value;
-	if (String(p_name).begins_with("_") && _material.is_valid())
-	{
+	if (String(p_name).begins_with("_") && _material.is_valid()) {
 		value = TERRAIN_RS->material_get_param(_material, p_name);
 	} else {
 		_get(p_name, value);
@@ -1305,19 +1307,17 @@ Error Terrain3DMaterial::save(const String &p_path) {
 
 	// Remove saved shader params that don't exist in either shader
 	Array keys = _shader_params.keys();
-	for (const StringName &name : keys) {
+	for (const StringName param_name : keys) {
 		bool has = false;
-		for (const PropertyInfo &stParam : arrShaderParams)
-		{
-			if (name == stParam.name)
-			{
+		for (const PropertyInfo &stParam : arrShaderParams) {
+			if (param_name == stParam.name) {
 				has = true;
 				break;
 			}
 		}
 		if (!has) {
-			LOG(DEBUG, "'", name, "' not found in shader parameters. Removing from dictionary.");
-			_shader_params.erase(name);
+			LOG(DEBUG, "'", param_name, "' not found in shader parameters. Removing from dictionary.");
+			_shader_params.erase(param_name);
 		}
 	}
 
@@ -1363,28 +1363,24 @@ void Terrain3DMaterial::_get_property_list(List<PropertyInfo> *p_list) const {
 	}
 
 	Array arrParamList;
-	for (const PropertyInfo &stUniform : arrShaderParams)
-	{
+	for (const PropertyInfo &stUniform : arrShaderParams) {
 		arrParamList.push_back(Dictionary(stUniform));
 	}
 	TypedArray<StringName> new_active_params;
 	Dictionary grouped_params;
 	String strCurrentGroup = StringName("shader_uniforms.general");
 	grouped_params[strCurrentGroup] = Array();
-	for (int i = 0; i < arrParamList.size(); i++)
-	{
+	for (int i = 0; i < arrParamList.size(); i++) {
 		Dictionary dict = arrParamList[i];
 		String strName = dict["name"];
 
 		// An empty name indicates a group being closed, reset to the "general" group.
-		if (strName.is_empty() && i < nBufferParam)
-		{
+		if (strName.is_empty() && i < nBufferParam) {
 			strCurrentGroup = StringName("shader_uniforms.general");
 		}
 
 		// Filter out private uniforms that start with _ and nulls
-		if (!strName.begins_with("_") && !strName.is_empty())
-		{
+		if (!strName.begins_with("_") && !strName.is_empty()) {
 			uint64_t use = dict["usage"];
 			if (use == PROPERTY_USAGE_GROUP) {
 				PackedStringArray split_name = strName.split("::");
@@ -1394,22 +1390,19 @@ void Terrain3DMaterial::_get_property_list(List<PropertyInfo> *p_list) const {
 				dict["usage"] = strName.contains("::") ? PROPERTY_USAGE_SUBGROUP : PROPERTY_USAGE_GROUP;
 			} else {
 				// Filter out duplicate non-groups entries from displacement buffer shader
-				if (new_active_params.has(strName))
-				{
+				if (new_active_params.has(strName)) {
 					continue;
 				}
 				dict["usage"] = PROPERTY_USAGE_EDITOR;
 			}
 			// Filter out extraneous parameters from the inspector if they are not present in the terrain shader.
-			if (i >= nBufferParam && (!new_active_params.has(strName) && use != PROPERTY_USAGE_GROUP) && !strCurrentGroup.contains("Displacement"))
-			{
+			if (i >= nBufferParam && (!new_active_params.has(strName) && use != PROPERTY_USAGE_GROUP) && !strCurrentGroup.contains("Displacement")) {
 				LOG(INFO, "Displacement buffer has active parameter: ", strName, " not present in terrain shader.");
 				continue;
 			}
-			// Write dict to grouped arrays to ensure property list groups are populated contigiously.
+			// Write dict to grouped arrays to ensure property list groups are populated contiguously.
 			Array group;
-			if (grouped_params.has(strCurrentGroup))
-			{
+			if (grouped_params.has(strCurrentGroup)) {
 				group = grouped_params[strCurrentGroup];
 			} else {
 				grouped_params[strCurrentGroup] = Array();
@@ -1426,8 +1419,7 @@ void Terrain3DMaterial::_get_property_list(List<PropertyInfo> *p_list) const {
 			// Also acts as a cache for _get
 			// Property usage above set to EDITOR so it won't be redundantly saved,
 			// which won't get loaded since there is no bound property.
-			if (!_shader_params.has(strName))
-			{
+			if (!_shader_params.has(strName)) {
 				_property_get_revert(strName, _shader_params[strName]);
 			}
 		}
@@ -1468,8 +1460,7 @@ bool Terrain3DMaterial::_property_get_revert(const StringName &p_name, Variant &
 	IS_INIT_COND(!_active_params.has(p_name), false);
 	Variant varProp = TERRAIN_RS->shader_get_parameter_default(get_shader_rid(), p_name);
 	// If the default is nil, check the buffer shader for the default value.
-	if (varProp.get_type() == Variant::NIL)
-	{
+	if (varProp.get_type() == Variant::NIL) {
 		varProp = TERRAIN_RS->shader_get_parameter_default(get_buffer_shader_rid(), p_name);
 	}
 	r_property = varProp;
@@ -1481,21 +1472,17 @@ bool Terrain3DMaterial::_set(const StringName &p_name, const Variant &p_property
 	const bool bAffectsBounds = p_name == StringName("ground_level") || p_name == StringName("world_noise_height") || p_name == StringName("world_noise_offset");
 	if (p_property.get_type() == Variant::NIL) {
 		TERRAIN_RS->material_set_param(_material, p_name, Variant());
-		for (const MaterialPageWriter &stWriter : arrRvtWriters)
-		{
-			if (stWriter.ridMaterial.is_valid())
-			{
+		for (const MaterialPageWriter &stWriter : arrRvtWriters) {
+			if (stWriter.ridMaterial.is_valid()) {
 				TERRAIN_RS->material_set_param(stWriter.ridMaterial, p_name, Variant());
 			}
 		}
-		if (p_name == StringName("dual_scale_near") || p_name == StringName("dual_scale_far"))
-		{
+		if (p_name == StringName("dual_scale_near") || p_name == StringName("dual_scale_far")) {
 			UpdateDetailFeedbackLimits();
 		}
 		InvalidateMaterialRvt();
 		_shader_params.erase(p_name);
-		if (bAffectsBounds && _terrain && _terrain->GetGpuDriven())
-		{
+		if (bAffectsBounds && _terrain && _terrain->GetGpuDriven()) {
 			_terrain->GetGpuDriven()->UpdateInstance();
 		}
 		return true;
@@ -1518,24 +1505,19 @@ bool Terrain3DMaterial::_set(const StringName &p_name, const Variant &p_property
 		TERRAIN_RS->material_set_param(_material, p_name, p_property);
 		TERRAIN_RS->material_set_param(_buffer_material, p_name, p_property);
 	}
-	if (GetMaterialRvtRid().is_valid())
-	{
+	if (GetMaterialRvtRid().is_valid()) {
 		const Variant varValue = TERRAIN_RS->material_get_param(_material, p_name);
-		for (const MaterialPageWriter &stWriter : arrRvtWriters)
-		{
-			if (stWriter.ridMaterial.is_valid())
-			{
+		for (const MaterialPageWriter &stWriter : arrRvtWriters) {
+			if (stWriter.ridMaterial.is_valid()) {
 				TERRAIN_RS->material_set_param(stWriter.ridMaterial, p_name, varValue);
 			}
 		}
-		if (p_name == StringName("dual_scale_near") || p_name == StringName("dual_scale_far"))
-		{
+		if (p_name == StringName("dual_scale_near") || p_name == StringName("dual_scale_far")) {
 			UpdateDetailFeedbackLimits();
 		}
 		InvalidateMaterialRvt();
 	}
-	if (bAffectsBounds && _terrain && _terrain->GetGpuDriven())
-	{
+	if (bAffectsBounds && _terrain && _terrain->GetGpuDriven()) {
 		_terrain->GetGpuDriven()->UpdateInstance();
 	}
 	return true;

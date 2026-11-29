@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  TerrainGPUDrivenRD.cpp                                               */
+/*  TerrainGPUDrivenRD.cpp                                                */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -30,12 +30,11 @@
 
 #include "TerrainGPUDrivenRD.h"
 
-#include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
-
 #include "core/object/callable_mp.h"
 #include "servers/rendering/renderer_geometry_instance.h"
 #include "servers/rendering/renderer_rd/storage_rd/mesh_storage.h"
 #include "servers/rendering/renderer_rd/storage_rd/texture_storage.h"
+#include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
 #include "servers/rendering/rendering_server_globals.h"
 
 namespace RendererRD
@@ -278,7 +277,7 @@ void TerrainGPUDrivenRD::Dispatch(RID in_ridId, const RenderingMethod::GPUTerrai
 			struct
 			{
 				float arrDomain[4];
-				float arrRange[4];
+				float arrHeightRange[4];
 				uint32_t arrGrid[4];
 			} stConfig = {
 				{ float(stT.rectHeightDomain.position.x), float(stT.rectHeightDomain.position.y), float(stT.rectHeightDomain.size.x), float(stT.rectHeightDomain.size.y) },
@@ -303,8 +302,8 @@ void TerrainGPUDrivenRD::Dispatch(RID in_ridId, const RenderingMethod::GPUTerrai
 		RD::Uniform stHeightBounds(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 3, ridCullSampler);
 		stHeightBounds.append_id(ridBounds);
 		ridCullSet = pCache->get_cache(ridCull, 0, stOutput, stNodes, stHeightBounds,
-									 RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 4, stW.ridFeedback), RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 5, stW.ridConfiguration),
-									 RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 6, stW.ridCompaction));
+									   RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 4, stW.ridFeedback), RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 5, stW.ridConfiguration),
+									   RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 6, stW.ridCompaction));
 		ridFinalizeSet = pCache->get_cache(ridFinalize, 0, stArgs, RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 3, stW.ridCompaction));
 	}
 	else

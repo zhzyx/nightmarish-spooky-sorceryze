@@ -1,13 +1,42 @@
+/**************************************************************************/
+/*  Terrain3DMaterialRVT.cpp                                              */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "terrain_3d_material.h"
-
-#include "servers/rendering/rendering_server.h"
-#include "scene/resources/3d/world_3d.h"
-
+#include "Terrain3DQuadtree.h"
 #include "terrain_3d.h"
 #include "terrain_3d_data.h"
-#include "Terrain3DQuadtree.h"
+#include "terrain_3d_material.h"
+
+#include "scene/resources/3d/world_3d.h"
+#include "servers/rendering/rendering_server.h"
 
 namespace
 {
@@ -171,7 +200,7 @@ void Terrain3DMaterial::SyncRvtWriters(uint32_t nFlags)
 		}
 		_update_uniforms(ridWriter, nFlags);
 		BindWriterHeight(arrRvtWriters[nI]);
-		for (const StringName &snParam : _active_params)
+		for (const StringName snParam : _active_params)
 		{
 			TERRAIN_RS->material_set_param(ridWriter, snParam, TERRAIN_RS->material_get_param(_material, snParam));
 		}
@@ -190,7 +219,7 @@ void Terrain3DMaterial::PlaceMaterialVolume(MaterialVolume stVolume, const Rect2
 	xformVolume.basis.scale(Vector3(fSide, vRvtVolumeHeights.y - vRvtVolumeHeights.x, fSide));
 	xformVolume.origin = Vector3(vOrigin.x + fSide * 0.5, (vRvtVolumeHeights.x + vRvtVolumeHeights.y) * 0.5, vOrigin.y + fSide * 0.5);
 	// Rolling edge pages can become interior pages on the next step. Render the
-	// full border even for the single coarsest tile, keeping UVs in world metres.
+	// full border even for the single coarsest tile, keeping UVs in world meters.
 	const real_t fPlaneSide = stVolume >= DETAIL_NEAR_VOLUME ? fSide * (1.0 + 2.0 * MATERIAL_BORDER / DETAIL_TILE) : fSide;
 	TERRAIN_RS->instance_set_transform(stWriter.ridInstance, Transform3D(Basis().scaled(Vector3(fPlaneSide, 1, fPlaneSide)), xformVolume.origin));
 	TERRAIN_RS->RuntimeVirtualTextureSetTransform(stWriter.ridSurface, xformVolume);
@@ -264,8 +293,8 @@ void Terrain3DMaterial::UpdateRuntimeVirtualTexture()
 		rectDetailExtent = Rect2i(Vector2i(vCenter) - V2I(DETAIL_SIDE / 2), V2I(DETAIL_SIDE));
 	}
 	const bool bSameGrid = GetMaterialRvtRid().is_valid() && rectExtent == rectRvtExtent && rectOuterExtent == rectRvtOuterExtent &&
-						   fSpacing == fRvtSpacing && ridScenario == ridRvtScenario && arrRvtWriters[WORLD_VOLUME].ridSurface.is_valid() == bFarWriter &&
-						   arrRvtWriters[DETAIL_NEAR_VOLUME].ridSurface.is_valid() == bDetail && arrRvtWriters[DETAIL_FAR_VOLUME].ridSurface.is_valid() == (bDetail && _dual_scaling_enabled);
+			fSpacing == fRvtSpacing && ridScenario == ridRvtScenario && arrRvtWriters[WORLD_VOLUME].ridSurface.is_valid() == bFarWriter &&
+			arrRvtWriters[DETAIL_NEAR_VOLUME].ridSurface.is_valid() == bDetail && arrRvtWriters[DETAIL_FAR_VOLUME].ridSurface.is_valid() == (bDetail && _dual_scaling_enabled);
 	const bool bHeightChanged = vHeights.x < vRvtVolumeHeights.x || vHeights.y > vRvtVolumeHeights.y;
 	if (bSameGrid)
 	{
@@ -306,7 +335,7 @@ void Terrain3DMaterial::UpdateRuntimeVirtualTexture()
 		_terrain->get_data()->SetNativeHeightRequired(true);
 	}
 	refRvtPlane.instantiate();
-	// Geometry is in world metres. The page camera clips this flat plane to each tile,
+	// Geometry is in world meters. The page camera clips this flat plane to each tile,
 	// and the writer reconstructs the terrain height at every fragment for projection.
 	refRvtPlane->set_size(Vector2(1, 1));
 	refRvtWriterShader.instantiate();

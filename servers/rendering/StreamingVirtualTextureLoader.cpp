@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  StreamingVirtualTextureLoader.cpp                                    */
+/*  StreamingVirtualTextureLoader.cpp                                     */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -34,9 +34,8 @@
 // [ZXB] Asynchronous Streaming Virtual Texture tile loader.
 #pragma endregion
 
-#include "StreamingVirtualTextureFile.h"
-
 #include "core/io/file_access.h"
+#include "servers/rendering/StreamingVirtualTextureFile.h"
 
 void StreamingVirtualTextureLoader::Configure(const String &in_strPath)
 {

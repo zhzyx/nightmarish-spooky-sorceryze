@@ -1,18 +1,48 @@
+/**************************************************************************/
+/*  terrain_3d_collision.cpp                                              */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/config/engine.h"
-#include "scene/resources/3d/height_map_shape_3d.h"
-#include "core/os/time.h"
-#include "scene/resources/3d/world_3d.h"
-
-#include "scene/main/scene_tree.h"
+#include "terrain_3d_collision.h"
 
 #include "constants.h"
 #include "logger.h"
 #include "terrain_3d.h"
-#include "terrain_3d_collision.h"
 #include "terrain_3d_data.h"
 #include "terrain_3d_util.h"
+
+#include "core/config/engine.h"
+#include "core/os/time.h"
+#include "scene/main/scene_tree.h"
+#include "scene/resources/3d/height_map_shape_3d.h"
+#include "scene/resources/3d/world_3d.h"
 
 ///////////////////////////
 // Private Functions
@@ -276,8 +306,7 @@ void Terrain3DCollision::update(const Vector2i &p_region_loc, const bool p_rebui
 		real_t radius_sqr = real_t(_radius * _radius);
 		Vector2i shape_offset = V2I(_shape_size / 2); // offset meters to top left corner of shape
 		int nShapeCount = is_editor_mode() ? _shapes.size() : TERRAIN_PS->body_get_shape_count(_static_body_rid);
-		for (int i = 0; i < nShapeCount; i++)
-		{
+		for (int i = 0; i < nShapeCount; i++) {
 			Vector3 shape_global_pos = _shape_get_position(i);
 			if (p_rebuild || shape_global_pos.x > 1e20f) {
 				inactive_shape_ids.push_back(i);
@@ -351,7 +380,6 @@ void Terrain3DCollision::update(const Vector2i &p_region_loc, const bool p_rebui
 
 	} else {
 		// Full collision
-		int shape_count = _terrain->get_data()->get_region_count();
 		int region_size = _terrain->get_region_size();
 		TypedArray<Vector2i> region_locs = _terrain->get_data()->get_region_locations();
 		for (int i = 0; i < region_locs.size(); i++) {
@@ -382,8 +410,7 @@ void Terrain3DCollision::destroy() {
 	// Physics Server
 	if (_static_body_rid.is_valid()) {
 		// Shape IDs change as they are freed, so it's not safe to iterate over them while freeing.
-		while (TERRAIN_PS->body_get_shape_count(_static_body_rid) > 0)
-		{
+		while (TERRAIN_PS->body_get_shape_count(_static_body_rid) > 0) {
 			RID ridRid = TERRAIN_PS->body_get_shape(_static_body_rid, 0);
 			LOG(DEBUG, "Freeing CollisionShape RID ", ridRid);
 			TERRAIN_PS->free_rid(ridRid);
@@ -395,7 +422,7 @@ void Terrain3DCollision::destroy() {
 	}
 
 	// Scene Tree
-	for (int i = 0; i < _shapes.size(); i++) {
+	for (size_t i = 0; i < _shapes.size(); i++) {
 		CollisionShape3D *shape = _shapes[i];
 		LOG(DEBUG, "Freeing CollisionShape3D ", i, " ", shape->get_name());
 		remove_from_tree(shape);

@@ -37,8 +37,8 @@
 #include "servers/rendering/renderer_rd/storage_rd/mesh_storage.h"
 #include "servers/rendering/renderer_rd/storage_rd/particles_storage.h"
 #include "servers/rendering/renderer_rd/storage_rd/texture_storage.h"
-#include "servers/rendering/renderer_scene_cull.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
+#include "servers/rendering/renderer_scene_cull.h"
 #include "servers/rendering/rendering_device.h"
 #include "servers/rendering/rendering_server_default.h"
 #include "servers/rendering/rendering_server_globals.h"
@@ -92,10 +92,12 @@ void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_voxelgi() 
 	}
 }
 
-void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_fsr2(RendererRD::FSR2Effect *p_effect) {
-	if (fsr2_context == nullptr) {
-		fsr2_context = p_effect->create_context(render_buffers->get_internal_size(), render_buffers->get_target_size());
+RendererRD::FSR2Context *RenderForwardClustered::RenderBufferDataForwardClustered::GetFsr2Context(RendererRD::FSR2Effect *pEffect, uint32_t nView) {
+	ERR_FAIL_INDEX_V(nView, RendererSceneRender::MAX_RENDER_VIEWS, nullptr);
+	if (!fsr2Contexts[nView]) {
+		fsr2Contexts[nView] = pEffect->create_context(render_buffers->get_internal_size(), render_buffers->get_target_size());
 	}
+	return fsr2Contexts[nView];
 }
 
 #ifdef METAL_MFXTEMPORAL_ENABLED
@@ -133,9 +135,13 @@ void RenderForwardClustered::RenderBufferDataForwardClustered::free_data() {
 		cluster_builder = nullptr;
 	}
 
-	if (fsr2_context) {
-		memdelete(fsr2_context);
-		fsr2_context = nullptr;
+	stTemporalUpscaler.Reset();
+	nHistoryGeneration = UINT64_MAX;
+	for (RendererRD::FSR2Context *&pContext : fsr2Contexts) {
+		if (pContext) {
+			memdelete(pContext);
+			pContext = nullptr;
+		}
 	}
 
 #ifdef METAL_MFXTEMPORAL_ENABLED
@@ -639,11 +645,9 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 // [ZXB] GPU-driven terrain: quadtree tiles selected by a compute pass, drawn with indirect draws.
 // Mirrors the instance draw bindings: vertex/index arrays, the material uniform set, the per-draw
 // pipeline for this pass mode and the 16 byte (non ubershader) push constant block.
-void RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams)
-{
+void RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams) {
 	const HashMap<RID, RenderingMethod::GPUTerrain> *pMap = RSG::scene->GpuDrivenTerrainGetMap();
-	if (!pMap || pMap->is_empty())
-	{
+	if (!pMap || pMap->is_empty()) {
 		return;
 	}
 	RenderingDevice *pRd = RenderingDevice::get_singleton();
@@ -655,79 +659,63 @@ void RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID
 	stPipelineKey.ubershader = 0;
 	stPipelineKey.primitive_type = RSE::PRIMITIVE_TRIANGLES;
 
-	switch (pParams->pass_mode)
-	{
-	case PASS_MODE_COLOR: {
-		stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
-	}
-	break;
-	case PASS_MODE_SHADOW_DP: {
-		stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_DP;
-	}
-	break;
-	case PASS_MODE_SHADOW:
-	case PASS_MODE_DEPTH: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS;
-	}
-	break;
-	case PASS_MODE_DEPTH_NORMAL_ROUGHNESS: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS;
-	}
-	break;
-	case PASS_MODE_DEPTH_NORMAL_ROUGHNESS_VOXEL_GI: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI;
-	}
-	break;
-	default: {
-		return; // Not drawn in this pass mode.
-	}
+	switch (pParams->pass_mode) {
+		case PASS_MODE_COLOR: {
+			stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
+		} break;
+		case PASS_MODE_SHADOW_DP: {
+			stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_DP;
+		} break;
+		case PASS_MODE_SHADOW:
+		case PASS_MODE_DEPTH: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS;
+		} break;
+		case PASS_MODE_DEPTH_NORMAL_ROUGHNESS: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS;
+		} break;
+		case PASS_MODE_DEPTH_NORMAL_ROUGHNESS_VOXEL_GI: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI;
+		} break;
+		default: {
+			return; // Not drawn in this pass mode.
+		}
 	}
 
 	stPipelineKey.color_pass_flags = pParams->pass_mode == PASS_MODE_COLOR ? pParams->color_pass_flags : 0;
 	// The terrain is opaque: skip transparent, specular-split and motion vector variants, which are
 	// separate sub-passes over the same framebuffer.
-	if (pParams->pass_mode == PASS_MODE_COLOR && (pParams->color_pass_flags & (COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_SEPARATE_SPECULAR | COLOR_PASS_FLAG_MOTION_VECTORS)))
-	{
+	if (pParams->pass_mode == PASS_MODE_COLOR && (pParams->color_pass_flags & (COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_SEPARATE_SPECULAR | COLOR_PASS_FLAG_MOTION_VECTORS))) {
 		return;
 	}
 
 	bool bIsShadow = pParams->pass_mode == PASS_MODE_SHADOW || pParams->pass_mode == PASS_MODE_SHADOW_DP;
 
-	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stKv : *pMap)
-	{
+	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stKv : *pMap) {
 		const RenderingMethod::GPUTerrain &stT = stKv.value;
-		if (!stT.bEnabled || !stT.ridMaterial.is_valid() || !stT.ridVertexArray.is_valid())
-		{
+		if (!stT.bEnabled || !stT.ridMaterial.is_valid() || !stT.ridVertexArray.is_valid()) {
 			continue;
 		}
-		if ((stT.nRenderLayers & nTerrainCullCameraLayers) == 0)
-		{
+		if ((stT.nRenderLayers & nTerrainCullCameraLayers) == 0) {
 			continue; // Not visible to this camera (e.g. the mouse picking viewport on layer 32).
 		}
 		RID ridIndirect;
 		uint32_t nOffset = 0;
-		if (bIsShadow)
-		{
-			if (!stT.bCastShadows)
-			{
+		if (bIsShadow) {
+			if (!stT.bCastShadows) {
 				continue;
 			}
 			ridIndirect = stT.ridIndirectShadow;
 			nOffset = stT.nIndirectShadowOffset;
-		}
-		else
-		{
+		} else {
 			ridIndirect = stT.ridIndirectColor;
 			nOffset = stT.nIndirectColorOffset;
 		}
-		if (!ridIndirect.is_valid())
-		{
+		if (!ridIndirect.is_valid()) {
 			continue;
 		}
 
 		SceneShaderForwardClustered::ShaderData *pShader = static_cast<SceneShaderForwardClustered::ShaderData *>(pMaterialStorage->material_get_shader_data(stT.ridMaterial));
-		if (!pShader)
-		{
+		if (!pShader) {
 			continue;
 		}
 
@@ -743,16 +731,14 @@ void RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID
 		stSpecialization.use_light_soft_shadows = false;
 		stSpecialization.use_lightmap_specular = false;
 		stSpecialization.material_feedback = false;
-		if (pParams->pass_mode == PASS_MODE_COLOR)
-		{
+		if (pParams->pass_mode == PASS_MODE_COLOR) {
 			stSpecialization.use_directional_soft_shadows = pParams->use_directional_soft_shadow;
 		}
 		stPipelineKey.shader_specialization = stSpecialization;
 
 		uint64_t nPipelineHash = stPipelineKey.hash();
 		RID ridPipelineRd = pShader->pipeline_hash_map.get_pipeline(stPipelineKey, nPipelineHash, false, RSE::PIPELINE_SOURCE_SPECIALIZATION);
-		if (!ridPipelineRd.is_valid())
-		{
+		if (!ridPipelineRd.is_valid()) {
 			continue;
 		}
 
@@ -760,8 +746,7 @@ void RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID
 		pRd->draw_list_bind_index_array(nDrawList, stT.ridIndexArray);
 		pRd->draw_list_bind_render_pipeline(nDrawList, ridPipelineRd);
 		RID ridMaterialUniformSet = pMaterialStorage->MaterialGetUniformSet(stT.ridMaterial);
-		if (ridMaterialUniformSet.is_valid() && pRd->uniform_set_is_valid(ridMaterialUniformSet))
-		{
+		if (ridMaterialUniformSet.is_valid() && pRd->uniform_set_is_valid(ridMaterialUniformSet)) {
 			pRd->draw_list_bind_uniform_set(nDrawList, ridMaterialUniformSet, MATERIAL_UNIFORM_SET);
 		}
 		SceneState::PushConstant stPushConstant = {};
@@ -1937,12 +1922,11 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		rb_data = rb->get_custom_data(RB_SCOPE_FORWARD_CLUSTERED);
 	}
 	// Keep the main-camera LOD for every pass, including off-screen shadow casters.
-	if (pTerrainGpuDriven)
-	{
+	if (pTerrainGpuDriven) {
 		nTerrainCullCameraLayers = p_render_data->scene_data->camera_visible_layers;
 		pTerrainGpuDriven->BeginView(rb->get_render_target(), nTerrainCullCameraLayers,
-									 p_render_data->scene_data->cam_projection, p_render_data->scene_data->cam_transform,
-									 p_render_data->instances);
+				p_render_data->scene_data->cam_projection, p_render_data->scene_data->cam_transform,
+				p_render_data->instances);
 	}
 
 	bool is_reflection_probe = p_render_data->reflection_probe.is_valid();
@@ -2013,10 +1997,16 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	enum {
 		SCALE_NONE,
 		SCALE_FSR2,
+		SCALE_VENDOR,
 		SCALE_MFX,
 	} scale_type = SCALE_NONE;
 
 	switch (rb->get_scaling_3d_mode()) {
+		case RSE::VIEWPORT_SCALING_3D_MODE_DLSS_SR:
+		case RSE::VIEWPORT_SCALING_3D_MODE_AMD_FSR:
+		case RSE::VIEWPORT_SCALING_3D_MODE_AUTO:
+			scale_type = SCALE_VENDOR;
+			break;
 		case RSE::VIEWPORT_SCALING_3D_MODE_FSR2:
 			scale_type = SCALE_FSR2;
 			break;
@@ -2415,8 +2405,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		}
 	}
 	_pre_opaque_render(p_render_data, using_ssao, using_ssil, using_ssr, using_sscs, using_sdfgi || using_voxelgi, normal_roughness_views, rb_data.is_valid() && rb_data->has_voxelgi() ? rb_data->get_voxelgi() : RID());
-	if (pTerrainGpuDriven)
-	{
+	if (pTerrainGpuDriven) {
 		pTerrainGpuDriven->EndShadows();
 	}
 
@@ -2709,16 +2698,19 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	}
 
 	if (rb_data.is_valid() && (using_upscaling || using_taa)) {
-		if (scale_type == SCALE_FSR2) {
-			rb_data->ensure_fsr2(fsr2_effect);
+		if (scale_type == SCALE_FSR2 || scale_type == SCALE_VENDOR) {
+			if (scale_type == SCALE_VENDOR) {
+				motion_vectors_store->process(rb, p_render_data->scene_data->cam_projection, p_render_data->scene_data->cam_transform,
+						p_render_data->scene_data->prev_cam_projection, p_render_data->scene_data->prev_cam_transform, true);
+			}
 
 			RID exposure;
 			if (RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes)) {
 				exposure = luminance->get_current_luminance_buffer(rb);
 			}
 
-			RD::get_singleton()->draw_command_begin_label("FSR2");
-			RENDER_TIMESTAMP("FSR2");
+			RD::get_singleton()->draw_command_begin_label("Temporal Upscaling");
+			RENDER_TIMESTAMP("Temporal Upscaling");
 
 			for (uint32_t v = 0; v < rb->get_view_count(); v++) {
 				real_t fov = p_render_data->scene_data->cam_projection.get_fov();
@@ -2726,13 +2718,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 				real_t fovy = p_render_data->scene_data->cam_projection.get_fovy(fov, 1.0 / aspect);
 				Vector2 jitter = p_render_data->scene_data->taa_jitter * Vector2(rb->get_internal_size()) * 0.5f;
 				RendererRD::FSR2Effect::Parameters params;
-				params.context = rb_data->get_fsr2_context();
+				params.context = nullptr;
 				params.internal_size = rb->get_internal_size();
 				params.sharpness = CLAMP(1.0f - (rb->get_fsr_sharpness() / 2.0f), 0.0f, 1.0f);
 				params.color = rb->get_internal_texture(v);
 				params.depth = rb->get_depth_texture(v);
 				params.velocity = rb->get_velocity_buffer(false, v);
-				params.reactive = rb->get_internal_texture_reactive(v);
+				if (scale_type == SCALE_VENDOR) {
+					params.reactive = rb->get_texture_slice(RB_SCOPE_BUFFERS, RB_TEX_REACTIVE_MASK, v, 0);
+				}
 				params.exposure = exposure;
 				params.output = rb->get_upscaled_texture(v);
 				params.z_near = p_render_data->scene_data->z_near;
@@ -2740,7 +2734,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 				params.fovy = fovy;
 				params.jitter = jitter;
 				params.delta_time = float(time_step);
-				params.reset_accumulation = false; // FIXME: The engine does not provide a way to reset the accumulation.
+				params.reset_accumulation = rb->nHistoryGeneration != rb_data->nHistoryGeneration;
 
 				Projection correction;
 				correction.set_depth_correction(true, true, false);
@@ -2751,8 +2745,14 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 				const Transform3D &cur_transform = p_render_data->scene_data->cam_transform;
 				params.reprojection = (correction * prev_proj) * prev_transform.affine_inverse() * cur_transform * (correction * cur_proj).inverse();
 
+				if (scale_type == SCALE_VENDOR && rb_data->stTemporalUpscaler.Dispatch(rb, params, p_render_data->scene_data->cam_transform, v)) {
+					continue;
+				}
+				params.reactive = rb->get_internal_texture_reactive(v);
+				params.context = rb_data->GetFsr2Context(fsr2_effect, v);
 				fsr2_effect->upscale(params);
 			}
+			rb_data->nHistoryGeneration = rb->nHistoryGeneration;
 
 			RD::get_singleton()->draw_command_end_label();
 		} else if (scale_type == SCALE_MFX) {
@@ -3114,8 +3114,7 @@ void RenderForwardClustered::_render_shadow_append(RID p_framebuffer, const Page
 		shadow_pass.element_count = render_list_size;
 		shadow_pass.flip_cull = flip_cull;
 		shadow_pass.pass_mode = pass_mode;
-		if (pTerrainGpuDriven)
-		{
+		if (pTerrainGpuDriven) {
 			pTerrainGpuDriven->GatherBuffers(p_instances, shadow_pass.arrTerrainBuffers);
 			shadow_pass.projTerrainVp = p_projection * Projection(p_transform.affine_inverse());
 			shadow_pass.bTerrainPancake = p_use_pancake;
@@ -3155,10 +3154,9 @@ void RenderForwardClustered::_render_shadow_end() {
 	RD::get_singleton()->draw_command_begin_label("Shadow Render");
 
 	for (SceneState::ShadowPass &shadow_pass : scene_state.shadow_passes) {
-		if (pTerrainGpuDriven)
-		{
+		if (pTerrainGpuDriven) {
 			pTerrainGpuDriven->SelectShadow(shadow_pass.projTerrainVp, shadow_pass.bTerrainPancake,
-											shadow_pass.pass_mode == PASS_MODE_SHADOW_DP, shadow_pass.arrTerrainBuffers);
+					shadow_pass.pass_mode == PASS_MODE_SHADOW_DP, shadow_pass.arrTerrainBuffers);
 		}
 		RenderListParameters render_list_parameters(render_list[RENDER_LIST_SECONDARY].elements.ptr() + shadow_pass.element_from, render_list[RENDER_LIST_SECONDARY].element_info.ptr() + shadow_pass.element_from, shadow_pass.element_count, shadow_pass.flip_cull, shadow_pass.pass_mode, 0, true, false, shadow_pass.rp_uniform_set, false, Vector2(), shadow_pass.lod_distance_multiplier, shadow_pass.screen_mesh_lod_threshold, 1, shadow_pass.element_from);
 		_render_list_with_draw_list(&render_list_parameters, shadow_pass.framebuffer, shadow_pass.clear_depth ? RD::DRAW_CLEAR_DEPTH : RD::DRAW_DEFAULT_ALL, Vector<Color>(), 0.0f, 0, shadow_pass.rect);
@@ -5550,15 +5548,14 @@ RenderForwardClustered::RenderForwardClustered() {
 	taa = memnew(RendererRD::TAA);
 	fsr2_effect = memnew(RendererRD::FSR2Effect);
 	ss_effects = memnew(RendererRD::SSEffects);
-#ifdef METAL_MFXTEMPORAL_ENABLED
 	motion_vectors_store = memnew(RendererRD::MotionVectorsStore);
+#ifdef METAL_MFXTEMPORAL_ENABLED
 	mfx_temporal_effect = memnew(RendererRD::MFXTemporalEffect);
 #endif
 }
 
 RenderForwardClustered::~RenderForwardClustered() {
-	if (pTerrainGpuDriven != nullptr)
-	{
+	if (pTerrainGpuDriven != nullptr) {
 		memdelete(pTerrainGpuDriven);
 		pTerrainGpuDriven = nullptr;
 	}
@@ -5584,11 +5581,11 @@ RenderForwardClustered::~RenderForwardClustered() {
 		mfx_temporal_effect = nullptr;
 	}
 
+#endif
 	if (motion_vectors_store) {
 		memdelete(motion_vectors_store);
 		motion_vectors_store = nullptr;
 	}
-#endif
 
 	RD::get_singleton()->free_rid(shadow_sampler);
 	RSG::light_storage->directional_shadow_atlas_set_size(0);

@@ -3,7 +3,7 @@
 	<brief_description>
 	</brief_description>
 	<description>
-		Terrain3D divides all data into regions which fit on a grid in the world. These coordinates are called region locations. The map data are stored in instances of [Terrain3DRegion], which are saved to individual files. This class manages region loading, unloading, data retreival and manipulation.
+		Terrain3D divides all data into regions which fit on a grid in the world. These coordinates are called region locations. The map data are stored in instances of [Terrain3DRegion], which are saved to individual files. This class manages region loading, unloading, data retrieval and manipulation.
 	</description>
 	<tutorials>
 	</tutorials>
@@ -447,7 +447,7 @@
 			<param index="0" name="region_location" type="Vector2i" />
 			<param index="1" name="directory" type="String" default="&quot;&quot;" />
 			<param index="2" name="save_16_bit" type="bool" default="false" />
-			<param index="3" name="color_compress_mode" type="int" enum="CompressMode" default="5" />
+			<param index="3" name="color_compress_mode" type="int" enum="Terrain3D.CompressMode" default="5" />
 			<description>
 				Saves the specified active region to the directory. See [method Terrain3DRegion.save].
 				- region_location - the region to save.

@@ -1,19 +1,49 @@
+/**************************************************************************/
+/*  Terrain3DGPUDriven.cpp                                                */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright 漏 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
 #include "Terrain3DGPUDriven.h"
 
-#include "core/config/engine.h"
-#include "core/io/image.h"
-#include "servers/rendering/rendering_server.h"
-#include "scene/resources/3d/world_3d.h"
-#include "core/variant/variant.h"
-#include "core/variant/typed_array.h"
-
+#include "Terrain3DQuadtree.h"
 #include "logger.h"
 #include "terrain_3d.h"
 #include "terrain_3d_material.h"
 #include "terrain_3d_mesher.h"
-#include "Terrain3DQuadtree.h"
+
+#include "core/config/engine.h"
+#include "core/io/image.h"
+#include "core/variant/typed_array.h"
+#include "core/variant/variant.h"
+#include "scene/resources/3d/world_3d.h"
+#include "servers/rendering/rendering_server.h"
 
 void Terrain3DGPUDriven::ReleaseGeometry()
 {
@@ -290,7 +320,7 @@ void Terrain3DGPUDriven::Update()
 	const Ref<Terrain3DMaterial> refMaterial = pTerrain->get_material();
 	const bool bCustomDisplacement = pTerrain->get_tessellation_level() > 0 && refMaterial->is_buffer_shader_override_enabled();
 	const bool bUsesNative = !bVtReady || IS_EDITOR || bCustomDisplacement || refMaterial->UsesNativeHeightForMaterialRvt() ||
-							 refMaterial->is_shader_override_enabled() || pTerrain->get_show_jaggedness();
+			refMaterial->is_shader_override_enabled() || pTerrain->get_show_jaggedness();
 	pTerrain->get_data()->SetNativeHeightRequired(bUsesNative);
 }
 
@@ -385,7 +415,7 @@ void Terrain3DGPUDriven::UpdateHeightResources()
 														 nRegionSize, rectExtent.position, rectExtent.size.x);
 		if (bCreate)
 		{
-			for (const Vector2i &vLocation : pData->get_region_locations())
+			for (const Vector2i vLocation : pData->get_region_locations())
 			{
 				const Terrain3DRegion *pRegion = pData->get_region_ptr(vLocation);
 				if (pRegion)

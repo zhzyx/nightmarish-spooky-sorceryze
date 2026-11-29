@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  TestRuntimeVirtualTexturePageManager.cpp                             */
+/*  TestRuntimeVirtualTexturePageManager.cpp                              */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */

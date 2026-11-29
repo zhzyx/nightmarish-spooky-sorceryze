@@ -1,13 +1,45 @@
+/**************************************************************************/
+/*  terrain_3d_material.h                                                 */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#pragma once
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
 #ifndef TERRAIN3D_MATERIAL_CLASS_H
 #define TERRAIN3D_MATERIAL_CLASS_H
 
-#include "scene/resources/shader.h"
-#include "scene/resources/3d/primitive_meshes.h"
-
 #include "constants.h"
 #include "generated_texture.h"
+
+#include "scene/resources/3d/primitive_meshes.h"
+#include "scene/resources/shader.h"
 
 class Terrain3D;
 
@@ -65,14 +97,12 @@ private:
 	GeneratedTexture _generated_dummy;
 
 	// Near and far dual-scale endpoints are independently cacheable material evaluations.
-	struct MaterialPageWriter
-	{
+	struct MaterialPageWriter {
 		RID ridSurface;
 		RID ridInstance;
 		RID ridMaterial;
 	};
-	enum MaterialVolume
-	{
+	enum MaterialVolume {
 		AUTHORED_VOLUME,
 		WORLD_VOLUME,
 		DETAIL_NEAR_VOLUME,
@@ -186,39 +216,31 @@ public:
 
 	void SetMaterialRvtEnabled(bool bEnabled);
 	void SetMaterialRvtFarMipBias(real_t fBias);
-	real_t GetMaterialRvtFarMipBias() const
-	{
+	real_t GetMaterialRvtFarMipBias() const {
 		return fMaterialRvtFarMipBias;
 	}
-	bool GetMaterialRvtEnabled() const
-	{
+	bool GetMaterialRvtEnabled() const {
 		return bMaterialRvtEnabled;
 	}
-	RID GetMaterialRvtRid(bool bFar = false) const
-	{
+	RID GetMaterialRvtRid(bool bFar = false) const {
 		return arrRvtWriters[bFar ? 1 : 0].ridSurface;
 	}
 	void UpdateRuntimeVirtualTexture();
-	void SetMaterialRvtStreamFile(const String &strPath)
-	{
+	void SetMaterialRvtStreamFile(const String &strPath) {
 		SetMaterialStreamPath(0, strPath);
 	}
-	String GetMaterialRvtStreamFile() const
-	{
+	String GetMaterialRvtStreamFile() const {
 		return arrRvtStreamPaths[0];
 	}
-	void SetMaterialRvtFarStreamFile(const String &strPath)
-	{
+	void SetMaterialRvtFarStreamFile(const String &strPath) {
 		SetMaterialStreamPath(1, strPath);
 	}
-	String GetMaterialRvtFarStreamFile() const
-	{
+	String GetMaterialRvtFarStreamFile() const {
 		return arrRvtStreamPaths[1];
 	}
 	Error BakeMaterialSvt(const String &strPath, int nCoarseLevels, bool bFarVariant = false);
 	void SetHeightVtSource(RID ridHeightRvt, RID ridPageTable, RID ridPhysical, Vector4 vGrid, Vector4 vLayout);
-	bool UsesNativeHeightForMaterialRvt() const
-	{
+	bool UsesNativeHeightForMaterialRvt() const {
 		return bMaterialRvtEnabled && !_shader_override_enabled && !ridRvtHeightSource.is_valid();
 	}
 

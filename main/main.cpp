@@ -1833,24 +1833,19 @@ Error Main::setup(const char *execpath, int argc, char *argv[], bool p_second_ph
 				OS::get_singleton()->print("Missing time scale argument, aborting.\n");
 				goto error;
 			}
-		}
-		else if (CVars::RecognizesArg(arg))
-		{
-			if (!CVars::GetSingleton())
-			{
+		} else if (CVars::RecognizesArg(arg)) {
+			if (!CVars::GetSingleton()) {
 				OS::get_singleton()->print("Console variables are unavailable, aborting.\n");
 				goto error;
 			}
 			const bool bHasNext = N != nullptr;
 			const String strNext = bHasNext ? N->get() : String();
 			const CVars::ArgResult stParsed = CVars::GetSingleton()->ParseEngineArg(arg, strNext, bHasNext);
-			if (stParsed.bError)
-			{
+			if (stParsed.bError) {
 				OS::get_singleton()->print("%s\n", stParsed.strMessage.utf8().get_data());
 				goto error;
 			}
-			if (stParsed.bConsumedNext)
-			{
+			if (stParsed.bConsumedNext) {
 				N = N->next();
 			}
 		} else if (arg == "--main-pack") {
@@ -3989,12 +3984,10 @@ Error Main::setup2(bool p_show_boot_logo) {
 	print_verbose("EDITOR API HASH: " + uitos(ClassDB::get_api_hash(ClassDB::API_EDITOR)));
 	MAIN_PRINT("Main: Done");
 
-	if (CVars::GetSingleton())
-	{
+	if (CVars::GetSingleton()) {
 		CVars::GetSingleton()->SyncEngineBuiltins(bTimeScaleCmdline, max_fps >= 0);
 		const String strCvarOutput = CVars::GetSingleton()->ApplyStartup();
-		if (!strCvarOutput.is_empty())
-		{
+		if (!strCvarOutput.is_empty()) {
 			print_line(strCvarOutput);
 		}
 	}
@@ -5012,11 +5005,9 @@ bool Main::iteration() {
 	GodotProfileZoneGroupedFirst(_profile_zone, "prepare");
 	iterating++;
 
-	if (CVars::GetSingleton())
-	{
+	if (CVars::GetSingleton()) {
 		const String strCvarOutput = CVars::GetSingleton()->PollConfigFile();
-		if (!strCvarOutput.is_empty())
-		{
+		if (!strCvarOutput.is_empty()) {
 			print_line(strCvarOutput);
 		}
 	}

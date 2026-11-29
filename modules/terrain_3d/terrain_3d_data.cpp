@@ -1,16 +1,47 @@
+/**************************************************************************/
+/*  terrain_3d_data.cpp                                                   */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include <cstring>
 #include "core/io/dir_access.h"
+
+#include <cstring>
 #ifdef TOOLS_ENABLED
 #include "editor/file_system/editor_file_system.h"
 #endif
+#include "logger.h"
+#include "terrain_3d_data.h"
+
 #include "core/config/engine.h"
 #include "core/io/file_access.h"
 #include "core/io/resource_saver.h"
-
-#include "logger.h"
-#include "terrain_3d_data.h"
 
 ///////////////////////////
 // Private Functions
@@ -119,7 +150,7 @@ void Terrain3DData::set_region_locations(const TypedArray<Vector2i> &p_locations
 // Returns an array of active regions, optionally a shallow or deep copy
 TypedArray<Terrain3DRegion> Terrain3DData::get_regions_active(const bool p_copy, const bool p_deep) const {
 	TypedArray<Terrain3DRegion> region_arr;
-	for (const Vector2i &region_loc : _region_locations) {
+	for (const Vector2i region_loc : _region_locations) {
 		Ref<Terrain3DRegion> region = get_region(region_loc);
 		if (region.is_valid()) {
 			region_arr.push_back(p_copy ? Ref<Terrain3DRegion>(region->duplicate(p_deep)) : region);
@@ -169,7 +200,7 @@ void Terrain3DData::change_region_size(int p_new_size) {
 	// Get current region corners expressed in new region_size coordinates
 	Dictionary new_region_locations;
 	Array region_locations = _regions.keys();
-	for (const Vector2i &region_loc : region_locations) {
+	for (const Vector2i region_loc : region_locations) {
 		const Terrain3DRegion *region = get_region_ptr(region_loc);
 		if (region && !region->is_deleted()) {
 			Vector2i region_position = region->get_location() * _region_size;
@@ -185,7 +216,7 @@ void Terrain3DData::change_region_size(int p_new_size) {
 	// Make new regions to receive copied data
 	TypedArray<Terrain3DRegion> new_regions;
 	Array new_locations = new_region_locations.keys();
-	for (const Vector2i &region_loc : new_locations) {
+	for (const Vector2i region_loc : new_locations) {
 		Ref<Terrain3DRegion> new_region;
 		new_region.instantiate();
 		new_region->set_location(region_loc);
@@ -205,7 +236,7 @@ void Terrain3DData::change_region_size(int p_new_size) {
 	// Remove old data
 	_terrain->get_instancer()->destroy();
 	TypedArray<Terrain3DRegion> old_regions = get_regions_active();
-	for (const Ref<Terrain3DRegion> &region : old_regions) {
+	for (const Ref<Terrain3DRegion> region : old_regions) {
 		remove_region(region, false);
 	}
 
@@ -213,7 +244,7 @@ void Terrain3DData::change_region_size(int p_new_size) {
 	_terrain->set_region_size((Terrain3D::RegionSize)p_new_size);
 
 	// Add new regions and rebuild
-	for (const Ref<Terrain3DRegion> &region : new_regions) {
+	for (const Ref<Terrain3DRegion> region : new_regions) {
 		add_region(region, false);
 	}
 
@@ -374,12 +405,11 @@ void Terrain3DData::remove_region(const Ref<Terrain3DRegion> &p_region, const bo
 void Terrain3DData::save_directory(const String &p_dir) {
 	LOG(INFO, "Saving data files to ", p_dir);
 	Array locations = _regions.keys();
-	for (const Vector2i &region_loc : locations) {
+	for (const Vector2i region_loc : locations) {
 		save_region(region_loc, p_dir, _terrain->get_save_16_bit(), _terrain->get_color_compress_mode());
 	}
 #ifdef TOOLS_ENABLED
-	if (IS_EDITOR && EditorFileSystem::get_singleton() && !EditorFileSystem::get_singleton()->is_scanning())
-	{
+	if (IS_EDITOR && EditorFileSystem::get_singleton() && !EditorFileSystem::get_singleton()->is_scanning()) {
 		EditorFileSystem::get_singleton()->scan();
 	}
 #endif
@@ -399,15 +429,13 @@ void Terrain3DData::save_region(const Vector2i &p_region_loc, const String &p_di
 		LOG(DEBUG, "Removing ", p_region_loc, " from _regions");
 		_regions.erase(p_region_loc);
 		LOG(DEBUG, "File to be deleted: ", path);
-		if (!FileAccess::exists(path))
-		{
+		if (!FileAccess::exists(path)) {
 			LOG(INFO, "File to delete ", path, " doesn't exist. (Maybe from add, undo, save)");
 			return;
 		}
 		Error eOpenError = OK;
 		Ref<DirAccess> refDa = DirAccess::open(p_dir, &eOpenError);
-		if (refDa.is_null())
-		{
+		if (refDa.is_null()) {
 			LOG(ERROR, "Cannot open directory for writing: ", p_dir, " error: ", eOpenError);
 			return;
 		}
@@ -447,8 +475,7 @@ void Terrain3DData::load_directory(const String &p_dir) {
 			continue;
 		}
 		Ref<Terrain3DRegion> refRegion = ResourceLoader::load(path, "Terrain3DRegion", ResourceLoader::CACHE_MODE_REPLACE);
-		if (refRegion.is_null())
-		{
+		if (refRegion.is_null()) {
 			LOG(ERROR, "Cannot load region at ", path);
 			continue;
 		}
@@ -456,10 +483,9 @@ void Terrain3DData::load_directory(const String &p_dir) {
 		if (_regions.is_empty()) {
 			_terrain->set_region_size((Terrain3D::RegionSize)refRegion->get_region_size());
 		} else {
-			if (_terrain->get_region_size() != (Terrain3D::RegionSize)refRegion->get_region_size())
-			{
+			if (_terrain->get_region_size() != (Terrain3D::RegionSize)refRegion->get_region_size()) {
 				LOG(ERROR, "Region size mismatch. First loaded: ", _terrain->get_region_size(), " next: ",
-					refRegion->get_region_size(), " in file: ", path);
+						refRegion->get_region_size(), " in file: ", path);
 				return;
 			}
 		}
@@ -480,24 +506,21 @@ void Terrain3DData::load_directory(const String &p_dir) {
 void Terrain3DData::load_region(const Vector2i &p_region_loc, const String &p_dir, const bool p_update) {
 	LOG(INFO, "Loading region from location ", p_region_loc);
 	String path = p_dir + String("/") + Util::location_to_filename(p_region_loc);
-	if (!FileAccess::exists(path))
-	{
+	if (!FileAccess::exists(path)) {
 		LOG(ERROR, "File ", path, " doesn't exist");
 		return;
 	}
 	Ref<Terrain3DRegion> refRegion = ResourceLoader::load(path, "Terrain3DRegion", ResourceLoader::CACHE_MODE_REPLACE);
-	if (refRegion.is_null())
-	{
+	if (refRegion.is_null()) {
 		LOG(ERROR, "Cannot load region at ", path);
 		return;
 	}
 	if (_regions.is_empty()) {
 		_terrain->set_region_size((Terrain3D::RegionSize)refRegion->get_region_size());
 	} else {
-		if (_terrain->get_region_size() != (Terrain3D::RegionSize)refRegion->get_region_size())
-		{
+		if (_terrain->get_region_size() != (Terrain3D::RegionSize)refRegion->get_region_size()) {
 			LOG(ERROR, "Region size mismatch. First loaded: ", _terrain->get_region_size(), " next: ",
-				refRegion->get_region_size(), " in file: ", path);
+					refRegion->get_region_size(), " in file: ", path);
 			return;
 		}
 	}
@@ -532,167 +555,133 @@ TypedArray<Image> Terrain3DData::get_maps(const MapType p_map_type) const {
 	return TypedArray<Image>();
 }
 
-RID Terrain3DData::SetHeightMapsConsumer(Object *pOwner, bool bActive)
-{
+RID Terrain3DData::SetHeightMapsConsumer(Object *pOwner, bool bActive) {
 	ERR_FAIL_NULL_V(pOwner, RID());
 	const uint64_t nId = pOwner->get_instance_id();
-	if (!bActive)
-	{
-			arrHeightConsumers.erase(nId);
-			return RID();
+	if (!bActive) {
+		arrHeightConsumers.erase(nId);
+		return RID();
 	}
-	if (!arrHeightConsumers.has(nId))
-	{
-			arrHeightConsumers.push_back(nId);
+	if (!arrHeightConsumers.has(nId)) {
+		arrHeightConsumers.push_back(nId);
 	}
 	SetNativeHeightRequired(true);
 	return _generated_height_maps.get_rid();
 }
 
-RID Terrain3DData::get_height_maps_rid()
-{
+RID Terrain3DData::get_height_maps_rid() {
 	bExternalHeightRidRequested = true;
 	SetNativeHeightRequired(true);
 	return _generated_height_maps.get_rid();
 }
 
-void Terrain3DData::SetNativeHeightRequired(bool bRequired)
-{
-	if (!bRequired && !bExternalHeightRidRequested)
-	{
-			for (int nI = arrHeightConsumers.size() - 1; nI >= 0; --nI)
-			{
-			if (!ObjectDB::get_instance(ObjectID(arrHeightConsumers[nI])))
-			{
+void Terrain3DData::SetNativeHeightRequired(bool bRequired) {
+	if (!bRequired && !bExternalHeightRidRequested) {
+		for (int nI = arrHeightConsumers.size() - 1; nI >= 0; --nI) {
+			if (!ObjectDB::get_instance(ObjectID(arrHeightConsumers[nI]))) {
 				arrHeightConsumers.remove_at(nI);
 			}
-			}
+		}
 	}
 	const bool bSuspend = !bRequired && !bExternalHeightRidRequested && arrHeightConsumers.is_empty();
-	if (bNativeHeightsSuspended == bSuspend)
-	{
-			return;
+	if (bNativeHeightsSuspended == bSuspend) {
+		return;
 	}
 	bNativeHeightsSuspended = bSuspend;
-	if (bSuspend)
-	{
-			_generated_height_maps.clear();
-	}
-	else
-	{
-			_height_maps.clear();
-			for (const Vector2i &vLocation : _region_locations)
-			{
+	if (bSuspend) {
+		_generated_height_maps.clear();
+	} else {
+		_height_maps.clear();
+		for (const Vector2i vLocation : _region_locations) {
 			Terrain3DRegion *pRegion = get_region_ptr(vLocation);
-			if (pRegion)
-			{
+			if (pRegion) {
 				_height_maps.push_back(pRegion->get_height_map());
 			}
-			}
-			_generated_height_maps.create(_height_maps);
+		}
+		_generated_height_maps.create(_height_maps);
 	}
-	if (_terrain && _terrain->get_material().is_valid())
-	{
-			const Ref<Terrain3DMaterial> refMaterial = _terrain->get_material();
-			for (RID ridMat : { refMaterial->get_material_rid(), refMaterial->get_buffer_material_rid() })
-			{
-			if (ridMat.is_valid())
-			{
+	if (_terrain && _terrain->get_material().is_valid()) {
+		const Ref<Terrain3DMaterial> refMaterial = _terrain->get_material();
+		for (RID ridMat : { refMaterial->get_material_rid(), refMaterial->get_buffer_material_rid() }) {
+			if (ridMat.is_valid()) {
 				TERRAIN_RS->material_set_param(ridMat, "_height_maps", _generated_height_maps.get_rid());
 			}
-			}
+		}
 	}
 }
 
 // Inputs and output are in native cells; the rectangles are half open.
-Rect2i Terrain3DData::GetChangedMapRect(const PackedByteArray &arrBefore, const PackedByteArray &arrAfter, int nSide)
-{
-	if (arrBefore.ptr() == arrAfter.ptr())
-	{
-			return Rect2i();
+Rect2i Terrain3DData::GetChangedMapRect(const PackedByteArray &arrBefore, const PackedByteArray &arrAfter, int nSide) {
+	if (arrBefore.ptr() == arrAfter.ptr()) {
+		return Rect2i();
 	}
-	if (arrBefore.size() < int64_t(nSide) * nSide * 4 || arrAfter.size() < int64_t(nSide) * nSide * 4)
-	{
-			return Rect2i(0, 0, nSide, nSide);
+	if (arrBefore.size() < int64_t(nSide) * nSide * 4 || arrAfter.size() < int64_t(nSide) * nSide * 4) {
+		return Rect2i(0, 0, nSide, nSide);
 	}
 	const uint8_t *pOld = arrBefore.ptr();
 	const uint8_t *pNow = arrAfter.ptr();
 	Vector2i vLo(nSide, nSide);
 	Vector2i vHi(-1, -1);
-	for (int nY = 0; nY < nSide; ++nY)
-	{
-			const uint8_t *pA = pOld + nY * nSide * sizeof(float);
-			const uint8_t *pB = pNow + nY * nSide * sizeof(float);
-			if (memcmp(pA, pB, nSide * sizeof(float)) == 0)
-			{
+	for (int nY = 0; nY < nSide; ++nY) {
+		const uint8_t *pA = pOld + nY * nSide * sizeof(float);
+		const uint8_t *pB = pNow + nY * nSide * sizeof(float);
+		if (memcmp(pA, pB, nSide * sizeof(float)) == 0) {
 			continue;
-			}
-			int nLeft = 0;
-			int nRight = nSide - 1;
-			while (memcmp(pA + nLeft * sizeof(float), pB + nLeft * sizeof(float), sizeof(float)) == 0)
-			{
+		}
+		int nLeft = 0;
+		int nRight = nSide - 1;
+		while (memcmp(pA + nLeft * sizeof(float), pB + nLeft * sizeof(float), sizeof(float)) == 0) {
 			++nLeft;
-			}
-			while (memcmp(pA + nRight * sizeof(float), pB + nRight * sizeof(float), sizeof(float)) == 0)
-			{
+		}
+		while (memcmp(pA + nRight * sizeof(float), pB + nRight * sizeof(float), sizeof(float)) == 0) {
 			--nRight;
-			}
-			vLo = vLo.min(Vector2i(nLeft, nY));
-			vHi = vHi.max(Vector2i(nRight, nY));
+		}
+		vLo = vLo.min(Vector2i(nLeft, nY));
+		vHi = vHi.max(Vector2i(nRight, nY));
 	}
 	return vHi.x < 0 ? Rect2i() : Rect2i(vLo, vHi - vLo + Vector2i(1, 1));
 }
 
 // Keep enough state to localize direct Image edits as well as editor brush and script edits.
 // Regions share their existing immutable/COW data. Only replaced buffers need a byte scan.
-void Terrain3DData::TrackMaterialEdits(MapType stMapType)
-{
+void Terrain3DData::TrackMaterialEdits(MapType stMapType) {
 	aabbLastUpdateArea = AABB();
-	if (!_terrain || _terrain->get_material().is_null() || !_terrain->get_material()->GetMaterialRvtEnabled())
-	{
-			arrMaterialSnapshots.clear();
-			return;
+	if (!_terrain || _terrain->get_material().is_null() || !_terrain->get_material()->GetMaterialRvtEnabled()) {
+		arrMaterialSnapshots.clear();
+		return;
 	}
 	const int nSlots = REGION_MAP_SIZE * REGION_MAP_SIZE;
 	const bool bInitial = arrMaterialSnapshots.is_empty();
-	if (bInitial)
-	{
-			arrMaterialSnapshots.resize(nSlots * TYPE_MAX);
+	if (bInitial) {
+		arrMaterialSnapshots.resize(nSlots * TYPE_MAX);
 	}
 	Rect2i rectDirty;
-	for (int nI = 0; nI < nSlots; ++nI)
-	{
-			const Vector2i vLoc = Vector2i(nI % REGION_MAP_SIZE, nI / REGION_MAP_SIZE) - V2I(REGION_MAP_SIZE / 2);
-			Terrain3DRegion *pRegion = get_region_ptr(vLoc);
-			for (int nType = 0; nType < TYPE_MAX; ++nType)
-			{
-			if (!bInitial && stMapType != TYPE_MAX && nType != int(stMapType))
-			{
+	for (int nI = 0; nI < nSlots; ++nI) {
+		const Vector2i vLoc = Vector2i(nI % REGION_MAP_SIZE, nI / REGION_MAP_SIZE) - V2I(REGION_MAP_SIZE / 2);
+		Terrain3DRegion *pRegion = get_region_ptr(vLoc);
+		for (int nType = 0; nType < TYPE_MAX; ++nType) {
+			if (!bInitial && stMapType != TYPE_MAX && nType != int(stMapType)) {
 				continue;
 			}
 			Ref<Image> refImg;
-			if (pRegion && !pRegion->is_deleted())
-			{
+			if (pRegion && !pRegion->is_deleted()) {
 				refImg = nType == TYPE_COLOR ? pRegion->get_active_color_map() : pRegion->get_map(MapType(nType));
 			}
 			const PackedByteArray arrCurrent = refImg.is_valid() ? refImg->get_data() : PackedByteArray();
 			PackedByteArray &arrPrevious = arrMaterialSnapshots.ptrw()[nI * TYPE_MAX + nType];
-			if (!bInitial)
-			{
+			if (!bInitial) {
 				Rect2i rectChanged = GetChangedMapRect(arrPrevious, arrCurrent, _region_size);
-				if (rectChanged.has_area())
-				{
+				if (rectChanged.has_area()) {
 					rectChanged.position += vLoc * _region_size;
 					rectDirty = rectDirty.has_area() ? rectDirty.merge(rectChanged) : rectChanged;
 				}
 			}
 			arrPrevious = arrCurrent;
-			}
+		}
 	}
-	if (rectDirty.has_area())
-	{
-			aabbLastUpdateArea = AABB(Vector3(rectDirty.position.x * _vertex_spacing, 0.f, rectDirty.position.y * _vertex_spacing),
-									  Vector3(rectDirty.size.x * _vertex_spacing, 1.f, rectDirty.size.y * _vertex_spacing));
+	if (rectDirty.has_area()) {
+		aabbLastUpdateArea = AABB(Vector3(rectDirty.position.x * _vertex_spacing, 0.f, rectDirty.position.y * _vertex_spacing),
+				Vector3(rectDirty.size.x * _vertex_spacing, 1.f, rectDirty.size.y * _vertex_spacing));
 	}
 }
 
@@ -700,7 +689,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 	// Generate region color mipmaps if requested
 	if (p_generate_mipmaps && (p_map_type == TYPE_COLOR || p_map_type == TYPE_MAX)) {
 		LOG(EXTREME, "Regenerating color mipmaps");
-		for (const Vector2i &region_loc : _regions.keys()) {
+		for (const Vector2i region_loc : _regions.keys()) {
 			Terrain3DRegion *region = get_region_ptr(region_loc);
 			// Generate all or only those marked edited
 			if (region && !region->is_deleted() && (p_all_regions || region->is_edited())) {
@@ -747,7 +736,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 		_region_map_dirty = false;
 		_region_locations = TypedArray<Vector2i>(); // enforce new pointer
 		int region_id = 0;
-		for (const Vector2i &region_loc : _regions.keys()) {
+		for (const Vector2i region_loc : _regions.keys()) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			if (region && !region->is_deleted()) {
 				region_id += 1; // Begin at 1 since 0 = no region
@@ -765,11 +754,10 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 
 	// Rebuild height maps if dirty
 	const bool bRebuildHeightMaps = bNativeHeightsSuspended ? bHeightTopologyChanged || (p_all_regions && (p_map_type == TYPE_HEIGHT || p_map_type == TYPE_MAX)) : _generated_height_maps.is_dirty();
-	if (bRebuildHeightMaps)
-	{
+	if (bRebuildHeightMaps) {
 		LOG(EXTREME, "Regenerating height texture array from regions");
 		_height_maps.clear();
-		for (const Vector2i &region_loc : _region_locations) {
+		for (const Vector2i region_loc : _region_locations) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			if (region) {
 				_height_maps.push_back(region->get_height_map());
@@ -779,8 +767,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 				return;
 			}
 		}
-		if (!bNativeHeightsSuspended)
-		{
+		if (!bNativeHeightsSuspended) {
 			_generated_height_maps.create(_height_maps);
 		}
 		calc_height_range();
@@ -793,7 +780,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 	if (_generated_control_maps.is_dirty()) {
 		LOG(EXTREME, "Regenerating control texture array from regions");
 		_control_maps.clear();
-		for (const Vector2i &region_loc : _region_locations) {
+		for (const Vector2i region_loc : _region_locations) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			if (region) {
 				_control_maps.push_back(region->get_control_map());
@@ -809,7 +796,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 	if (_generated_color_maps.is_dirty()) {
 		LOG(EXTREME, "Regenerating color texture array from regions");
 		_color_maps.clear();
-		for (const Vector2i &region_loc : _region_locations) {
+		for (const Vector2i region_loc : _region_locations) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			if (region) {
 				Ref<Image> map = region->get_active_color_map();
@@ -830,19 +817,17 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 	// Regions marked Edited have been changed by Terrain3DEditor::_operate_map or undo / redo processing.
 	const uint8_t nUpdateMask = uint32_t(p_map_type) < TYPE_MAX ? uint8_t(1u << p_map_type) : uint8_t((1u << TYPE_MAX) - 1u);
 	if (!any_changed) {
-		for (const Vector2i &region_loc : _region_locations) {
+		for (const Vector2i region_loc : _region_locations) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			const int nSlot = get_region_map_index(region_loc);
 			const bool bScriptEdit = nSlot >= 0 && (arrScriptMapEdits[nSlot] & nUpdateMask);
-			if (region && (region->is_edited() || bScriptEdit))
-			{
+			if (region && (region->is_edited() || bScriptEdit)) {
 				int region_id = get_region_id(region_loc);
 				switch (p_map_type) {
 					case TYPE_HEIGHT:
-					if (!bNativeHeightsSuspended)
-					{
-						_generated_height_maps.update(region->get_height_map(), region_id);
-					}
+						if (!bNativeHeightsSuspended) {
+							_generated_height_maps.update(region->get_height_map(), region_id);
+						}
 						LOG(DEBUG, "Emitting height_maps_changed");
 						emit_signal("height_maps_changed");
 						break;
@@ -857,8 +842,7 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 						emit_signal("color_maps_changed");
 						break;
 					default:
-						if (!bNativeHeightsSuspended)
-						{
+						if (!bNativeHeightsSuspended) {
 							_generated_height_maps.update(region->get_height_map(), region_id);
 						}
 						_generated_control_maps.update(region->get_control_map(), region_id);
@@ -874,12 +858,10 @@ void Terrain3DData::update_maps(const MapType p_map_type, const bool p_all_regio
 			}
 		}
 	}
-	for (uint8_t &nPending : arrScriptMapEdits)
-	{
+	for (uint8_t &nPending : arrScriptMapEdits) {
 		nPending &= ~nUpdateMask;
 	}
-	if (!any_changed && aabbLastUpdateArea.has_surface())
-	{
+	if (!any_changed && aabbLastUpdateArea.has_surface()) {
 		emit_signal("maps_changed"); // Existing array layers changed under the material RVT writer.
 	}
 	if (any_changed) {
@@ -905,12 +887,10 @@ void Terrain3DData::set_pixel(const MapType p_map_type, const Vector3 &p_global_
 	if (map) {
 		map->set_pixelv(vgrid_to_pixelv(vgrid), p_pixel);
 		const int nSlot = get_region_map_index(region_loc);
-		if (nSlot >= 0)
-		{
+		if (nSlot >= 0) {
 			arrScriptMapEdits[nSlot] |= 1u << p_map_type;
 		}
-		if (p_map_type == TYPE_HEIGHT)
-		{
+		if (p_map_type == TYPE_HEIGHT) {
 			region->update_height(p_pixel.r);
 			update_master_height(p_pixel.r);
 		}
@@ -1170,7 +1150,7 @@ void Terrain3DData::add_edited_area(const AABB &p_area) {
 // Recursive mode has all regions to recalculate from each heightmap pixel
 void Terrain3DData::calc_height_range(const bool p_recursive) {
 	_master_height_range = V2_ZERO;
-	for (const Vector2i &region_loc : _region_locations) {
+	for (const Vector2i region_loc : _region_locations) {
 		Terrain3DRegion *region = get_region_ptr(region_loc);
 		if (!region) {
 			continue;
@@ -1233,7 +1213,7 @@ void Terrain3DData::import_images(const TypedArray<Image> &p_images, const Vecto
 	if (img_start.x < min_v || img_start.y < min_v ||
 			img_end.x > max_v || img_end.y > max_v) {
 		// How large does region_size need to be for this image to fit
-		// (centred or placed at the requested position)?
+		// (centered or placed at the requested position)?
 		const int required_span = MAX(img_size.x, img_size.y);
 		int min_region_size = _region_size;
 		while (min_region_size < Terrain3D::RegionSize::SIZE_2048 &&
@@ -1419,7 +1399,7 @@ Error Terrain3DData::export_image(const String &p_file_name, const MapType p_map
 	// Calculate terrain extents
 	Vector2i top_left = V2I_MAX;
 	Vector2i bottom_right = V2I_MIN;
-	for (const Vector2i &region_loc : _region_locations) {
+	for (const Vector2i region_loc : _region_locations) {
 		if (region_loc.x < top_left.x) {
 			top_left.x = region_loc.x;
 		}
@@ -1448,7 +1428,7 @@ Error Terrain3DData::export_image(const String &p_file_name, const MapType p_map
 	if (p_mode == EXPORT_REGIONS) {
 		LOG(MESG, "Mode: Per-Region (", _region_locations.size(), " regions)");
 
-		for (const Vector2i &region_loc : _region_locations) {
+		for (const Vector2i region_loc : _region_locations) {
 			const Terrain3DRegion *region = get_region_ptr(region_loc);
 			if (!region || region->is_deleted()) {
 				continue;
@@ -1526,7 +1506,7 @@ Ref<Image> Terrain3DData::layered_to_image(const MapType p_map_type, const Rect2
 	// Identify outside region coordinate bounds
 	Vector2i top_left = V2I_MAX;
 	Vector2i bottom_right = V2I_MIN;
-	for (const Vector2i &region_loc : _region_locations) {
+	for (const Vector2i region_loc : _region_locations) {
 		LOG(DEBUG, "Region location: ", region_loc);
 		if (region_loc.x < top_left.x) {
 			top_left.x = region_loc.x;
@@ -1555,7 +1535,7 @@ Ref<Image> Terrain3DData::layered_to_image(const MapType p_map_type, const Rect2
 	LOG(DEBUG, "Export rect: ", export_rect);
 	Ref<Image> img = Util::get_filled_image(export_rect.size, COLOR[map_type], false, FORMAT[map_type]);
 
-	for (const Vector2i &region_loc : _region_locations) {
+	for (const Vector2i region_loc : _region_locations) {
 		const Terrain3DRegion *region = get_region_ptr(region_loc);
 		if (!region) {
 			continue;
@@ -1577,7 +1557,7 @@ void Terrain3DData::dump(const bool verbose) const {
 	LOG(MESG, "_region_locations (", _region_locations.size(), "): ", _region_locations);
 	Array keys = _regions.keys();
 	LOG(MESG, "_regions (", keys.size(), "):");
-	for (const Vector2i &region_loc : keys) {
+	for (const Vector2i region_loc : keys) {
 		const Terrain3DRegion *region = get_region_ptr(region_loc);
 		if (!region) {
 			LOG(WARN, "No region found at: ", region_loc);

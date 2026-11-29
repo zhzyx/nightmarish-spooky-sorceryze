@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureVolume.cpp                                      */
+/*  RuntimeVirtualTextureVolume.cpp                                       */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -64,13 +64,14 @@ void RuntimeVirtualTextureVolume::_notification(int nWhat)
 {
 	switch (nWhat)
 	{
-	case NOTIFICATION_ENTER_WORLD:
-	case NOTIFICATION_EXIT_WORLD:
-	case NOTIFICATION_TRANSFORM_CHANGED:
-	case NOTIFICATION_VISIBILITY_CHANGED: {
-		UpdateWorld();
-	}
-	break;
+		case NOTIFICATION_ENTER_WORLD:
+		case NOTIFICATION_EXIT_WORLD:
+		case NOTIFICATION_TRANSFORM_CHANGED:
+		case NOTIFICATION_VISIBILITY_CHANGED:
+		{
+			UpdateWorld();
+		}
+		break;
 	}
 }
 

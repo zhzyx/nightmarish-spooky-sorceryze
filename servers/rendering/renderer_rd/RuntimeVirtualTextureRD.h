@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureRD.h                                            */
+/*  RuntimeVirtualTextureRD.h                                             */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -36,9 +36,9 @@
 #pragma endregion
 
 #include "core/templates/rid_owner.h"
-#include "servers/rendering/renderer_rd/shaders/terrain_material_feedback.glsl.gen.h"
-#include "servers/rendering/renderer_rd/shaders/terrain_height_page.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/runtime_virtual_texture_compose.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/terrain_height_page.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/terrain_material_feedback.glsl.gen.h"
 #include "servers/rendering/renderer_scene_render.h"
 #include "servers/rendering/rendering_device.h"
 

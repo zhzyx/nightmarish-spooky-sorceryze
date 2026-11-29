@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTexturePageManager.cpp                                 */
+/*  RuntimeVirtualTexturePageManager.cpp                                  */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -88,7 +88,7 @@ bool RVTPageManager::MoveWindow(const Transform3D &stOldVolume, const Transform3
 	const Vector3 vAxisZ = stOldVolume.basis.get_column(2);
 	const Vector3 vUp = stOldVolume.basis.get_column(1).normalized();
 	const bool bSameAxes = vAxisX == stNewVolume.basis.get_column(0) && vAxisZ == stNewVolume.basis.get_column(2) &&
-						   vUp.is_equal_approx(stNewVolume.basis.get_column(1).normalized());
+			vUp.is_equal_approx(stNewVolume.basis.get_column(1).normalized());
 	const Basis stAxes(vAxisX.normalized(), vUp, vAxisZ.normalized());
 	bool bAligned = false;
 	if (bSameAxes && stAxes.is_orthogonal() &&

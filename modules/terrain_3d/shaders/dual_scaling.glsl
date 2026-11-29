@@ -54,7 +54,9 @@ group_uniforms;
 		far_ao = mix(far_ao * far_ao * _texture_ao_strength_array[dual_scale_texture] + 1.0 - _texture_ao_strength_array[dual_scale_texture], 1.0, far_alb.a * far_alb.a);
 		far_nrm.xyz = normalize(far_nrm.xyz);
 		far_nrm.xz = rotate_vec2(far_nrm.xz, far_cs_angle) * p_align;
-)" "\t\t" R"(
+)"
+		"\t\t"
+		R"(
 		// apply weighting when far_factor == 1.0 as the later lookup will be skipped.
 		if (far_factor == 1.0) {
 			float id_w = texture_id[0] == dual_scale_texture ? texture_weight[0] : texture_weight[1];

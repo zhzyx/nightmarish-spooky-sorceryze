@@ -3,10 +3,13 @@
 
 #VERSION_DEFINES
 
-// A height page is a lattice of grid vertices (including its apron). Keep signed metres.
+// A height page is a lattice of grid vertices (including its apron). Keep signed meters.
 layout(local_size_x = 8, local_size_y = 8) in;
 layout(set = 0, binding = 0) uniform sampler2DArray heights;
-layout(set = 0, binding = 1, std430) readonly buffer Regions { int layers[]; } regions;
+layout(set = 0, binding = 1, std430) readonly buffer Regions {
+	int layers[];
+}
+regions;
 layout(set = 0, binding = 2, r32f) uniform restrict writeonly image2D pool;
 layout(push_constant, std430) uniform Params {
 	ivec2 page_origin;
@@ -18,7 +21,8 @@ layout(push_constant, std430) uniform Params {
 	int map_width;
 	int border;
 	int stride;
-} pc;
+}
+pc;
 
 float grid_height(ivec2 xy) {
 	ivec2 region = ivec2(floor(vec2(xy) / float(pc.region_size)));

@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureVolumeGizmoPlugin.cpp                           */
+/*  RuntimeVirtualTextureVolumeGizmoPlugin.cpp                            */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */

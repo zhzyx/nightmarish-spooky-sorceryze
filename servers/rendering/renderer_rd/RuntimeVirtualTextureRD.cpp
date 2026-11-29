@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureRD.cpp                                          */
+/*  RuntimeVirtualTextureRD.cpp                                           */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -36,13 +36,12 @@
 // [ZXB] Implementation of the Runtime Virtual Texture RD backend.
 #pragma endregion
 
-#include "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
-#include "servers/rendering/rendering_server_globals.h"
-#include "servers/rendering/rendering_method.h"
+#include "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/texture_storage.h"
-
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
+#include "servers/rendering/rendering_method.h"
+#include "servers/rendering/rendering_server_globals.h"
 
 namespace RendererRD
 {
@@ -116,23 +115,23 @@ RID RuntimeVirtualTextureRD::Create(const Config &in_stConfig, RID ridPageTableT
 	{
 		switch (in_stConfig.nFormat)
 		{
-		// Streaming pools store sRGB encoded bytes in UNORM views: the shader include decodes
-		// them explicitly, the same contract the rendered RVT pool uses. Binding an sRGB view
-		// here would decode twice.
-		case 1: // BC1 (RGB, no alpha; TextureStorage only maps the RGB variants)
-			stGpu.ePoolFormat = RD::DATA_FORMAT_BC1_RGB_UNORM_BLOCK;
-			bBlockCompressed = true;
-			break;
-		case 2: // BC7
-			stGpu.ePoolFormat = RD::DATA_FORMAT_BC7_UNORM_BLOCK;
-			bBlockCompressed = true;
-			break;
-		case 3: // R32F
-			stGpu.ePoolFormat = RD::DATA_FORMAT_R32_SFLOAT;
-			break;
-		default:
-			stGpu.ePoolFormat = RD::DATA_FORMAT_R8G8B8A8_UNORM;
-			break;
+			// Streaming pools store sRGB encoded bytes in UNORM views: the shader include decodes
+			// them explicitly, the same contract the rendered RVT pool uses. Binding an sRGB view
+			// here would decode twice.
+			case 1: // BC1 (RGB, no alpha; TextureStorage only maps the RGB variants)
+				stGpu.ePoolFormat = RD::DATA_FORMAT_BC1_RGB_UNORM_BLOCK;
+				bBlockCompressed = true;
+				break;
+			case 2: // BC7
+				stGpu.ePoolFormat = RD::DATA_FORMAT_BC7_UNORM_BLOCK;
+				bBlockCompressed = true;
+				break;
+			case 3: // R32F
+				stGpu.ePoolFormat = RD::DATA_FORMAT_R32_SFLOAT;
+				break;
+			default:
+				stGpu.ePoolFormat = RD::DATA_FORMAT_R8G8B8A8_UNORM;
+				break;
 		}
 	}
 	else

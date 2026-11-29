@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  TestStreamingVirtualTextureFile.cpp                                  */
+/*  TestStreamingVirtualTextureFile.cpp                                   */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */

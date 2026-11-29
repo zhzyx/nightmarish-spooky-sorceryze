@@ -1,3 +1,35 @@
+/**************************************************************************/
+/*  terrain_3d_data.h                                                     */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#pragma once
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
 #ifndef TERRAIN3D_DATA_CLASS_H
@@ -147,17 +179,14 @@ public:
 	TypedArray<Image> get_color_maps() const { return _color_maps; }
 	TypedArray<Image> get_maps(const MapType p_map_type) const;
 	void update_maps(const MapType p_map_type = TYPE_MAX, const bool p_all_regions = true, const bool p_generate_mipmaps = false);
-	void PrimeMaterialEditTracking()
-	{
-		if (arrMaterialSnapshots.is_empty())
-		{
+	void PrimeMaterialEditTracking() {
+		if (arrMaterialSnapshots.is_empty()) {
 			TrackMaterialEdits(TYPE_MAX);
 		}
 	}
 	RID SetHeightMapsConsumer(Object *pOwner, bool bActive);
 	RID get_height_maps_rid(); // Explicit external requests keep the native texture available.
-	RID GetResidentHeightMapsRid() const
-	{
+	RID GetResidentHeightMapsRid() const {
 		return _generated_height_maps.get_rid();
 	}
 	void SetNativeHeightRequired(bool bRequired);
@@ -210,8 +239,7 @@ public:
 	void add_edited_area(const AABB &p_area);
 	void clear_edited_area() { _edited_area = AABB(); }
 	AABB get_edited_area() const { return _edited_area; }
-	AABB GetLastUpdateArea() const
-	{
+	AABB GetLastUpdateArea() const {
 		return aabbLastUpdateArea;
 	}
 	static Rect2i GetChangedMapRect(const PackedByteArray &arrBefore, const PackedByteArray &arrAfter, int nSide);
@@ -286,7 +314,7 @@ inline Ref<Terrain3DRegion> Terrain3DData::get_region(const Vector2i &p_region_l
 }
 
 // Using the raw pointer is faster than creating a Ref<>. It can also safely be converted to a Ref as needed
-// with Ref<>(ptr). Use this function when retreiving regions frequently, eg looping over get_pixel().
+// with Ref<>(ptr). Use this function when retrieving regions frequently, eg looping over get_pixel().
 // Should be used for most data processing in Data, but not region handling.
 // Re overloaded template
 // get_region_ptr(region_locs[i]) worked with an implicit conversion of Variant::Vector2i to Vector2i.

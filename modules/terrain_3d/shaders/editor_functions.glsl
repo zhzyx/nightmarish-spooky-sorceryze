@@ -82,7 +82,9 @@ vec3 get_decal(vec3 albedo, vec2 uv) {
 		float size = 1.0 / _editor_decal_size[i];
 		float cosa = cos(_editor_decal_rotation[i]);
 		float sina = sin(_editor_decal_rotation[i]);
-)" "\t\tvec2 decal_uv = (vec2(cosa * uv.x - sina * uv.y, sina * uv.x + cosa * uv.y) - " R"(
+)"
+		"\t\tvec2 decal_uv = (vec2(cosa * uv.x - sina * uv.y, sina * uv.x + cosa * uv.y) - "
+		R"(
 			vec2(cosa * _editor_decal_position[i].x - sina * _editor_decal_position[i].y,
 			sina * _editor_decal_position[i].x + cosa * _editor_decal_position[i].y) * _vertex_density) * size * _vertex_spacing;
 

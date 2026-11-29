@@ -11,12 +11,15 @@ layout(set = 0, binding = 0) uniform sampler2DMS scene_depth;
 layout(set = 0, binding = 0) uniform sampler2D scene_depth;
 #define READ_DEPTH(p) texelFetch(scene_depth, p, 0).r
 #endif
-layout(set = 0, binding = 1, std430) writeonly buffer Feedback { uint pages[]; };
+layout(set = 0, binding = 1, std430) writeonly buffer Feedback {
+	uint pages[];
+};
 #ifdef WORLD_LIMITS
 layout(set = 0, binding = 2, std140) uniform WorldFilter {
 	vec4 axes[3];
 	vec4 limits;
-} filter_data;
+}
+filter_data;
 #endif
 layout(push_constant, std430) uniform Params {
 	mat4 clip_to_volume;
@@ -30,7 +33,8 @@ layout(push_constant, std430) uniform Params {
 	float lod_bias;
 	int pad1, pad2;
 	vec4 eye_in_volume;
-} pc;
+}
+pc;
 
 vec3 volume_position(ivec2 pixel, float depth) {
 	vec2 ndc = ((vec2(pixel) + 0.5) / vec2(pc.size)) * 2.0 - 1.0;
@@ -68,8 +72,8 @@ void main() {
 		return;
 	}
 #endif
-	ivec2 px = pixel + ivec2((pixel.x+1 < pc.size.x) ? 1 : -1, 0);
-	ivec2 py = pixel + ivec2(0, (pixel.y+1 < pc.size.y) ? 1 : -1);
+	ivec2 px = pixel + ivec2((pixel.x + 1 < pc.size.x) ? 1 : -1, 0);
+	ivec2 py = pixel + ivec2(0, (pixel.y + 1 < pc.size.y) ? 1 : -1);
 	vec2 dx = volume_position(px, READ_DEPTH(px)).xz - pos.xz;
 	vec2 dy = volume_position(py, READ_DEPTH(py)).xz - pos.xz;
 	float texels = float(pc.tile_size << pc.log2_tiles);

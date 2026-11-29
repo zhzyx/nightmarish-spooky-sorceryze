@@ -420,33 +420,27 @@ void EditorNode::_update_unsaved_cache() {
 	}
 }
 
-static String EditorCvarSubmitted(const String &strLine, const String &strLocalResult, void *pUserdata)
-{
+static String EditorCvarSubmitted(const String &strLine, const String &strLocalResult, void *pUserdata) {
 	(void)pUserdata;
 	EditorDebuggerNode *pDebugger = EditorDebuggerNode::get_singleton();
-	if (!pDebugger)
-	{
+	if (!pDebugger) {
 		return String();
 	}
 	ScriptEditorDebugger *pSession = pDebugger->get_current_debugger();
-	if (!pSession || !pSession->is_session_active())
-	{
+	if (!pSession || !pSession->is_session_active()) {
 		return String();
 	}
 	Array arrArgs;
 	arrArgs.push_back(strLine);
 	pSession->send_message("cvar:exec", arrArgs);
-	if (strLocalResult.begins_with("error: unknown"))
-	{
+	if (strLocalResult.begins_with("error: unknown")) {
 		return "sent to running game";
 	}
 	return "also sent to running game";
 }
 
-void EditorNode::ToggleCvarConsole()
-{
-	if (!pCvarConsole)
-	{
+void EditorNode::ToggleCvarConsole() {
+	if (!pCvarConsole) {
 		return;
 	}
 	pCvarConsole->Toggle();
@@ -475,9 +469,7 @@ void EditorNode::shortcut_input(const Ref<InputEvent> &p_event) {
 			FileSystemDock::get_singleton()->focus_on_filter();
 		} else if (ED_IS_SHORTCUT("editor/editor_help", p_event)) {
 			emit_signal(SNAME("request_help_search"), "");
-		}
-		else if (ED_IS_SHORTCUT("editor/toggle_cvar_console", p_event) || CVarConsole::IsTildeToggle(k))
-		{
+		} else if (ED_IS_SHORTCUT("editor/toggle_cvar_console", p_event) || CVarConsole::IsTildeToggle(k)) {
 			ToggleCvarConsole();
 		} else if (ED_IS_SHORTCUT("editor/editor_next", p_event)) {
 			editor_main_screen->select_next();
@@ -4027,8 +4019,7 @@ void EditorNode::_menu_option_confirm(int p_option, bool p_confirmed) {
 		} break;
 		case EDITOR_MANAGE_FEATURE_PROFILES: {
 			feature_profile_manager->popup_centered_clamped(Size2(900, 800) * EDSCALE, 0.8);
-		}
-		break;
+		} break;
 		case EDITOR_TOGGLE_CVAR_CONSOLE: {
 			ToggleCvarConsole();
 		} break;

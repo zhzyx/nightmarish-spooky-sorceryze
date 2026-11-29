@@ -11,7 +11,10 @@ layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
 
 #ifdef NATIVE_MULTIMESH
 // Native 3D MultiMesh layout: three transform rows followed by INSTANCE_CUSTOM.
-layout(set = 0, binding = 0, std430) writeonly buffer Instances { vec4 rows[]; } instances;
+layout(set = 0, binding = 0, std430) writeonly buffer Instances {
+	vec4 rows[];
+}
+instances;
 #else
 layout(set = 0, binding = 0, rgba32f) uniform restrict image2D compact_nodes;
 #endif
@@ -41,13 +44,20 @@ ivec2 src_coord_of(uint idx, float w) {
 
 #ifdef NATIVE_MULTIMESH
 layout(set = 0, binding = 3) uniform sampler2D minmax_heights;
-layout(set = 0, binding = 4, std430) buffer Feedback { uint bits[]; } feedback;
+layout(set = 0, binding = 4, std430) buffer Feedback {
+	uint bits[];
+}
+feedback;
 layout(set = 0, binding = 5, std140) uniform Heightfield {
 	vec4 domain; // World XZ origin and size.
 	vec4 range; // Background min/max, displacement padding, min/max texture present.
 	uvec4 grid; // Last VT mip, texels per page, terrain has VT, reserved.
-} field;
-layout(set = 0, binding = 6, std430) buffer Compaction { uvec4 groups[]; } compaction;
+}
+field;
+layout(set = 0, binding = 6, std430) buffer Compaction {
+	uvec4 groups[];
+}
+compaction;
 
 vec4 read_node(uint index) {
 	return texelFetch(src_nodes, src_coord_of(index, params.params0.x), 0);
@@ -70,9 +80,9 @@ vec2 tile_heights(vec2 origin, float size) {
 	ivec2 b = clamp(ivec2(ceil(uv1 * vec2(dim))) - 1, a, dim - 1);
 	vec2 h0 = texelFetch(minmax_heights, a, mip).rg;
 	vec2 h1 = texelFetch(minmax_heights, b, mip).rg;
-	vec2 h2 = texelFetch(minmax_heights, ivec2(a.x,b.y), mip).rg;
-	vec2 h3 = texelFetch(minmax_heights, ivec2(b.x,a.y), mip).rg;
-	vec2 h = vec2(min(min(h0.x,h1.x), min(h2.x,h3.x)), max(max(h0.y,h1.y), max(h2.y,h3.y)));
+	vec2 h2 = texelFetch(minmax_heights, ivec2(a.x, b.y), mip).rg;
+	vec2 h3 = texelFetch(minmax_heights, ivec2(b.x, a.y), mip).rg;
+	vec2 h = vec2(min(min(h0.x, h1.x), min(h2.x, h3.x)), max(max(h0.y, h1.y), max(h2.y, h3.y)));
 	if (any(lessThan(uv0, vec2(0))) || any(greaterThan(uv1, vec2(1)))) {
 		h = vec2(min(h.x, field.range.x), max(h.y, field.range.y));
 	}
@@ -90,8 +100,7 @@ float distance_to_tile(vec2 origin, float size, vec2 h) {
 }
 
 bool subdivide(vec2 origin, float size, float level, float radius) {
-	return level > 0.0 && (level > params.params1.x ||
-			distance_to_tile(origin, size, tile_heights(origin, size)) < radius * exp2(level - 1.0));
+	return level > 0.0 && (level > params.params1.x || distance_to_tile(origin, size, tile_heights(origin, size)) < radius * exp2(level - 1.0));
 }
 
 bool outside_frustum(vec4 tile, vec2 heights) {

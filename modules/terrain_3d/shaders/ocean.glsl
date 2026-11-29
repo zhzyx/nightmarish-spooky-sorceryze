@@ -260,7 +260,9 @@ void fragment() {
 		// Direct light scattering
 		light_factor += direct_scattering * dot(_light_direction, world_normal) * water_color * _light_color;
 		// Apply horizon fade to the whole scattering
-)" "    \tBACKLIGHT = light_factor * 4.0 * clamp(depth_fade, 0.4, 1.0) * max(1.0 - foam_mask, 0.5) * daytime_mask;" R"(
+)"
+		"    \tBACKLIGHT = light_factor * 4.0 * clamp(depth_fade, 0.4, 1.0) * max(1.0 - foam_mask, 0.5) * daytime_mask;"
+		R"(
 	}
 
 }

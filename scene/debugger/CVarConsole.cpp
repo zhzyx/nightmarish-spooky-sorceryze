@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  CVarConsole.cpp                                                      */
+/*  CVarConsole.cpp                                                       */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -31,7 +31,6 @@
 #include "scene/debugger/CVarConsole.h"
 
 #include "core/config/CVars.h"
-#include "servers/display/display_server.h"
 #include "core/input/input_event.h"
 #include "core/object/callable_mp.h"
 #include "scene/gui/color_rect.h"
@@ -39,6 +38,7 @@
 #include "scene/gui/rich_text_label.h"
 #include "scene/main/canvas_layer.h"
 #include "scene/main/window.h"
+#include "servers/display/display_server.h"
 
 void CVarConsole::_bind_methods()
 {
@@ -48,28 +48,31 @@ void CVarConsole::_notification(int nWhat)
 {
 	switch (nWhat)
 	{
-	case NOTIFICATION_ENTER_TREE: {
-		set_name("CVarConsole");
-		set_process_mode(PROCESS_MODE_ALWAYS);
-		set_process_input(true);
-		BuildUi();
-	}
-	break;
-	case NOTIFICATION_PROCESS: {
-		if (bOpen)
+		case NOTIFICATION_ENTER_TREE:
 		{
-			SuppressIme();
+			set_name("CVarConsole");
+			set_process_mode(PROCESS_MODE_ALWAYS);
+			set_process_input(true);
+			BuildUi();
 		}
-	}
-	break;
-	case NOTIFICATION_EXIT_TREE: {
-		pBackground = nullptr;
-		pLogLabel = nullptr;
-		pLineEdit = nullptr;
-	}
-	break;
-	default:
 		break;
+		case NOTIFICATION_PROCESS:
+		{
+			if (bOpen)
+			{
+				SuppressIme();
+			}
+		}
+		break;
+		case NOTIFICATION_EXIT_TREE:
+		{
+			pBackground = nullptr;
+			pLogLabel = nullptr;
+			pLineEdit = nullptr;
+		}
+		break;
+		default:
+			break;
 	}
 }
 

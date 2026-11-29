@@ -2572,11 +2572,9 @@ MaterialStorage::ShaderData *MaterialStorage::material_get_shader_data(RID p_mat
 }
 
 #pragma region Engine ZXB
-RID MaterialStorage::MaterialGetUniformSet(RID ridMaterial)
-{
+RID MaterialStorage::MaterialGetUniformSet(RID ridMaterial) {
 	const MaterialStorage::Material *pMaterial = MaterialStorage::get_singleton()->get_material(ridMaterial);
-	if (pMaterial && pMaterial->data)
-	{
+	if (pMaterial && pMaterial->data) {
 		return static_cast<RendererSceneRenderImplementation::SceneShaderForwardClustered::MaterialData *>(pMaterial->data)->uniform_set;
 	}
 	return RID();

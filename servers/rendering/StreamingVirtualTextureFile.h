@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  StreamingVirtualTextureFile.h                                        */
+/*  StreamingVirtualTextureFile.h                                         */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -46,8 +46,8 @@
 
 #include "core/io/file_access.h"
 #include "core/io/image.h"
-#include "core/templates/local_vector.h"
 #include "core/math/rect2.h"
+#include "core/templates/local_vector.h"
 
 class StreamingVirtualTextureFile
 {

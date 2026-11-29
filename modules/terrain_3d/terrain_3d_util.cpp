@@ -1,12 +1,43 @@
+/**************************************************************************/
+/*  terrain_3d_util.cpp                                                   */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/io/dir_access.h"
-#include "core/config/engine.h"
-#include "core/io/file_access.h"
-#include "core/os/time.h"
+#include "terrain_3d_util.h"
 
 #include "logger.h"
-#include "terrain_3d_util.h"
+
+#include "core/config/engine.h"
+#include "core/io/dir_access.h"
+#include "core/io/file_access.h"
+#include "core/os/time.h"
 
 ///////////////////////////
 // Public Functions
@@ -42,7 +73,7 @@ void Terrain3DUtil::print_arr(const String &p_name, const Array &p_arr, const in
 void Terrain3DUtil::print_dict(const String &p_name, const Dictionary &p_dict, const int p_level) {
 	LOG(p_level, "Dictionary: ", p_name);
 	Array keys = p_dict.keys();
-	for (const StringName &key : keys) {
+	for (const StringName key : keys) {
 		Variant var = p_dict[key];
 		switch (var.get_type()) {
 			case Variant::ARRAY: {
@@ -74,7 +105,7 @@ void Terrain3DUtil::dump_gentex(const GeneratedTexture &p_gen, const String &p_n
 
 void Terrain3DUtil::dump_maps(const TypedArray<Image> &p_maps, const String &p_name) {
 	LOG(MESG, "Dumping ", p_name, " array. Size: ", p_maps.size());
-	for (const Ref<Image> &img : p_maps) {
+	for (const Ref<Image> img : p_maps) {
 		LOG(MESG, "Map size: ", img->get_size(), ", format: ", img->get_format(),
 				", ", ptr_to_str(*img));
 	}
@@ -200,7 +231,7 @@ Vector2 Terrain3DUtil::get_min_max(const Ref<Image> &p_image) {
 }
 
 /**
- * Returns a Image of a float heightmap normalized to RGB8 greyscale and scaled
+ * Returns a Image of a float heightmap normalized to RGB8 grayscale and scaled
  * Minimum of 8x8
  */
 Ref<Image> Terrain3DUtil::get_thumbnail(const Ref<Image> &p_image, const Vector2i &p_size) {
@@ -331,8 +362,7 @@ Ref<Image> Terrain3DUtil::load_image(const String &p_file_name, const int p_cach
 		LOG(ERROR, "No file specified. Nothing imported");
 		return Ref<Image>();
 	}
-	if (!FileAccess::exists(p_file_name))
-	{
+	if (!FileAccess::exists(p_file_name)) {
 		LOG(ERROR, "File ", p_file_name, " does not exist. Nothing to import");
 		return Ref<Image>();
 	}
@@ -343,7 +373,7 @@ Ref<Image> Terrain3DUtil::load_image(const String &p_file_name, const int p_cach
 	String ext = p_file_name.get_extension().to_lower();
 	PackedStringArray arrImgloaderExtensions = PackedStringArray({ "bmp", "dds", "exr", "hdr", "jpg", "jpeg", "png", "tga", "svg", "webp" });
 
-	// If R16 integer format (read/writeable by Krita)
+	// If R16 integer format (read/writable by Krita)
 	if (ext == "r16" || ext == "raw") {
 		LOG(DEBUG, "Loading file as an r16");
 		Ref<FileAccess> file = FileAccess::open(p_file_name, FileAccess::READ);
@@ -367,9 +397,7 @@ Ref<Image> Terrain3DUtil::load_image(const String &p_file_name, const int p_cach
 		}
 
 		// If an Image extension, use Image loader
-	}
-	else if (arrImgloaderExtensions.has(ext))
-	{
+	} else if (arrImgloaderExtensions.has(ext)) {
 		LOG(DEBUG, "ImageFormatLoader loading recognized file type: ", ext);
 		img = Image::load_from_file(p_file_name);
 

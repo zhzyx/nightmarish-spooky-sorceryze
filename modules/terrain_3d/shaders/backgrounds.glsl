@@ -125,7 +125,9 @@ float world_noise(vec2 p) {
 		float(world_noise_max_octaves) - floor(v_vertex_xz_dist/(world_noise_lod_distance)),
 		float(world_noise_min_octaves), float(world_noise_max_octaves))
 	);
-)" "\t" R"(
+)"
+		"\t"
+		R"(
     for( int i=0; i < octaves; i++ ) {
         vec3 n = noise2D(p);
         d += n.yz;

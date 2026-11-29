@@ -6,7 +6,7 @@
 	<description>
 		Singleton that stores named int, float, bool, and [String] values which can be changed while the project is running.
 		Writes carry a priority. A lower priority source cannot replace a higher one. From lowest to highest: constructor, project setting, config file, command line, code, then the console. Setting the same value again still raises the priority.
-		[code]FLAG_READ_ONLY[/code] and [code]FLAG_CHEAT[/code] reject config files, the command line, and the console. [method set_value] still works. Cheat variables accept those sources only in debug builds.
+		[constant FLAG_READ_ONLY] and [constant FLAG_CHEAT] reject config files, the command line, and the console. [method set_value] still works. Cheat variables accept those sources only in debug builds.
 		Command text understands [code]name[/code], [code]name value[/code], [code]name=value[/code], [code]help [filter][/code], [code]dump [filter][/code], and [code]reset name[/code]. Separate several commands with [code];[/code]. A semicolon inside quotes stays part of the value. Names are case-insensitive.
 		Startup arguments, parsed before user arguments:
 		[codeblock]
@@ -131,7 +131,7 @@
 			<param index="1" name="value" type="Variant" />
 			<param index="2" name="set_by" type="int" enum="CVars.SetBy" />
 			<description>
-				Writes [param value] at an explicit priority. Returns [code]false[/code] if a higher priority value is already stored, the variable is missing, or the source is blocked by [code]FLAG_READ_ONLY[/code] or [code]FLAG_CHEAT[/code].
+				Writes [param value] at an explicit priority. Returns [code]false[/code] if a higher priority value is already stored, the variable is missing, or the source is blocked by [constant FLAG_READ_ONLY] or [constant FLAG_CHEAT].
 			</description>
 		</method>
 		<method name="unregister">

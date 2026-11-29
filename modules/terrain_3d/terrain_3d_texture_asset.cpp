@@ -1,11 +1,42 @@
+/**************************************************************************/
+/*  terrain_3d_texture_asset.cpp                                          */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/config/engine.h"
-#include "core/io/image.h"
+#include "terrain_3d_texture_asset.h"
 
 #include "logger.h"
 #include "terrain_3d.h"
-#include "terrain_3d_texture_asset.h"
+
+#include "core/config/engine.h"
+#include "core/io/image.h"
 
 ///////////////////////////
 // Private Functions
@@ -110,8 +141,7 @@ void Terrain3DTextureAsset::set_albedo_texture(const Ref<Texture2D> &p_texture) 
 			if (img->get_width() != img->get_height()) {
 				LOG(WARN, "Albedo texture '", filename, "' is not square. Mipmaps might have artifacts.");
 			}
-			if (!Math::is_power_of_2(img->get_width()) || !Math::is_power_of_2(img->get_height()))
-			{
+			if (!Math::is_power_of_2(img->get_width()) || !Math::is_power_of_2(img->get_height())) {
 				LOG(WARN, "Albedo texture '", filename, "' size is not power of 2. This is sub-optimal.");
 			}
 			if (IS_EDITOR) {
@@ -142,8 +172,7 @@ void Terrain3DTextureAsset::set_normal_texture(const Ref<Texture2D> &p_texture) 
 			if (img->get_width() != img->get_height()) {
 				LOG(WARN, "Normal texture '", filename, "' is not square. Not recommended. Mipmaps might have artifacts.");
 			}
-			if (!Math::is_power_of_2(img->get_width()) || !Math::is_power_of_2(img->get_height()))
-			{
+			if (!Math::is_power_of_2(img->get_width()) || !Math::is_power_of_2(img->get_height())) {
 				LOG(WARN, "Normal texture '", filename, "' dimensions are not power of 2. This is sub-optimal.");
 			}
 		}

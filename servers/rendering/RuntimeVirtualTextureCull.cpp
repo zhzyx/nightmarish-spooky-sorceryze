@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureCull.cpp                                        */
+/*  RuntimeVirtualTextureCull.cpp                                         */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -32,11 +32,10 @@
 // [ZXB] Runtime Virtual Texture: server side logic of RendererSceneCull (viewers, page scheduling, page culling).
 #pragma endregion
 
-#include "renderer_scene_cull.h"
-
 #include "core/config/project_settings.h"
 #include "core/io/dir_access.h"
 #include "core/os/os.h"
+#include "servers/rendering/renderer_scene_cull.h"
 #include "servers/rendering/renderer_viewport.h"
 
 namespace
@@ -103,10 +102,10 @@ void RendererSceneCull::RuntimeVirtualTextureSetTransform(RID ridRvt, const Tran
 		const bool bLocalMaterial = bTerrainPbr && pRvt->eSource == RSE::RVT_SOURCE_RENDER && pRvt->strPageFile.is_empty();
 		const bool bTiltChanged = bLocalMaterial && !xformOld.basis.get_column(1).normalized().is_equal_approx(xformTransform.basis.get_column(1).normalized());
 		const bool bHeightMovesUV = bLocalMaterial && xformOld.origin.y != xformTransform.origin.y &&
-									(xformOld.basis.get_column(0).y != 0 || xformOld.basis.get_column(2).y != 0);
+				(xformOld.basis.get_column(0).y != 0 || xformOld.basis.get_column(2).y != 0);
 		const bool bMappingChanged = xformOld.origin.x != xformTransform.origin.x || xformOld.origin.z != xformTransform.origin.z ||
-									 xformOld.basis.get_column(0) != xformTransform.basis.get_column(0) || xformOld.basis.get_column(2) != xformTransform.basis.get_column(2) ||
-									 bTiltChanged || bHeightMovesUV;
+				xformOld.basis.get_column(0) != xformTransform.basis.get_column(0) || xformOld.basis.get_column(2) != xformTransform.basis.get_column(2) ||
+				bTiltChanged || bHeightMovesUV;
 		if (bTerrainPbr && bMappingChanged)
 		{
 			bool bReuseFeedback = false;
@@ -1174,7 +1173,7 @@ void RendererSceneCull::RenderRuntimeVirtualTextures()
 				// it in the new window, including quarter-window snaps between readbacks.
 				const Vector3 vVelocity = pRvt->nUpdateFrame - pMotion->nFrame <= 1 ? pMotion->vVelocity : Vector3();
 				const Vector3 vDelta = (pMotion->vEye - stItem.value.stCapture.vEye) +
-									   (stItem.value.stCapture.vOrigin - pRvt->xformWorld.origin) + vVelocity;
+						(stItem.value.stCapture.vOrigin - pRvt->xformWorld.origin) + vVelocity;
 				const Vector3 vLocalDelta = xformToLocal.basis.xform(vDelta);
 				const Vector3 vLocalVelocity = xformToLocal.basis.xform(vVelocity);
 				vCurrentOffsetUV = Vector2(vLocalDelta.x / vSize.x, vLocalDelta.z / vSize.z);

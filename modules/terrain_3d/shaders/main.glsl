@@ -6,11 +6,17 @@
 R"(shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx, skip_vertex_transform;
 
-)" "/* The terrain depends on this shader to function. Don't change most things in vertex() or " R"(
-)" " * terrain normal calculations in fragment(). You probably only want to customize the " R"(
+)"
+		"/* The terrain depends on this shader to function. Don't change most things in vertex() or "
+		R"(
+)"
+		" * terrain normal calculations in fragment(). You probably only want to customize the "
+		R"(
  * material calculation and PBR application in fragment().
  *
-)" " * Uniforms that begin with _ are private and will not display in the inspector. However, " R"(
+)"
+		" * Uniforms that begin with _ are private and will not display in the inspector. However, "
+		R"(
  * you can set them via code. You are welcome to create more of your own hidden uniforms.
  *
  * This system only supports albedo, height, normal, roughness. Most textures don't need the other
@@ -343,14 +349,18 @@ void accumulate_material(vec3 sample_vertex, vec3 base_ddx, vec3 base_ddy, const
 	float world_normal = 1.;
 	// mat3 multiply, reduced to 2x fma and 1x mult.
 	#define FAST_WORLD_NORMAL(n) fma(TNB[0], vec3(n.x), fma(TNB[2], vec3(n.z), TNB[1] * vec3(n.y)))
-)" "\t" R"(
+)"
+		"\t"
+		R"(
 	float blend = DECODE_BLEND(control); // only used for branching.
 	float sharpness = fma(60., blend_sharpness, 4.);
 
 //INSERT: DUAL_SCALING
 
 	// 1st Texture Asset ID
-)" "\tif (blend < 1.0 " R"(
+)"
+		"\tif (blend < 1.0 "
+		R"(
 	//INSERT: DUAL_SCALING_CONDITION_0
 		) {
 		int id = texture_id[0];
@@ -466,7 +476,9 @@ void fragment() {
 	// Recover UVs
 	vec2 uv = UV;
 	vec2 uv2 = UV2;
-)" "\t" R"(
+)"
+		"\t"
+		R"(
 	// Lookup offsets, ID and blend weight
 	vec3 region_uv = get_index_uv(uv2);
 #ifdef T3D_MATERIAL_RVT_WRITER
@@ -509,7 +521,9 @@ void fragment() {
 		index[1] = get_index_coord(index_id + offsets.yy);
 		index[2] = get_index_coord(index_id + offsets.yx);
 	}
-)" "\t" R"(
+)"
+		"\t"
+		R"(
 	vec3 sample_vertex = v_vertex;
 #ifdef T3D_MATERIAL_RVT_WRITER
 	sample_vertex.y = get_height(index[0], index_id, offsets.xy) * weights[0] +
@@ -714,10 +728,14 @@ void fragment() {
 
 	//INSERT: MACRO_VARIATION
 
-)" "\t// Wetness/roughness modifier, converting 0 - 1 range to -1 to 1 range, clamped to Godot roughness values " R"(
+)"
+		"\t// Wetness/roughness modifier, converting 0 - 1 range to -1 to 1 range, clamped to Godot roughness values "
+		R"(
 	float wetness = fma(color_map.a, -2., 1.);
 	float roughness = clamp(mat.normal_rough.a - wetness, 0., 1.);
-)" "\t" R"(
+)"
+		"\t"
+		R"(
 	// Specular w/ non-light-facing suppression. Apply wetness after so it reflects the sky after sunset
 	float terrain_facing_light = clamp(dot(w_normal, normalize(_light_direction)), 0.0, 1.0);
 	float specular = 1. - mat.normal_rough.a;

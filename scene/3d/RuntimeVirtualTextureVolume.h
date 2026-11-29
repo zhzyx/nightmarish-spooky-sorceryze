@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTextureVolume.h                                        */
+/*  RuntimeVirtualTextureVolume.h                                         */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */

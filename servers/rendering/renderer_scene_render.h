@@ -330,8 +330,7 @@ public:
 
 #pragma region Engine ZXB
 	// [ZXB] GPU backend of Runtime Virtual Texture. Backends without support keep the defaults.
-	struct HeightGrid
-	{
+	struct HeightGrid {
 		RID ridHeightArray;
 		Vector<int32_t> arrRegionMap;
 		int nMapWidth = 0;
@@ -340,8 +339,7 @@ public:
 		int nExtent = 0;
 		uint64_t nRevision = 0;
 	};
-	struct RuntimeVirtualTextureGPUConfig
-	{
+	struct RuntimeVirtualTextureGPUConfig {
 		RSE::RuntimeVirtualTextureMaterialType stType = RSE::RVT_MATERIAL_BASE_COLOR;
 		uint32_t nLog2TileCount = 6;
 		uint32_t nTileSize = 128;
@@ -355,36 +353,27 @@ public:
 		bool bSrgb = true;
 	};
 
-	virtual bool RuntimeVirtualTextureGpuIsSupported() const
-	{
+	virtual bool RuntimeVirtualTextureGpuIsSupported() const {
 		return false;
 	}
-	virtual RID RuntimeVirtualTextureGpuCreate(const RuntimeVirtualTextureGPUConfig &stConfig, RID ridPageTableTexture, RID ridPhysicalTexture0, RID ridPhysicalTexture1)
-	{
+	virtual RID RuntimeVirtualTextureGpuCreate(const RuntimeVirtualTextureGPUConfig &stConfig, RID ridPageTableTexture, RID ridPhysicalTexture0, RID ridPhysicalTexture1) {
 		return RID();
 	}
-	virtual void RuntimeVirtualTextureGpuFree(RID ridGpu)
-	{
+	virtual void RuntimeVirtualTextureGpuFree(RID ridGpu) {
 	}
-	virtual void RuntimeVirtualTextureGpuUpdatePageTable(RID ridGpu, const LocalVector<Vector<uint8_t>> &arrLevels)
-	{
+	virtual void RuntimeVirtualTextureGpuUpdatePageTable(RID ridGpu, const LocalVector<Vector<uint8_t>> &arrLevels) {
 	}
-	virtual void RuntimeVirtualTextureGpuRenderPage(RID ridGpu, const Transform3D &xformCamera, const Projection &projProjection, const PagedArray<RenderGeometryInstance *> &arrInstances, uint32_t nPoolX, uint32_t nPoolY, float fVolumeHeight)
-	{
+	virtual void RuntimeVirtualTextureGpuRenderPage(RID ridGpu, const Transform3D &xformCamera, const Projection &projProjection, const PagedArray<RenderGeometryInstance *> &arrInstances, uint32_t nPoolX, uint32_t nPoolY, float fVolumeHeight) {
 	}
-	virtual void RuntimeVirtualTextureGpuFeedback(RID ridSurface, RID ridViewport, const Transform3D &xformVolume, uint32_t nLog2Tiles, uint32_t in_nTileSize, int nMaxAnisotropy, float fLodBias, const Vector4 &vLimits, uint64_t in_nRevision, RID ridGpu, const Ref<RenderSceneBuffers> &refBuffers, const CameraData &stCamera)
-	{
+	virtual void RuntimeVirtualTextureGpuFeedback(RID ridSurface, RID ridViewport, const Transform3D &xformVolume, uint32_t nLog2Tiles, uint32_t in_nTileSize, int nMaxAnisotropy, float fLodBias, const Vector4 &vLimits, uint64_t in_nRevision, RID ridGpu, const Ref<RenderSceneBuffers> &refBuffers, const CameraData &stCamera) {
 	}
-	virtual Vector<uint8_t> RuntimeVirtualTextureGpuReadMaterialTile(RID ridGpu)
-	{
+	virtual Vector<uint8_t> RuntimeVirtualTextureGpuReadMaterialTile(RID ridGpu) {
 		return {};
 	}
-	virtual bool RuntimeVirtualTextureGpuDrawHeight(RID ridGpu, const HeightGrid &stSource, const Vector2i &vPage, uint32_t nLevel, const Vector2i &vSlot)
-	{
+	virtual bool RuntimeVirtualTextureGpuDrawHeight(RID ridGpu, const HeightGrid &stSource, const Vector2i &vPage, uint32_t nLevel, const Vector2i &vSlot) {
 		return false;
 	}
-	virtual void RuntimeVirtualTextureGpuUploadPage(RID ridGpu, uint32_t nPoolX, uint32_t nPoolY, const Vector<uint8_t> &arrData)
-	{
+	virtual void RuntimeVirtualTextureGpuUploadPage(RID ridGpu, uint32_t nPoolX, uint32_t nPoolY, const Vector<uint8_t> &arrData) {
 	}
 #pragma endregion
 

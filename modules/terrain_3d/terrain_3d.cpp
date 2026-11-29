@@ -1,31 +1,62 @@
+/**************************************************************************/
+/*  terrain_3d.cpp                                                        */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright 漏 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "scene/resources/compositor.h"
 #include "scene/3d/light_3d.h"
+#include "scene/resources/compositor.h"
 #ifdef TOOLS_ENABLED
-#include "editor/editor_interface.h"
 #include "core/io/dir_access.h"
+#include "editor/editor_interface.h"
 #endif
-#include "core/config/engine.h"
-#include "scene/resources/environment.h"
-#include "scene/3d/label_3d.h"
-#include "core/os/os.h"
-#include "servers/physics_3d/direct_states/physics_direct_space_state_3d.h"
-#include "core/config/CVars.h"
-#include "core/io/resource_loader.h"
-#include "modules/noise/fastnoise_lite.h"
-#include "modules/noise/noise_texture_2d.h"
-#include "core/config/project_settings.h"
-#include "scene/resources/3d/primitive_meshes.h"
-#include "servers/rendering/rendering_device.h"
-#include "scene/resources/material.h"
-#include "scene/resources/surface_tool.h"
-#include "scene/main/viewport.h"
-#include "scene/resources/3d/world_3d.h"
-
 #include "logger.h"
 #include "terrain_3d.h"
 #include "terrain_3d_util.h"
+
+#include "core/config/CVars.h"
+#include "core/config/engine.h"
+#include "core/config/project_settings.h"
+#include "core/io/resource_loader.h"
+#include "core/os/os.h"
+#include "scene/3d/label_3d.h"
+#include "scene/main/viewport.h"
+#include "scene/resources/3d/primitive_meshes.h"
+#include "scene/resources/3d/world_3d.h"
+#include "scene/resources/environment.h"
+#include "scene/resources/material.h"
+#include "scene/resources/surface_tool.h"
+#include "servers/physics_3d/direct_states/physics_direct_space_state_3d.h"
+#include "servers/rendering/rendering_device.h"
+
+#include "modules/noise/fastnoise_lite.h"
+#include "modules/noise/noise_texture_2d.h"
 
 // Initialize static member variable
 Terrain3D::DebugLevel Terrain3D::debug_level{ ERROR };
@@ -79,14 +110,12 @@ void Terrain3D::_initialize() {
 		_data->connect("height_maps_changed", callable_mp(this, &Terrain3D::_update_mesher_aabbs));
 	}
 	// Region grid changed, rebuild the quadtree
-	if (!_data->is_connected("region_map_changed", callable_mp(this, &Terrain3D::RebuildQuadtree)))
-	{
+	if (!_data->is_connected("region_map_changed", callable_mp(this, &Terrain3D::RebuildQuadtree))) {
 		LOG(DEBUG, "Connecting _data::region_map_changed signal to _rebuild_quadtree()");
 		_data->connect("region_map_changed", callable_mp(this, &Terrain3D::RebuildQuadtree));
 	}
 	// Maps regenerated (edits), refresh instance bounds and invalidate streaming heights.
-	if (!_data->is_connected("height_maps_changed", callable_mp(this, &Terrain3D::UpdateQuadtreeMaps)))
-	{
+	if (!_data->is_connected("height_maps_changed", callable_mp(this, &Terrain3D::UpdateQuadtreeMaps))) {
 		LOG(DEBUG, "Connecting _data::maps_changed signal to _update_quadtree_maps()");
 		_data->connect("height_maps_changed", callable_mp(this, &Terrain3D::UpdateQuadtreeMaps));
 	}
@@ -146,22 +175,18 @@ void Terrain3D::__physics_process(const double p_delta) {
 		_ocean_mesher->snap();
 	}
 	UpdateCvars();
-	if (pQuadTree)
-	{
+	if (pQuadTree) {
 		pQuadTree->UpdateIfDirty();
 	}
 	if (nMouseHeightFrame != -1 && _mouse_vp &&
-		uint32_t(Engine::get_singleton()->get_frames_drawn()) - uint32_t(nMouseHeightFrame) > 1)
-	{
+			uint32_t(Engine::get_singleton()->get_frames_drawn()) - uint32_t(nMouseHeightFrame) > 1) {
 		_data->SetHeightMapsConsumer(_mouse_vp, false);
 		nMouseHeightFrame = -1;
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->Update();
 	}
-	if (_material.is_valid())
-	{
+	if (_material.is_valid()) {
 		_material->UpdateRuntimeVirtualTexture();
 	}
 	if (_light_target.is_valid()) {
@@ -201,8 +226,7 @@ void Terrain3D::_grab_camera() {
 		SubViewport *pViewport = EditorInterface::get_singleton()->get_editor_viewport_3d(0);
 		_camera.set_target(pViewport ? pViewport->get_camera_3d() : nullptr);
 		LOG(DEBUG, "Grabbing the first editor viewport camera: ", _camera.get_target());
-	}
-	else
+	} else
 #endif
 	{
 		_camera.set_target(get_viewport()->get_camera_3d());
@@ -242,42 +266,33 @@ void Terrain3D::_destroy_terrain_mesher(const bool p_final) {
 	}
 }
 
-void Terrain3D::SetHeightVtStreamFile(const String &strPath)
-{
+void Terrain3D::SetHeightVtStreamFile(const String &strPath) {
 	SET_IF_DIFF(strHeightVtStreamFile, strPath);
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->StreamSettingsChanged();
 	}
 }
 
-void Terrain3D::SetHeightVtStreamLevels(int nLevels)
-{
+void Terrain3D::SetHeightVtStreamLevels(int nLevels) {
 	SET_IF_DIFF(nHeightVtStreamLevels, CLAMP(nLevels, 0, 11));
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->StreamSettingsChanged();
 	}
 }
 
-RID Terrain3D::GetHeightVtRid() const
-{
+RID Terrain3D::GetHeightVtRid() const {
 	return pGpuDriven ? pGpuDriven->GetHeightVt() : RID();
 }
 
-RID Terrain3D::GetQuadtreeMultimeshRid() const
-{
+RID Terrain3D::GetQuadtreeMultimeshRid() const {
 	return pGpuDriven ? pGpuDriven->GetMultimesh() : RID();
 }
 
-void Terrain3D::RegisterCVars()
-{
+void Terrain3D::RegisterCVars() {
 	CVars *pCVars = CVars::GetSingleton();
 	ERR_FAIL_NULL(pCVars);
-	const auto Register = [pCVars](const String &strName, const Variant &stDefault, const String &strHelp)
-	{
-		if (!pCVars->HasVariable(strName))
-		{
+	const auto Register = [pCVars](const String &strName, const Variant &stDefault, const String &strHelp) {
+		if (!pCVars->HasVariable(strName)) {
 			pCVars->RegisterVariable(strName, stDefault, strHelp);
 		}
 	};
@@ -295,83 +310,67 @@ void Terrain3D::RegisterCVars()
 	Register("r.Terrain3D.VT.PoolSize", 32.0, "SVT physical pool pages per side");
 }
 
-void Terrain3D::SetupQuadtree()
-{
+void Terrain3D::SetupQuadtree() {
 	const String strMethod = RenderingServer::get_singleton()->get_current_rendering_method();
 	bRdAvailable = strMethod == "forward_plus" && RenderingDevice::get_singleton() != nullptr;
-	if (!pQuadTree)
-	{
+	if (!pQuadTree) {
 		UpdateCvars(); // Apply startup settings before allocating the grid and height pool.
 		LOG(INFO, "Creating quadtree");
 		pQuadTree = memnew(Terrain3DQuadTree);
 	}
 	pQuadTree->SetTileRes(nCvarTileRes);
 	pQuadTree->Initialize(this);
-	if (bRdAvailable && nMode == 1)
-	{
-		if (!pGpuDriven)
-		{
+	if (bRdAvailable && nMode == 1) {
+		if (!pGpuDriven) {
 			pGpuDriven = memnew(Terrain3DGPUDriven);
 		}
 		pGpuDriven->Initialize(this);
 		pGpuDriven->SetCullParams(dCvarLod0Dist, dCvarMaxLod, dCvarMaxDistance);
 		pGpuDriven->SetVtConfig(bCvarVtEnabled, nCvarVtLog2, nCvarVtTile, nCvarVtBorder, nCvarVtPool);
 	}
-	if (_material.is_valid())
-	{
+	if (_material.is_valid()) {
 		TERRAIN_RS->material_set_param(_material->get_material_rid(), "_t3d_mode", (float)(bRdAvailable ? nMode : 0));
 		// Apply the initial CVar-driven uniforms immediately (before the first _update_cvars tick).
 		TERRAIN_RS->material_set_param(_material->get_material_rid(), "_t3d_tile_res", (float)nCvarTileRes);
 	}
 	// In quadtree mode the clipmap instances only serve the mouse picking layer (32).
-	if (_terrain_mesher)
-	{
+	if (_terrain_mesher) {
 		_terrain_mesher->set_render_layers((bRdAvailable && nMode == 1) ? (1u << (_mouse_layer - 1)) : _render_layers);
 		_terrain_mesher->update();
 	}
 }
 
-void Terrain3D::DestroyQuadtree(const bool bFinal)
-{
+void Terrain3D::DestroyQuadtree(const bool bFinal) {
 	LOG(INFO, "Destroying quadtree renderer");
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->Destroy();
-		if (bFinal)
-		{
+		if (bFinal) {
 			memdelete_safely(pGpuDriven);
 		}
 	}
-	if (bFinal && pQuadTree)
-	{
+	if (bFinal && pQuadTree) {
 		memdelete_safely(pQuadTree);
 	}
 }
 
-void Terrain3D::RebuildQuadtree()
-{
-	if (pQuadTree)
-	{
+void Terrain3D::RebuildQuadtree() {
+	if (pQuadTree) {
 		pQuadTree->Rebuild();
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->Rebuild();
 		pGpuDriven->MarkVtDirty();
 	}
 }
 
-void Terrain3D::UpdateQuadtreeMaps()
-{
-	if (pGpuDriven)
-	{
+void Terrain3D::UpdateQuadtreeMaps() {
+	if (pGpuDriven) {
 		pGpuDriven->MarkVtDirty();
 		pGpuDriven->UpdateInstance();
 	}
 }
 
-void Terrain3D::UpdateCvars()
-{
+void Terrain3D::UpdateCvars() {
 	CVars *pCv = CVars::GetSingleton();
 	ERR_FAIL_NULL(pCv);
 	bool bChanged = false;
@@ -381,43 +380,34 @@ void Terrain3D::UpdateCvars()
 	double dMaxDistance = (double)pCv->GetValue("r.Terrain3D.MaxDistance");
 	int nTileRes = VariantUtilityFunctions::nearest_po2(CLAMP((int)(double)pCv->GetValue("r.Terrain3D.TileRes"), 4, 256));
 
-	if (nRequestedMode != nMode)
-	{
+	if (nRequestedMode != nMode) {
 		nMode = (int)nRequestedMode;
 		bChanged = true;
 		LOG(INFO, "r.Terrain3D.Mode = ", nMode);
-		if (nMode == 1 && bRdAvailable && pQuadTree && !pGpuDriven)
-		{
+		if (nMode == 1 && bRdAvailable && pQuadTree && !pGpuDriven) {
 			pGpuDriven = memnew(Terrain3DGPUDriven);
 			pGpuDriven->Initialize(this);
 			RebuildQuadtree();
-		}
-		else if (nMode == 0 && pGpuDriven)
-		{
+		} else if (nMode == 0 && pGpuDriven) {
 			_data->SetNativeHeightRequired(true);
 			pGpuDriven->Destroy();
 			memdelete_safely(pGpuDriven);
 		}
-		if (_material.is_valid())
-		{
+		if (_material.is_valid()) {
 			TERRAIN_RS->material_set_param(_material->get_material_rid(), "_t3d_mode", (float)(bRdAvailable ? nMode : 0));
 		}
-		if (_terrain_mesher)
-		{
+		if (_terrain_mesher) {
 			_terrain_mesher->set_render_layers((bRdAvailable && nMode == 1) ? (1u << (_mouse_layer - 1)) : _render_layers);
 			_terrain_mesher->update();
 		}
 	}
-	if (nTileRes != nCvarTileRes)
-	{
+	if (nTileRes != nCvarTileRes) {
 		nCvarTileRes = nTileRes;
 		bChanged = true;
-		if (pQuadTree)
-		{
+		if (pQuadTree) {
 			pQuadTree->SetTileRes(nTileRes);
 		}
-		if (pGpuDriven)
-		{
+		if (pGpuDriven) {
 			pGpuDriven->Rebuild();
 		}
 	}
@@ -427,25 +417,21 @@ void Terrain3D::UpdateCvars()
 	const int nVtTile = (int)(double)pCv->GetValue("r.Terrain3D.VT.TileSize");
 	const int nVtBorder = (int)(double)pCv->GetValue("r.Terrain3D.VT.Border");
 	const int nVtPool = (int)(double)pCv->GetValue("r.Terrain3D.VT.PoolSize");
-	if (bChanged || bVtEnabled != bCvarVtEnabled || nVtLog2 != nCvarVtLog2 || nVtTile != nCvarVtTile || nVtBorder != nCvarVtBorder || nVtPool != nCvarVtPool)
-	{
+	if (bChanged || bVtEnabled != bCvarVtEnabled || nVtLog2 != nCvarVtLog2 || nVtTile != nCvarVtTile || nVtBorder != nCvarVtBorder || nVtPool != nCvarVtPool) {
 		bCvarVtEnabled = bVtEnabled;
 		nCvarVtLog2 = nVtLog2;
 		nCvarVtTile = nVtTile;
 		nCvarVtBorder = nVtBorder;
 		nCvarVtPool = nVtPool;
-		if (pGpuDriven)
-		{
+		if (pGpuDriven) {
 			pGpuDriven->SetVtConfig(bVtEnabled, nVtLog2, nVtTile, nVtBorder, nVtPool);
 		}
 	}
-	if (bChanged || !Math::is_equal_approx(dLod0, dCvarLod0Dist) || !Math::is_equal_approx(dMaxLod, dCvarMaxLod) || !Math::is_equal_approx(dMaxDistance, dCvarMaxDistance))
-	{
+	if (bChanged || !Math::is_equal_approx(dLod0, dCvarLod0Dist) || !Math::is_equal_approx(dMaxLod, dCvarMaxLod) || !Math::is_equal_approx(dMaxDistance, dCvarMaxDistance)) {
 		dCvarLod0Dist = dLod0;
 		dCvarMaxLod = dMaxLod;
 		dCvarMaxDistance = dMaxDistance;
-		if (pGpuDriven)
-		{
+		if (pGpuDriven) {
 			pGpuDriven->SetCullParams((float)dCvarLod0Dist, dCvarMaxLod, (float)dCvarMaxDistance);
 		}
 	}
@@ -610,8 +596,7 @@ void Terrain3D::_setup_mouse_picking() {
 }
 
 void Terrain3D::_destroy_mouse_picking() {
-	if (nMouseHeightFrame != -1 && _mouse_vp && _data)
-	{
+	if (nMouseHeightFrame != -1 && _mouse_vp && _data) {
 		_data->SetHeightMapsConsumer(_mouse_vp, false);
 		nMouseHeightFrame = -1;
 	}
@@ -638,7 +623,7 @@ void Terrain3D::_generate_triangles(PackedVector3Array &p_vertices, PackedVector
 		int32_t region_size = (int32_t)_region_size;
 
 		TypedArray<Vector2i> region_locations = _data->get_region_locations();
-		for (const Vector2i &region_loc : region_locations) {
+		for (const Vector2i region_loc : region_locations) {
 			Vector2i region_pos = region_loc * region_size;
 			for (int32_t z = region_pos.y; z < region_pos.y + region_size; z += step) {
 				for (int32_t x = region_pos.x; x < region_pos.x + region_size; x += step) {
@@ -776,11 +761,9 @@ Terrain3D::Terrain3D() {
 	LOG(INFO, "Terrain3D v", _version, " - https://github.com/TokisanGames/Terrain3D");
 	// Process the command line
 	const List<String> &arrArgs = OS::get_singleton()->get_cmdline_args();
-	for (const List<String>::Element *pEntry = arrArgs.back(); pEntry; pEntry = pEntry->prev())
-	{
+	for (const List<String>::Element *pEntry = arrArgs.back(); pEntry; pEntry = pEntry->prev()) {
 		const String &strArg = pEntry->get();
-		if (strArg.begins_with("--terrain3d-debug="))
-		{
+		if (strArg.begins_with("--terrain3d-debug=")) {
 			String value = strArg.rsplit("=")[1];
 			if (value == "ERROR") {
 				set_debug_level(ERROR);
@@ -821,16 +804,12 @@ void Terrain3D::set_data_directory(String p_dir) {
 #ifdef TOOLS_ENABLED
 // The initialization action attaches a new empty directory to already live editor
 // data. Undoing the action must preserve the data manager and all pending strokes.
-Error Terrain3D::ChangeEditorDataDirectory(const String &strExpected, const String &strDirectory)
-{
+Error Terrain3D::ChangeEditorDataDirectory(const String &strExpected, const String &strDirectory) {
 	ERR_FAIL_COND_V(!Engine::get_singleton()->is_editor_hint() || !is_inside_tree() || !_data, ERR_UNAVAILABLE);
-	if (_data_directory != strExpected || (!strExpected.is_empty() && !strDirectory.is_empty()))
-	{
+	if (_data_directory != strExpected || (!strExpected.is_empty() && !strDirectory.is_empty())) {
 		return ERR_ALREADY_IN_USE;
 	}
-	if (!strDirectory.is_empty() && (!strDirectory.begins_with("res://") || strDirectory.simplify_path() != strDirectory ||
-									 !DirAccess::dir_exists_absolute(strDirectory)))
-	{
+	if (!strDirectory.is_empty() && (!strDirectory.begins_with("res://") || strDirectory.simplify_path() != strDirectory || !DirAccess::dir_exists_absolute(strDirectory))) {
 		return ERR_INVALID_PARAMETER;
 	}
 	_data_directory = strDirectory;
@@ -869,14 +848,10 @@ void Terrain3D::set_plugin(Object *p_plugin) {
 	LOG(INFO, "Setting Editor Plugin: ", _editor_plugin);
 }
 
-void Terrain3D::change_region_size(const RegionSize stSize)
-{
-	if (_initialized)
-	{
+void Terrain3D::change_region_size(const RegionSize stSize) {
+	if (_initialized) {
 		_data->change_region_size(stSize);
-	}
-	else
-	{
+	} else {
 		set_region_size(stSize);
 	}
 }
@@ -893,8 +868,7 @@ void Terrain3D::set_region_size(const RegionSize p_size) {
 		_data->_region_sizev = V2I(_region_size);
 	}
 	// A PackedScene can assign its material and region size before this node enters the tree.
-	if (_initialized && _material.is_valid())
-	{
+	if (_initialized && _material.is_valid()) {
 		_material->update();
 	}
 	_update_displacement_buffer();
@@ -935,7 +909,7 @@ void Terrain3D::update_region_labels() {
 	if (_label_distance > 0.f && _data) {
 		TypedArray<Vector2i> region_locations = _data->get_region_locations();
 		LOG(DEBUG, "Creating ", region_locations.size(), " region labels");
-		for (const Vector2i &region_loc : region_locations) {
+		for (const Vector2i region_loc : region_locations) {
 			Label3D *label = memnew(Label3D);
 			String strText(region_loc);
 			label->set_name("Label3D" + strText.replace(" ", ""));
@@ -1051,22 +1025,18 @@ void Terrain3D::snap() {
 }
 
 void Terrain3D::set_material(const Ref<Terrain3DMaterial> &p_material) {
-	if (_material == p_material)
-	{
+	if (_material == p_material) {
 		return;
 	}
-	if (_material.is_valid())
-	{
+	if (_material.is_valid()) {
 		// A retained Resource can outlive this assignment. Detach its scene writer
 		// and signal subscriptions before the replacement receives the height VT.
 		const Callable cbRegions = callable_mp(_material.ptr(), &Terrain3DMaterial::update).bind(Terrain3DMaterial::REGION_ARRAYS);
 		const Callable cbAssets = callable_mp(_material.ptr(), &Terrain3DMaterial::update).bind(Terrain3DMaterial::TEXTURE_ARRAYS);
-		if (_data && _data->is_connected("maps_changed", cbRegions))
-		{
+		if (_data && _data->is_connected("maps_changed", cbRegions)) {
 			_data->disconnect("maps_changed", cbRegions);
 		}
-		if (_assets.is_valid() && _assets->is_connected("textures_changed", cbAssets))
-		{
+		if (_assets.is_valid() && _assets->is_connected("textures_changed", cbAssets)) {
 			_assets->disconnect("textures_changed", cbAssets);
 		}
 		_material->uninitialize();
@@ -1131,20 +1101,17 @@ void Terrain3D::set_cull_margin(const real_t p_margin) {
 	if (_terrain_mesher) {
 		_terrain_mesher->update_aabbs();
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->UpdateInstance();
 	}
 }
 
-void Terrain3D::set_cast_shadows(const RSE::ShadowCastingSetting stCastShadows)
-{
+void Terrain3D::set_cast_shadows(const RSE::ShadowCastingSetting stCastShadows) {
 	SET_IF_DIFF(_cast_shadows, stCastShadows);
 	if (_terrain_mesher) {
 		_terrain_mesher->update();
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->UpdateInstance();
 	}
 }
@@ -1154,8 +1121,7 @@ void Terrain3D::set_gi_mode(const GeometryInstance3D::GIMode p_gi_mode) {
 	if (_terrain_mesher) {
 		_terrain_mesher->update();
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->UpdateInstance();
 	}
 }
@@ -1167,8 +1133,7 @@ void Terrain3D::set_render_layers(const uint32_t p_layers) {
 		_terrain_mesher->set_render_layers((bRdAvailable && nMode == 1) ? (1u << (_mouse_layer - 1)) : _render_layers);
 		_terrain_mesher->update();
 	}
-	if (pGpuDriven)
-	{
+	if (pGpuDriven) {
 		pGpuDriven->UpdateInstance();
 	}
 }
@@ -1257,8 +1222,7 @@ void Terrain3D::set_ocean_cull_margin(const real_t p_margin) {
 	}
 }
 
-void Terrain3D::set_ocean_cast_shadows(const RSE::ShadowCastingSetting stCastShadows)
-{
+void Terrain3D::set_ocean_cast_shadows(const RSE::ShadowCastingSetting stCastShadows) {
 	SET_IF_DIFF(_ocean_cast_shadows, stCastShadows);
 	if (_ocean_mesher) {
 		_ocean_mesher->update();
@@ -1435,8 +1399,7 @@ Dictionary Terrain3D::get_raycast_result(const Vector3 &p_src_pos, const Vector3
 	}
 	PS3DT::RayResult stHit;
 	Dictionary dictResult;
-	if (space_state->intersect_ray(stQuery, stHit))
-	{
+	if (space_state->intersect_ray(stQuery, stHit)) {
 		dictResult["position"] = stHit.position;
 		dictResult["normal"] = stHit.normal;
 		dictResult["face_index"] = stHit.face_index;
@@ -1509,8 +1472,7 @@ void Terrain3D::set_warning(const uint8_t p_warning, const bool p_enabled) {
 	update_configuration_warnings();
 }
 
-PackedStringArray Terrain3D::get_configuration_warnings() const
-{
+PackedStringArray Terrain3D::get_configuration_warnings() const {
 	PackedStringArray arrPsa = Node3D::get_configuration_warnings();
 	if (_data_directory.is_empty()) {
 		arrPsa.push_back("No data directory specified. Select a directory then save the scene to write data.");
@@ -1614,8 +1576,7 @@ void Terrain3D::_notification(const int p_what) {
 		case NOTIFICATION_VISIBILITY_CHANGED: {
 			// Node3D visibility changed
 			LOG(INFO, "NOTIFICATION_VISIBILITY_CHANGED");
-			if (pGpuDriven)
-			{
+			if (pGpuDriven) {
 				pGpuDriven->UpdateInstance();
 			}
 			if (_terrain_mesher) {
@@ -1644,8 +1605,7 @@ void Terrain3D::_notification(const int p_what) {
 			// Editor Node is about to save the current scene
 			LOG(INFO, "NOTIFICATION_EDITOR_PRE_SAVE");
 			if (_data_directory.is_empty()) {
-				if (_data && _data->get_region_count() > 0)
-				{
+				if (_data && _data->get_region_count() > 0) {
 					LOG(ERROR, "Data directory is empty. Set it to save regions to disk.");
 				}
 			} else if (!_data) {
@@ -1742,8 +1702,7 @@ void Terrain3D::_validate_property(PropertyInfo &p_property) const {
 	}
 	// Hide all ocean properties if not enabled
 	if (!_ocean_enabled && p_property.name != StringName("ocean_enabled") &&
-		String(p_property.name).begins_with("ocean_"))
-	{
+			String(p_property.name).begins_with("ocean_")) {
 		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
 	}
 }

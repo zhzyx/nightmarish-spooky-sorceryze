@@ -2,17 +2,19 @@
 
 import argparse
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 
 def run(executable, project, root, stage, args, env, expected):
     log = root / (stage + ".log")
     result = subprocess.run(
         [str(executable), "--path", str(project), "--log-file", str(log), *args],
-        env=env, capture_output=True, timeout=300,
+        env=env,
+        capture_output=True,
+        timeout=300,
     )
     output = log.read_text("utf8", errors="replace") if log.exists() else ""
     if result.returncode or expected not in output or "ERROR:" in output:
@@ -23,12 +25,18 @@ def run(executable, project, root, stage, args, env, expected):
 def verify(executable, root, live=False, gpu=False, offline=False):
     project = root / "project"
     project.mkdir(parents=True)
-    (project / "project.godot").write_text('config_version=5\n[application]\nconfig/name="愚公可玩地形验收"\n', encoding="utf8")
+    (project / "project.godot").write_text(
+        'config_version=5\n[application]\nconfig/name="愚公可玩地形验收"\n', encoding="utf8"
+    )
     (project / "Input.tscn").write_text(
         '[gd_scene format=3]\n[ext_resource type="Script" path="res://editor_probe.gd" id="1"]\n'
-        '[node name="Input" type="Node3D"]\nscript = ExtResource("1")\n', encoding="utf8",
+        '[node name="Input" type="Node3D"]\nscript = ExtResource("1")\n',
+        encoding="utf8",
     )
-    for src, dest in [("yugong_playable_editor.gd", "editor_probe.gd"), ("yugong_playable_runtime.gd", "runtime_probe.gd")]:
+    for src, dest in [
+        ("yugong_playable_editor.gd", "editor_probe.gd"),
+        ("yugong_playable_runtime.gd", "runtime_probe.gd"),
+    ]:
         shutil.copyfile(Path(__file__).with_name(src), project / dest)
     env = os.environ.copy()
     for key in ("APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"):
@@ -44,22 +52,43 @@ def verify(executable, root, live=False, gpu=False, offline=False):
         (root / "proof").mkdir()
         env["YUGONG_PROOF"] = str(root / "proof")
         env["YUGONG_TEST_PLAY_BUTTON"] = "1"
-    run(executable, project, root, "editor", ["--editor", *(graphics if gpu else ["--headless"]), "res://Input.tscn"],
-        env, "Yugong playable editor: 0 failures")
+    run(
+        executable,
+        project,
+        root,
+        "editor",
+        ["--editor", *(graphics if gpu else ["--headless"]), "res://Input.tscn"],
+        env,
+        "Yugong playable editor: 0 failures",
+    )
     env.pop("YUGONG_PLAYABLE_TEST")
     env.pop("YUGONG_TEST_PLAY_BUTTON", None)
     if gpu:
-        run(executable, project, root, "gpu", [*graphics, "--script", "res://runtime_probe.gd"], env,
-            "Yugong playable runtime: 0 failures")
+        run(
+            executable,
+            project,
+            root,
+            "gpu",
+            [*graphics, "--script", "res://runtime_probe.gd"],
+            env,
+            "Yugong playable runtime: 0 failures",
+        )
         env.pop("YUGONG_PROOF")
-    for stage in (["walk", "walk-edited", "walk-alternate"] if offline else ["walk", "walk-edited"]):
+    for stage in ["walk", "walk-edited", "walk-alternate"] if offline else ["walk", "walk-edited"]:
         if stage == "walk-edited":
             env["YUGONG_TEST_EDITED"] = "1"
         elif stage == "walk-alternate":
             env.pop("YUGONG_TEST_EDITED", None)
             env["YUGONG_TEST_ALTERNATE"] = "1"
-        run(executable, project, root, stage, ["--headless", "--fixed-fps", "60", "--script", "res://runtime_probe.gd"],
-            env, "Yugong playable runtime: 0 failures")
+        run(
+            executable,
+            project,
+            root,
+            stage,
+            ["--headless", "--fixed-fps", "60", "--script", "res://runtime_probe.gd"],
+            env,
+            "Yugong playable runtime: 0 failures",
+        )
 
 
 if __name__ == "__main__":

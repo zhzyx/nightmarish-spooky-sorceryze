@@ -262,8 +262,7 @@ public:
 	// [ZXB] Runtime Virtual Texture GPU backend.
 	RendererRD::RuntimeVirtualTextureRD *pRuntimeVirtualTextureRd = nullptr;
 
-	virtual bool RuntimeVirtualTextureGpuIsSupported() const override
-	{
+	virtual bool RuntimeVirtualTextureGpuIsSupported() const override {
 		return pRuntimeVirtualTextureRd != nullptr;
 	}
 	virtual RID RuntimeVirtualTextureGpuCreate(const RuntimeVirtualTextureGPUConfig &stConfig, RID ridPageTableTexture, RID ridPhysicalTexture0, RID ridPhysicalTexture1) override;

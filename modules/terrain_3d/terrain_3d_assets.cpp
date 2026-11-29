@@ -1,14 +1,45 @@
+/**************************************************************************/
+/*  terrain_3d_assets.cpp                                                 */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
+#include "terrain_3d_assets.h"
+
+#include "logger.h"
+#include "terrain_3d_util.h"
+
 #include "core/config/engine.h"
+#include "core/io/resource_saver.h"
 #include "scene/resources/environment.h"
 #include "scene/resources/image_texture.h"
 #include "servers/rendering/rendering_server.h"
-#include "core/io/resource_saver.h"
-
-#include "logger.h"
-#include "terrain_3d_assets.h"
-#include "terrain_3d_util.h"
 
 ///////////////////////////
 // Private Functions
@@ -127,8 +158,8 @@ void Terrain3DAssets::_set_asset_list(const AssetType p_type, const TypedArray<T
 		for (int i = 0; i < list.size(); i++) {
 			Ref<Terrain3DAssetResource> res = list[i];
 			int id = res.is_valid() ? res->get_id() : -1;
-			String name = res.is_valid() ? res->get_asset_name() : "";
-			LOG(DEBUG, "Asset ", i, ": ", name, ", ", res, ", stored ID: ", id);
+			String asset_name = res.is_valid() ? res->get_asset_name() : "";
+			LOG(DEBUG, "Asset ", i, ": ", asset_name, ", ", res, ", stored ID: ", id);
 		}
 	}
 }
@@ -187,33 +218,28 @@ void Terrain3DAssets::_set_asset(const AssetType p_type, const int p_id, const R
 }
 
 // A generated preview can stay on its asset until the user supplies a real texture.
-static bool NeedsTerrainPlaceholder(const Ref<Texture2D> &in_refTexture)
-{
+static bool NeedsTerrainPlaceholder(const Ref<Texture2D> &in_refTexture) {
 	return in_refTexture.is_null() || in_refTexture->has_meta(SNAME("_terrain3d_generated_placeholder"));
 }
 
-static Image::Format TerrainLayerFormat(Image::Format eSource, bool bHasPlaceholder)
-{
-	if (eSource == Image::FORMAT_MAX)
-	{
+static Image::Format TerrainLayerFormat(Image::Format eSource, bool bHasPlaceholder) {
+	if (eSource == Image::FORMAT_MAX) {
 		return Image::FORMAT_RGBA8;
 	}
-	if (!bHasPlaceholder || eSource < Image::FORMAT_DXT1)
-	{
+	if (!bHasPlaceholder || eSource < Image::FORMAT_DXT1) {
 		return eSource;
 	}
 	// Export templates need only the decoder. All layers of this array use one
 	// format, so the authored pixels and mip levels can share it with the filler.
-	switch (eSource)
-	{
-	case Image::FORMAT_BPTC_RGBF:
-	case Image::FORMAT_BPTC_RGBFU:
-	case Image::FORMAT_ASTC_4x4_HDR:
-	case Image::FORMAT_ASTC_6x6_HDR:
-	case Image::FORMAT_ASTC_8x8_HDR:
-		return Image::FORMAT_RGBAH;
-	default:
-		return Image::FORMAT_RGBA8;
+	switch (eSource) {
+		case Image::FORMAT_BPTC_RGBF:
+		case Image::FORMAT_BPTC_RGBFU:
+		case Image::FORMAT_ASTC_4x4_HDR:
+		case Image::FORMAT_ASTC_6x6_HDR:
+		case Image::FORMAT_ASTC_8x8_HDR:
+			return Image::FORMAT_RGBAH;
+		default:
+			return Image::FORMAT_RGBA8;
 	}
 }
 
@@ -241,18 +267,15 @@ void Terrain3DAssets::_update_texture_files() {
 	bool normal_mipmaps = true;
 	_terrain->set_warning(WARN_ALL, false);
 
-	for (const Ref<Terrain3DTextureAsset> &ta : _texture_list) {
+	for (const Ref<Terrain3DTextureAsset> ta : _texture_list) {
 		if (ta.is_null()) {
 			continue;
 		}
 
 		Ref<Texture2D> albedo_tex = ta->_albedo_texture;
-		if (NeedsTerrainPlaceholder(albedo_tex))
-		{
+		if (NeedsTerrainPlaceholder(albedo_tex)) {
 			bMissingAlbedo = true;
-		}
-		else
-		{
+		} else {
 			Vector2i tex_size = albedo_tex->get_size();
 			Ref<Image> img = albedo_tex->get_image();
 			Image::Format format = img->get_format(); // DEPRECATED - In 4.7+ we can query albedo_tex->get_format() and albedo_tex->has_mipmaps()
@@ -280,12 +303,9 @@ void Terrain3DAssets::_update_texture_files() {
 		}
 
 		Ref<Texture2D> normal_tex = ta->_normal_texture;
-		if (NeedsTerrainPlaceholder(normal_tex))
-		{
+		if (NeedsTerrainPlaceholder(normal_tex)) {
 			bMissingNormal = true;
-		}
-		else
-		{
+		} else {
 			Vector2i tex_size = normal_tex->get_size();
 			Ref<Image> img = normal_tex->get_image();
 			Image::Format format = img->get_format(); // DEPRECATED - In 4.7+ we can query normal_tex->get_format() and normal_tex->has_mipmaps()
@@ -329,53 +349,40 @@ void Terrain3DAssets::_update_texture_files() {
 
 	const Image::Format eTargetAlbedo = TerrainLayerFormat(albedo_format, bMissingAlbedo);
 	const Image::Format eTargetNormal = TerrainLayerFormat(normal_format, bMissingNormal);
-	auto stBuildLayers = [&](bool bAlbedo, Vector2i vSize, bool bMipmaps, Image::Format eFormat, TypedArray<Image> &out_arrLayers) -> Error
-	{
+	auto stBuildLayers = [&](bool bAlbedo, Vector2i vSize, bool bMipmaps, Image::Format eFormat, TypedArray<Image> &out_arrLayers) -> Error {
 		Ref<ImageTexture> refPlaceholder;
-		for (const Ref<Terrain3DTextureAsset> &refAsset : _texture_list)
-		{
-			if (refAsset.is_null())
-			{
+		for (const Ref<Terrain3DTextureAsset> refAsset : _texture_list) {
+			if (refAsset.is_null()) {
 				continue;
 			}
 			const Ref<Texture2D> refTexture = bAlbedo ? refAsset->_albedo_texture : refAsset->_normal_texture;
 			Ref<Image> refImage;
-			if (NeedsTerrainPlaceholder(refTexture))
-			{
-				if (refPlaceholder.is_null())
-				{
+			if (NeedsTerrainPlaceholder(refTexture)) {
+				if (refPlaceholder.is_null()) {
 					refImage = Util::get_filled_image(vSize, bAlbedo ? COLOR_CHECKED : COLOR_NORMAL, bMipmaps, eFormat);
 					refPlaceholder = ImageTexture::create_from_image(refImage);
 					refPlaceholder->set_meta(SNAME("_terrain3d_generated_placeholder"), true);
-				}
-				else
-				{
+				} else {
 					refImage = refPlaceholder->get_image();
 				}
 				// Keep the preview and thumbnail visible without recursively rebuilding the arrays.
 				const bool bBlocked = refAsset->is_blocking_signals();
 				refAsset->set_block_signals(true);
-				if (bAlbedo)
-				{
+				if (bAlbedo) {
 					refAsset->set_albedo_texture(refPlaceholder);
-				}
-				else
-				{
+				} else {
 					refAsset->set_normal_texture(refPlaceholder);
 				}
 				refAsset->set_block_signals(bBlocked);
 			} else {
 				refImage = refTexture->get_image();
 				ERR_FAIL_COND_V(refImage.is_null(), ERR_UNAVAILABLE);
-				if (!IS_EDITOR && refTexture->get_path().contains("ImageTexture"))
-				{
+				if (!IS_EDITOR && refTexture->get_path().contains("ImageTexture")) {
 					LOG(WARN, "Texture ID ", refAsset->get_id(), " is saved in the scene. Save it as a file and link it.");
 				}
-				if (refImage->get_format() != eFormat)
-				{
+				if (refImage->get_format() != eFormat) {
 					refImage = refImage->duplicate();
-					if (refImage->is_compressed())
-					{
+					if (refImage->is_compressed()) {
 						Error eErr = refImage->decompress();
 						ERR_FAIL_COND_V_MSG(eErr != OK, eErr, "Could not decode a Terrain3D layer for an array with missing textures.");
 					}
@@ -390,18 +397,15 @@ void Terrain3DAssets::_update_texture_files() {
 	TypedArray<Image> arrAlbedos;
 	TypedArray<Image> arrNormals;
 	if (stBuildLayers(true, albedo_size, albedo_mipmaps, eTargetAlbedo, arrAlbedos) != OK ||
-		stBuildLayers(false, normal_size, normal_mipmaps, eTargetNormal, arrNormals) != OK)
-	{
+			stBuildLayers(false, normal_size, normal_mipmaps, eTargetNormal, arrNormals) != OK) {
 		return;
 	}
-	if (!arrAlbedos.is_empty())
-	{
+	if (!arrAlbedos.is_empty()) {
 		_generated_albedo_textures.create(arrAlbedos);
 		_generated_normal_textures.create(arrNormals);
 	}
 	int nLayer = 0;
-	for (const Ref<Terrain3DTextureAsset> &refAsset : _texture_list)
-	{
+	for (const Ref<Terrain3DTextureAsset> refAsset : _texture_list) {
 		arrMaterialTextureLayers.push_back(refAsset.is_valid() ? nLayer++ : -1);
 	}
 	LOG(DEBUG, "Emitting textures_changed");
@@ -421,7 +425,7 @@ void Terrain3DAssets::_update_texture_settings() {
 		_texture_detiles.clear();
 		_texture_displacements.clear();
 
-		for (const Ref<Terrain3DTextureAsset> &ta : _texture_list) {
+		for (const Ref<Terrain3DTextureAsset> ta : _texture_list) {
 			if (ta.is_null()) {
 				continue;
 			}
@@ -586,7 +590,7 @@ void Terrain3DAssets::clear_textures(const bool p_update) {
 
 void Terrain3DAssets::update_texture_list() {
 	LOG(INFO, "Reconnecting texture signals");
-	for (const Ref<Terrain3DTextureAsset> &ta : _texture_list) {
+	for (const Ref<Terrain3DTextureAsset> ta : _texture_list) {
 		if (ta.is_null()) {
 			LOG(ERROR, "Null TextureAsset found at index: ", _texture_list.find(ta));
 			continue;
@@ -707,8 +711,7 @@ void Terrain3DAssets::create_mesh_thumbnails(const int p_id, const Vector2i &p_s
 
 		Ref<Image> refImg = TERRAIN_RS->texture_2d_get(_viewport_texture);
 		TERRAIN_RS->instance_set_base(_mesh_instance, RID()); // Clear mesh
-		if (refImg.is_valid())
-		{
+		if (refImg.is_valid()) {
 			LOG(EXTREME, i, ": Retrieving image: ", refImg, " size: ", refImg->get_size(), " format: ", refImg->get_format());
 			ma->set_thumbnail(ImageTexture::create_from_image(refImg));
 		} else {
@@ -749,7 +752,7 @@ void Terrain3DAssets::update_mesh_list() {
 
 void Terrain3DAssets::load_pending_meshes() {
 	// Reload meshes for all mesh assets that have changed. Used by the instancer after clearing
-	for (const Ref<Terrain3DMeshAsset> &ma : _mesh_list) {
+	for (const Ref<Terrain3DMeshAsset> ma : _mesh_list) {
 		if (ma.is_valid() && ma->is_scene_file_pending()) {
 			ma->commit_meshes();
 		}

@@ -594,17 +594,14 @@ void SceneTree::initialize() {
 
 	// Only the real game main loop gets the console. Tests construct a SceneTree
 	// without installing it as the OS main loop, and the editor sets editor_hint.
-	if (Engine::get_singleton()->is_editor_hint() || OS::get_singleton()->get_main_loop() != this)
-	{
+	if (Engine::get_singleton()->is_editor_hint() || OS::get_singleton()->get_main_loop() != this) {
 		return;
 	}
-	if (!DisplayServer::get_singleton() || DisplayServer::get_singleton()->get_name() == "headless")
-	{
+	if (!DisplayServer::get_singleton() || DisplayServer::get_singleton()->get_name() == "headless") {
 		return;
 	}
 	CVars *pCvars = CVars::GetSingleton();
-	if (!pCvars || !bool(pCvars->GetValue("con.AutoConsole")))
-	{
+	if (!pCvars || !bool(pCvars->GetValue("con.AutoConsole"))) {
 		return;
 	}
 	root->add_child(memnew(CVarConsole));

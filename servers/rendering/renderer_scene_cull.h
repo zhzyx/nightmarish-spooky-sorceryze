@@ -1180,8 +1180,7 @@ public:
 #pragma region Engine ZXB
 	/* RUNTIME VIRTUAL TEXTURE */
 
-	struct RuntimeVirtualTextureData
-	{
+	struct RuntimeVirtualTextureData {
 		RID ridSelf;
 		RVTPageManager::HeightLOD stHeightLod;
 		RID ridScenario;
@@ -1225,19 +1224,16 @@ public:
 		uint64_t nHeightDependencyInvalidations = 0;
 		uint64_t nMaterialRenderedPages = 0;
 		RID ridMaterialWriter;
-		bool IsMovingMaterialDetail() const
-		{
+		bool IsMovingMaterialDetail() const {
 			return eMaterialType == RSE::RVT_MATERIAL_TERRAIN_PBR && eSource == RSE::RVT_SOURCE_RENDER && strPageFile.is_empty() && vMaterialFeedbackLimits.z > 0;
 		}
-		struct FeedbackCapture
-		{
+		struct FeedbackCapture {
 			uint64_t nTicket = 0;
 			uint64_t nRevision = 0;
 			Vector3 vEye;
 			Vector3 vOrigin;
 		};
-		struct MotionView
-		{
+		struct MotionView {
 			Vector3 vEye;
 			Vector3 vVelocity;
 			uint64_t nFrame = UINT64_MAX;
@@ -1247,8 +1243,7 @@ public:
 		static constexpr uint64_t CAPTURE_FLAG = uint64_t(1) << 63;
 		uint64_t nNextCaptureTicket = CAPTURE_FLAG;
 		HashMap<RID, MotionView> mapMotionViews;
-		struct Feedback
-		{
+		struct Feedback {
 			FeedbackCapture stCapture;
 			HashMap<uint32_t, uint32_t> mapSamples;
 			uint64_t nStamp = 0;
@@ -1269,8 +1264,7 @@ public:
 		HashMap<uint32_t, uint64_t> mapLockedPages; // id -> expiry in msec.
 	};
 
-	struct RuntimeVirtualTextureViewer
-	{
+	struct RuntimeVirtualTextureViewer {
 		RID ridScenario;
 		Transform3D xformWorld;
 		Vector<Plane> arrFrustum; // World space, outward facing.
@@ -1292,39 +1286,39 @@ public:
 	void UpdateRuntimeVirtualTextureObjects();
 	void RenderRuntimeVirtualTextures();
 
-	virtual RID RuntimeVirtualTextureAllocate() override;
-	virtual void RuntimeVirtualTextureInitialize(RID ridRvt) override;
-	virtual void RuntimeVirtualTextureConfigure(RID ridRvt, RSE::RuntimeVirtualTextureMaterialType stType, int in_nLog2TileCount, int in_nTileSize, int in_nTileBorder, int in_nPoolTiles) override;
-	virtual void RuntimeVirtualTextureSetScenario(RID ridRvt, RID ridScenario) override;
-	virtual void RuntimeVirtualTextureSetTransform(RID ridRvt, const Transform3D &xformTransform) override;
-	virtual void RuntimeVirtualTextureSetCullMask(RID ridRvt, uint32_t nMask) override;
-	virtual void RuntimeVirtualTextureSetHeightSource(RID ridRvt, RID ridHeightArray, const PackedInt32Array &arrRegionMap, int nRegionSize, const Vector2i &vOrigin, int nExtent) override;
-	virtual void RuntimeVirtualTextureSetMaterialHeightSource(RID ridRvt, RID ridHeight) override;
-	virtual void RuntimeVirtualTextureSetMaterialStream(RID ridRvt, const String &strPath, int64_t nSignature) override;
-	virtual Error RuntimeVirtualTextureBakeMaterialStream(RID ridRvt, const String &strPath, int nCoarseLevels, int64_t nSignature) override;
-	virtual void RuntimeVirtualTextureSetMaterialFeedbackLimits(RID ridRvt, const Vector4 &vLimits) override;
-	virtual void RuntimeVirtualTextureSetMaterialWriter(RID ridRvt, RID ridInstance, int nMaxAnisotropy) override;
-	virtual void GpuDrivenTerrainSetHeightfield(RID ridTerrain, RID ridHeightVt, RID ridBoundsTexture, const Rect2 &rectDomain, const Vector2 &vBackgroundHeightRange, float fHeightMargin, int nTileLog2, int in_nTileSize) override;
-	virtual void RuntimeVirtualTextureSubmitGpuFeedback(RID ridRvt, RID ridView, const Vector<uint32_t> &arrIds, uint64_t nRevision = 0) override;
-	virtual void RuntimeVirtualTextureSetHeightStream(RID ridRvt, const String &strPath, int nLevels) override;
-	virtual void RuntimeVirtualTextureSetHeightRegion(RID ridRvt, const Vector2i &vLocation, const Ref<Image> &refHeight) override;
-	virtual void RuntimeVirtualTextureSetHeightLod(RID ridRvt, float fLod0Distance, float fVertexSpacing, int nMaxLod, float fMaxDistance) override;
-	virtual void RuntimeVirtualTextureSetLodBias(RID ridRvt, float fBias) override;
-	virtual void RuntimeVirtualTextureSetMaxPagesPerFrame(RID ridRvt, int nPages) override;
-	virtual void RuntimeVirtualTextureSetEnabled(RID ridRvt, bool in_bEnabled) override;
-	virtual void RuntimeVirtualTextureSetSource(RID ridRvt, RSE::RuntimeVirtualTextureSource in_eSource) override;
+	virtual RID RuntimeVirtualTextureAllocate();
+	virtual void RuntimeVirtualTextureInitialize(RID ridRvt);
+	virtual void RuntimeVirtualTextureConfigure(RID ridRvt, RSE::RuntimeVirtualTextureMaterialType stType, int in_nLog2TileCount, int in_nTileSize, int in_nTileBorder, int in_nPoolTiles);
+	virtual void RuntimeVirtualTextureSetScenario(RID ridRvt, RID ridScenario);
+	virtual void RuntimeVirtualTextureSetTransform(RID ridRvt, const Transform3D &xformTransform);
+	virtual void RuntimeVirtualTextureSetCullMask(RID ridRvt, uint32_t nMask);
+	virtual void RuntimeVirtualTextureSetHeightSource(RID ridRvt, RID ridHeightArray, const PackedInt32Array &arrRegionMap, int nRegionSize, const Vector2i &vOrigin, int nExtent);
+	virtual void RuntimeVirtualTextureSetMaterialHeightSource(RID ridRvt, RID ridHeight);
+	virtual void RuntimeVirtualTextureSetMaterialStream(RID ridRvt, const String &strPath, int64_t nSignature);
+	virtual Error RuntimeVirtualTextureBakeMaterialStream(RID ridRvt, const String &strPath, int nCoarseLevels, int64_t nSignature);
+	virtual void RuntimeVirtualTextureSetMaterialFeedbackLimits(RID ridRvt, const Vector4 &vLimits);
+	virtual void RuntimeVirtualTextureSetMaterialWriter(RID ridRvt, RID ridInstance, int nMaxAnisotropy);
+	virtual void GpuDrivenTerrainSetHeightfield(RID ridTerrain, RID ridHeightVt, RID ridBoundsTexture, const Rect2 &rectDomain, const Vector2 &vBackgroundHeightRange, float fHeightMargin, int nTileLog2, int in_nTileSize);
+	virtual void RuntimeVirtualTextureSubmitGpuFeedback(RID ridRvt, RID ridView, const Vector<uint32_t> &arrIds, uint64_t nRevision = 0);
+	virtual void RuntimeVirtualTextureSetHeightStream(RID ridRvt, const String &strPath, int nLevels);
+	virtual void RuntimeVirtualTextureSetHeightRegion(RID ridRvt, const Vector2i &vLocation, const Ref<Image> &refHeight);
+	virtual void RuntimeVirtualTextureSetHeightLod(RID ridRvt, float fLod0Distance, float fVertexSpacing, int nMaxLod, float fMaxDistance);
+	virtual void RuntimeVirtualTextureSetLodBias(RID ridRvt, float fBias);
+	virtual void RuntimeVirtualTextureSetMaxPagesPerFrame(RID ridRvt, int nPages);
+	virtual void RuntimeVirtualTextureSetEnabled(RID ridRvt, bool in_bEnabled);
+	virtual void RuntimeVirtualTextureSetSource(RID ridRvt, RSE::RuntimeVirtualTextureSource in_eSource);
 
-	virtual void RuntimeVirtualTextureSetPageFile(RID ridRvt, const String &strPath) override;
-	virtual void RuntimeVirtualTextureSetDebug(RID ridRvt, RSE::RuntimeVirtualTextureDebugMode eMode, int nForceLod) override;
-	virtual Dictionary RuntimeVirtualTextureGetPageInfo(RID ridRvt, int nLevel, int nX, int nY) const override;
-	virtual void RuntimeVirtualTextureLockPage(RID ridRvt, int nLevel, int nX, int nY, float fSeconds) override;
-	virtual void RuntimeVirtualTextureUnlockPage(RID ridRvt, int nLevel, int nX, int nY) override;
-	virtual void RuntimeVirtualTextureUnlockAllPages(RID ridRvt) override;
-	virtual void RuntimeVirtualTextureInvalidate(RID ridRvt, const AABB &aabbWorldAabb) override;
-	virtual void RuntimeVirtualTextureInvalidateAll(RID ridRvt) override;
-	virtual RID RuntimeVirtualTextureGetPageTableTexture(RID ridRvt) const override;
-	virtual RID RuntimeVirtualTextureGetPhysicalTexture(RID ridRvt, int nLayer) const override;
-	virtual Dictionary RuntimeVirtualTextureGetStats(RID ridRvt) const override;
+	virtual void RuntimeVirtualTextureSetPageFile(RID ridRvt, const String &strPath);
+	virtual void RuntimeVirtualTextureSetDebug(RID ridRvt, RSE::RuntimeVirtualTextureDebugMode eMode, int nForceLod);
+	virtual Dictionary RuntimeVirtualTextureGetPageInfo(RID ridRvt, int nLevel, int nX, int nY) const;
+	virtual void RuntimeVirtualTextureLockPage(RID ridRvt, int nLevel, int nX, int nY, float fSeconds);
+	virtual void RuntimeVirtualTextureUnlockPage(RID ridRvt, int nLevel, int nX, int nY);
+	virtual void RuntimeVirtualTextureUnlockAllPages(RID ridRvt);
+	virtual void RuntimeVirtualTextureInvalidate(RID ridRvt, const AABB &aabbWorldAabb);
+	virtual void RuntimeVirtualTextureInvalidateAll(RID ridRvt);
+	virtual RID RuntimeVirtualTextureGetPageTableTexture(RID ridRvt) const;
+	virtual RID RuntimeVirtualTextureGetPhysicalTexture(RID ridRvt, int nLayer) const;
+	virtual Dictionary RuntimeVirtualTextureGetStats(RID ridRvt) const;
 #pragma endregion
 
 #pragma region Engine ZXB
@@ -1334,14 +1328,13 @@ public:
 	HashMap<RID, GPUTerrain> mapGpuDrivenTerrains;
 	RID_Owner<GPUTerrain, true> stGpuDrivenTerrainOwner;
 
-	virtual RID GpuDrivenTerrainAllocate() override;
-	virtual void GpuDrivenTerrainInitialize(RID ridTerrain) override;
-	virtual void GpuDrivenTerrainConfigure(RID ridTerrain, RID ridMaterial, RID ridVertexArray, RID ridIndexArray, uint32_t nIndexCount, int64_t nVertexFormatId, uint32_t nRenderLayers, bool bCastShadows) override;
-	virtual void GpuDrivenTerrainSetIndirect(RID ridTerrain, RID ridIndirectColor, uint32_t nColorOffset, RID ridIndirectShadow, uint32_t nShadowOffset) override;
-	virtual void GpuDrivenTerrainSetCull(RID ridTerrain, int64_t nSrcNodesRd, int64_t nCompactNodesRd, int64_t nCounterRd, int64_t nArgsRd, int64_t nShadowArgsRd, uint32_t nNodeCount, float fSrcTexWidth, float fCompactTexWidth, float fLod0Dist, int32_t nMaxLod, float fMaxDistance, float fVertexSpacing) override;
-	virtual void GpuDrivenTerrainSetEnabled(RID ridTerrain, bool in_bEnabled) override;
-	virtual const HashMap<RID, GPUTerrain> *GpuDrivenTerrainGetMap() const override
-	{
+	virtual RID GpuDrivenTerrainAllocate();
+	virtual void GpuDrivenTerrainInitialize(RID ridTerrain);
+	virtual void GpuDrivenTerrainConfigure(RID ridTerrain, RID ridMaterial, RID ridVertexArray, RID ridIndexArray, uint32_t nIndexCount, int64_t nVertexFormatId, uint32_t nRenderLayers, bool bCastShadows);
+	virtual void GpuDrivenTerrainSetIndirect(RID ridTerrain, RID ridIndirectColor, uint32_t nColorOffset, RID ridIndirectShadow, uint32_t nShadowOffset);
+	virtual void GpuDrivenTerrainSetCull(RID ridTerrain, int64_t nSrcNodesRd, int64_t nCompactNodesRd, int64_t nCounterRd, int64_t nArgsRd, int64_t nShadowArgsRd, uint32_t nNodeCount, float fSrcTexWidth, float fCompactTexWidth, float fLod0Dist, int32_t nMaxLod, float fMaxDistance, float fVertexSpacing);
+	virtual void GpuDrivenTerrainSetEnabled(RID ridTerrain, bool in_bEnabled);
+	virtual const HashMap<RID, GPUTerrain> *GpuDrivenTerrainGetMap() const {
 		return &mapGpuDrivenTerrains;
 	}
 #pragma endregion

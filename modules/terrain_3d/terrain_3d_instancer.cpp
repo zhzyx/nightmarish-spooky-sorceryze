@@ -1,13 +1,44 @@
+/**************************************************************************/
+/*  terrain_3d_instancer.cpp                                              */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/io/resource_saver.h"
-#include "scene/resources/3d/world_3d.h"
+#include "terrain_3d_instancer.h"
 
 #include "constants.h"
 #include "logger.h"
-#include "terrain_3d_instancer.h"
 #include "terrain_3d_region.h"
 #include "terrain_3d_util.h"
+
+#include "core/io/resource_saver.h"
+#include "scene/resources/3d/world_3d.h"
 
 ///////////////////////////
 // Private Functions
@@ -16,8 +47,7 @@
 // Creates MMIs based on Multimesh data stored in Terrain3DRegions
 void Terrain3DInstancer::_process_updates() {
 	if (_queued_updates.empty()) {
-		if (TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates)))
-		{
+		if (TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates))) {
 			LOG(DEBUG, "Disconnect from TERRAIN_RS::frame_pre_draw signal");
 			TERRAIN_RS->disconnect("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates));
 		}
@@ -42,14 +72,13 @@ void Terrain3DInstancer::_process_updates() {
 
 	if (update_all) {
 		LOG(DEBUG, "Updating all regions, all mesh_ids");
-		for (const Vector2i &region_loc : region_locations) {
+		for (const Vector2i region_loc : region_locations) {
 			const Terrain3DRegion *region = data->get_region_ptr(region_loc);
 			if (!region) {
 				LOG(WARN, "Errant null region found at: ", region_loc);
 				continue;
 			}
 			for (int mesh_id = 0; mesh_id < mesh_count; mesh_id++) {
-				auto pair = std::make_pair(region_loc, mesh_id);
 				if (region->get_instances().has(mesh_id)) {
 					_update_mmi_by_region(region, mesh_id);
 				}
@@ -65,12 +94,12 @@ void Terrain3DInstancer::_process_updates() {
 
 	// Process queued pairs with at least one specific element
 	for (const auto &[queued_loc, queued_mesh] : _queued_updates) {
-		if (queued_loc == V2I_MAX && queued_mesh < 0 || queued_mesh >= mesh_count) {
+		if ((queued_loc == V2I_MAX && queued_mesh < 0) || queued_mesh >= mesh_count) {
 			continue; // Skip sentinels handled above
 		}
 		// If all regions for specific mesh_id
 		if (queued_loc == V2I_MAX && queued_mesh >= 0) {
-			for (const Vector2i &region_loc : region_locations) {
+			for (const Vector2i region_loc : region_locations) {
 				auto pair = std::make_pair(region_loc, queued_mesh);
 				to_process.emplace(pair);
 			}
@@ -139,7 +168,7 @@ void Terrain3DInstancer::_update_mmi_by_region(const Terrain3DRegion *p_region, 
 	Dictionary cell_inst_dict = mesh_inst_dict[p_mesh_id];
 	Array cell_locations = cell_inst_dict.keys();
 
-	for (const Vector2i &cell : cell_locations) {
+	for (const Vector2i cell : cell_locations) {
 		Array triple = cell_inst_dict[cell];
 		if (triple.size() < 3) {
 			LOG(WARN, "Triple is empty for region, ", region_loc, ", cell ", cell);
@@ -300,8 +329,7 @@ void Terrain3DInstancer::_update_mmi_by_region(const Terrain3DRegion *p_region, 
 }
 
 void Terrain3DInstancer::_set_mmi_lod_ranges(RID p_mmi, const Ref<Terrain3DMeshAsset> &p_ma, const int p_lod) {
-	if (p_mmi.is_null() || p_ma.is_null())
-	{
+	if (p_mmi.is_null() || p_ma.is_null()) {
 		return;
 	}
 	int source_lod = p_lod;
@@ -377,7 +405,7 @@ void Terrain3DInstancer::_update_vertex_spacing(const real_t p_vertex_spacing) {
 void Terrain3DInstancer::_destroy_mmi_by_mesh(const int p_mesh_id) {
 	LOG(DEBUG, "Deleting all MMIs in all regions with mesh_id: ", p_mesh_id);
 	TypedArray<Vector2i> region_locations = _terrain->get_data()->get_region_locations();
-	for (const Vector2i &region_loc : region_locations) {
+	for (const Vector2i region_loc : region_locations) {
 		Ref<Terrain3DMeshAsset> ma = _terrain->get_assets()->get_mesh_asset(p_mesh_id);
 		ma.is_valid() ? ma->set_instance_count(0) : void(); // Reset count for this mesh
 		_destroy_mmi_by_location(region_loc, p_mesh_id);
@@ -402,7 +430,7 @@ void Terrain3DInstancer::_destroy_mmi_by_location(const Vector2i &p_region_loc, 
 		}
 	}
 	// Iterate over unique matching cells; each _destroy_mmi_by_cell will handle all LODs
-	for (const Vector2i &cell : cells) {
+	for (const Vector2i cell : cells) {
 		_destroy_mmi_by_cell(p_region_loc, p_mesh_id, cell);
 	}
 	// After all cells are destroyed, if the region is now empty, erase it
@@ -579,7 +607,7 @@ void Terrain3DInstancer::destroy() {
 void Terrain3DInstancer::clear_by_mesh(const int p_mesh_id) {
 	LOG(INFO, "Deleting Multimeshes in all regions with mesh_id: ", p_mesh_id);
 	TypedArray<Vector2i> region_locations = _terrain->get_data()->get_region_locations();
-	for (const Vector2i &region_loc : region_locations) {
+	for (const Vector2i region_loc : region_locations) {
 		clear_by_location(region_loc, p_mesh_id);
 	}
 	Ref<Terrain3DMeshAsset> ma = _terrain->get_assets()->get_mesh_asset(p_mesh_id);
@@ -678,8 +706,7 @@ void Terrain3DInstancer::add_instances(const Vector3 &p_global_position, const D
 
 		TypedArray<Transform3D> xforms;
 		PackedColorArray colors;
-		for (uint32_t nI = 0; nI < count; nI++)
-		{
+		for (uint32_t nI = 0; nI < count; nI++) {
 			Transform3D t;
 
 			// Get random XZ position and height in a circle
@@ -713,13 +740,11 @@ void Terrain3DInstancer::add_instances(const Vector3 &p_global_position, const D
 				}
 			}
 			real_t fSpin = (fixed_spin + random_spin * Math::randf()) * Math::PI / 180.f;
-			if (std::abs(fSpin) > 0.001f)
-			{
+			if (std::abs(fSpin) > 0.001f) {
 				t.basis = t.basis.rotated(normal, fSpin);
 			}
 			real_t fTilt = (fixed_tilt + random_tilt * (2.f * Math::randf() - 1.f)) * Math::PI / 180.f;
-			if (std::abs(fTilt) > 0.001f)
-			{
+			if (std::abs(fTilt) > 0.001f) {
 				t.basis = t.basis.rotated(t.basis.get_column(0), fTilt); // Rotate pitch, X-axis
 			}
 
@@ -810,7 +835,7 @@ void Terrain3DInstancer::remove_instances(const Vector3 &p_global_position, cons
 		return;
 	}
 
-	for (const Vector2i &region_loc : region_queue) {
+	for (const Vector2i region_loc : region_queue) {
 		Ref<Terrain3DRegion> region = data->get_region(region_loc);
 		if (region.is_null()) {
 			LOG(WARN, "Errant null region found at: ", region_loc);
@@ -832,7 +857,7 @@ void Terrain3DInstancer::remove_instances(const Vector3 &p_global_position, cons
 			}
 			Dictionary cell_inst_dict = mesh_inst_dict[mesh_id];
 			Array cell_locations = cell_inst_dict.keys();
-			// This shouldnt be empty
+			// This shouldn't be empty
 			if (cell_locations.size() == 0) {
 				LOG(WARN, "Region at: ", region_loc, " has instance dictionary for mesh id: ", mesh_id, " but has no cells.")
 				continue;
@@ -871,16 +896,15 @@ void Terrain3DInstancer::remove_instances(const Vector3 &p_global_position, cons
 				// Remove transforms if inside ring radius
 				for (int i = 0; i < xforms.size(); i++) {
 					Transform3D t = xforms[i];
-					// Use localised ring center
+					// Use localized ring center
 					real_t radial_distance = localised_ring_center.distance_to(Vector2(t.origin.x, t.origin.z));
 					Vector3 height_offset = t.basis.get_column(1) * mesh_height_offset;
-					if (radial_distance >= radius || Math::randf() >= CLAMP(0.175f * strength, 0.005f, 10.f))
-					{
+					if (radial_distance >= radius || Math::randf() >= CLAMP(0.175f * strength, 0.005f, 10.f)) {
 						updated_xforms.push_back(t);
 						updated_colors.push_back(colors[i]);
 						continue;
 					}
-					Vector3 global_pos = t.origin + global_local_offset - t.basis.get_column(1) * mesh_height_offset;
+					Vector3 global_pos = t.origin + global_local_offset - height_offset;
 					Array height_data = _get_usable_height(global_pos, slope_range, on_collision, raycast_height);
 					if (height_data.size() != 3) {
 						updated_xforms.push_back(t);
@@ -964,7 +988,7 @@ void Terrain3DInstancer::add_transforms(const int p_mesh_id, const TypedArray<Tr
 
 	// Merge incoming transforms with existing transforms
 	Array region_locations = xforms_dict.keys();
-	for (const Vector2i &region_loc : region_locations) {
+	for (const Vector2i region_loc : region_locations) {
 		TypedArray<Transform3D> xforms = xforms_dict[region_loc];
 		PackedColorArray colors = colors_dict[region_loc];
 		//LOG(MESG, "Appending ", xforms.size(), " xforms, ", colors, " colors to region location: ", region_loc);
@@ -985,7 +1009,7 @@ void Terrain3DInstancer::append_location(const Vector2i &p_region_loc, const int
 	Vector2 global_local_offset = Vector2(p_region_loc.x * region_size * vertex_spacing, p_region_loc.y * region_size * vertex_spacing);
 	TypedArray<Transform3D> localised_xforms;
 	for (Transform3D t : p_xforms) {
-		// Localise the transform to "region space"
+		// Localize the transform to "region space"
 		t.origin.x -= global_local_offset.x;
 		t.origin.z -= global_local_offset.y;
 		localised_xforms.push_back(t);
@@ -1081,7 +1105,7 @@ void Terrain3DInstancer::update_transforms(const AABB &p_aabb) {
 		return;
 	}
 
-	for (const Vector2i &region_loc : region_queue) {
+	for (const Vector2i region_loc : region_queue) {
 		Ref<Terrain3DRegion> region = data->get_region(region_loc);
 		_backup_region(region);
 
@@ -1093,7 +1117,7 @@ void Terrain3DInstancer::update_transforms(const AABB &p_aabb) {
 		Vector3 global_local_offset = Vector3(region_loc.x * region_size * vertex_spacing, 0.f, region_loc.y * region_size * vertex_spacing);
 
 		// For each mesh type in this region
-		for (const int &region_mesh_id : mesh_types) {
+		for (const int region_mesh_id : mesh_types) {
 			// Check potential cells rather than searching the entire region, whilst marginally
 			// slower if there are very few cells for the given mesh present it is significantly
 			// faster when a very large number of cells are present.
@@ -1123,7 +1147,7 @@ void Terrain3DInstancer::update_transforms(const AABB &p_aabb) {
 			}
 			Ref<Terrain3DMeshAsset> mesh_asset = _terrain->get_assets()->get_mesh_asset(region_mesh_id);
 			real_t mesh_height_offset = mesh_asset->get_height_offset();
-			for (const Vector2i &cell : cell_queue) {
+			for (const Vector2i cell : cell_queue) {
 				Array triple = cell_inst_dict[cell];
 				TypedArray<Transform3D> xforms = triple[0];
 				PackedColorArray colors = triple[1];
@@ -1187,7 +1211,7 @@ int Terrain3DInstancer::get_closest_mesh_id(const Vector3 &p_global_position) co
 	int closest_id = -1;
 	real_t closest_distance = FLT_MAX;
 	Array mesh_instance_keys = mesh_inst_dict.keys();
-	for (const int &mesh_id : mesh_instance_keys) {
+	for (const int mesh_id : mesh_instance_keys) {
 		Dictionary cell_inst_dict = mesh_inst_dict[mesh_id];
 		if (!cell_inst_dict.has(cell)) {
 			continue; // No instances in this cell
@@ -1200,7 +1224,7 @@ int Terrain3DInstancer::get_closest_mesh_id(const Vector3 &p_global_position) co
 		if (xforms.is_empty()) {
 			continue; // No transforms in this cell
 		}
-		for (const Transform3D &instance_transform : xforms) {
+		for (const Transform3D instance_transform : xforms) {
 			Vector3 instance_origin = instance_transform.origin + region_global_pos; // Convert to global position
 			real_t distance = instance_origin.distance_squared_to(p_global_position);
 			if (distance < closest_distance) {
@@ -1246,12 +1270,12 @@ void Terrain3DInstancer::copy_paste_dfr(const Terrain3DRegion *p_src_region, con
 	// For each mesh, for each cell, if in rect, convert xforms to target region space, append to target region.
 	Dictionary mesh_inst_dict = p_src_region->get_instances();
 	Array mesh_types = mesh_inst_dict.keys();
-	for (const int &mesh_id : mesh_types) {
+	for (const int mesh_id : mesh_types) {
 		TypedArray<Transform3D> xforms;
 		PackedColorArray colors;
 		Dictionary cell_inst_dict = p_src_region->get_instances()[mesh_id];
 		Array cell_locs = cell_inst_dict.keys();
-		for (const Vector2i &cell : cell_locs) {
+		for (const Vector2i cell : cell_locs) {
 			if (cells_to_copy.has(cell)) {
 				Array triple = cell_inst_dict[cell];
 				TypedArray<Transform3D> cell_xforms = triple[0];
@@ -1280,7 +1304,7 @@ void Terrain3DInstancer::swap_ids(const int p_src_id, const int p_dst_id) {
 	LOG(INFO, "Swapping IDs of multimeshes: ", p_src_id, " and ", p_dst_id);
 	if (p_src_id >= 0 && p_src_id < mesh_count && p_dst_id >= 0 && p_dst_id < mesh_count) {
 		TypedArray<Vector2i> region_locations = _terrain->get_data()->get_region_locations();
-		for (const Vector2i &region_loc : region_locations) {
+		for (const Vector2i region_loc : region_locations) {
 			Ref<Terrain3DRegion> region = _terrain->get_data()->get_region(region_loc);
 			if (region.is_null()) {
 				LOG(WARN, "No region found at: ", region_loc);
@@ -1323,7 +1347,7 @@ void Terrain3DInstancer::swap_ids(const int p_src_id, const int p_dst_id) {
 // If rebuild is true, will destroy all MMIs, then build everything
 // If region_loc == V2I_MAX, will do all regions for meshes specified
 // If mesh_id < 0, will do all meshes in the specified region
-// You safely can call multiple times per frame, and select any combo of options without fillling up the queue.
+// You safely can call multiple times per frame, and select any combo of options without filling up the queue.
 void Terrain3DInstancer::update_mmis(const int p_mesh_id, const Vector2i &p_region_loc, const bool p_rebuild) {
 	if (_mode == DISABLED) {
 		LOG(INFO, "Instancer is disabled");
@@ -1336,8 +1360,7 @@ void Terrain3DInstancer::update_mmis(const int p_mesh_id, const Vector2i &p_regi
 	if (p_rebuild) {
 		_queued_updates.clear();
 		_queued_updates.emplace(V2I_MAX, -2);
-		if (!TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates)))
-		{
+		if (!TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates))) {
 			LOG(DEBUG, "Connecting to TERRAIN_RS::frame_pre_draw signal");
 			TERRAIN_RS->connect("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates));
 		}
@@ -1362,8 +1385,7 @@ void Terrain3DInstancer::update_mmis(const int p_mesh_id, const Vector2i &p_regi
 	}
 	// Else queue up this region/mesh combo
 	_queued_updates.emplace(p_region_loc, mesh_id);
-	if (!TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates)))
-	{
+	if (!TERRAIN_RS->is_connected("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates))) {
 		LOG(DEBUG, "Connecting to TERRAIN_RS::frame_pre_draw signal");
 		TERRAIN_RS->connect("frame_pre_draw", callable_mp(this, &Terrain3DInstancer::_process_updates));
 	}

@@ -31,7 +31,7 @@
 		<method name="get_terrain" qualifiers="const">
 			<return type="Terrain3D" />
 			<description>
-				Returns the instance of Terrain3D this class is conneced to.
+				Returns the instance of Terrain3D this class is connected to.
 			</description>
 		</method>
 		<method name="get_tool" qualifiers="const">

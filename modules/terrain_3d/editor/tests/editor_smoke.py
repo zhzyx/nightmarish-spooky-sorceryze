@@ -27,7 +27,7 @@ def verify(executable, root, yugong=False):
     for name in ("APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"):
         env[name] = str(root / name)
         Path(env[name]).mkdir(exist_ok=True)
-    for stage in (("create", "reopen", "runtime") if yugong else ("create", "reopen")):
+    for stage in ("create", "reopen", "runtime") if yugong else ("create", "reopen"):
         env["TERRAIN3D_YUGONG_STAGE" if yugong else "TERRAIN3D_EDITOR_GUI_STAGE"] = stage
         log = root / (stage + ".log")
         args = [

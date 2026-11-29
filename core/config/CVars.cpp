@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  CVars.cpp                                                            */
+/*  CVars.cpp                                                             */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -128,64 +128,69 @@ static bool ConvertInteger(double in_dValue, Variant &out_varValue, String &out_
 bool CVars::ParseText(Variant::Type in_eType, const String &in_strText, Variant &out_varOut, String &out_strError)
 {
 	const String strText = in_strText.strip_edges();
-	bool bBoolean = false;
-	const bool bIsBoolWord = ParseBoolWord(strText, bBoolean);
+	bool bParsedValue = false;
+	const bool bIsBoolWord = ParseBoolWord(strText, bParsedValue);
 	switch (in_eType)
 	{
-	case Variant::BOOL: {
-		if (!bIsBoolWord)
+		case Variant::BOOL:
 		{
-			out_strError = "Expected true/false, on/off, yes/no, or 1/0.";
+			if (!bIsBoolWord)
+			{
+				out_strError = "Expected true/false, on/off, yes/no, or 1/0.";
+				return false;
+			}
+			out_varOut = bParsedValue;
+			return true;
+		}
+		break;
+		case Variant::INT:
+		{
+			if (bIsBoolWord && !strText.is_valid_int())
+			{
+				out_varOut = bParsedValue ? 1 : 0;
+				return true;
+			}
+			if (strText.is_valid_int())
+			{
+				out_varOut = strText.to_int();
+				return true;
+			}
+			if (strText.is_valid_float())
+			{
+				return ConvertInteger(strText.to_float(), out_varOut, out_strError);
+			}
+			out_strError = "Expected an int.";
 			return false;
 		}
-		out_varOut = bBoolean;
-		return true;
-	}
-	break;
-	case Variant::INT: {
-		if (bIsBoolWord && !strText.is_valid_int())
+		break;
+		case Variant::FLOAT:
 		{
-			out_varOut = bBoolean ? 1 : 0;
+			if (bIsBoolWord && !strText.is_valid_float())
+			{
+				out_varOut = bParsedValue ? 1.0 : 0.0;
+				return true;
+			}
+			if (strText.is_valid_float())
+			{
+				out_varOut = strText.to_float();
+				return true;
+			}
+			out_strError = "Expected a float.";
+			return false;
+		}
+		break;
+		case Variant::STRING:
+		{
+			out_varOut = strText;
 			return true;
 		}
-		if (strText.is_valid_int())
+		break;
+		default:
 		{
-			out_varOut = strText.to_int();
-			return true;
+			out_strError = "Unsupported variable type.";
+			return false;
 		}
-		if (strText.is_valid_float())
-		{
-			return ConvertInteger(strText.to_float(), out_varOut, out_strError);
-		}
-		out_strError = "Expected an int.";
-		return false;
-	}
-	break;
-	case Variant::FLOAT: {
-		if (bIsBoolWord && !strText.is_valid_float())
-		{
-			out_varOut = bBoolean ? 1.0 : 0.0;
-			return true;
-		}
-		if (strText.is_valid_float())
-		{
-			out_varOut = strText.to_float();
-			return true;
-		}
-		out_strError = "Expected a float.";
-		return false;
-	}
-	break;
-	case Variant::STRING: {
-		out_varOut = strText;
-		return true;
-	}
-	break;
-	default: {
-		out_strError = "Unsupported variable type.";
-		return false;
-	}
-	break;
+		break;
 	}
 }
 
@@ -197,56 +202,60 @@ bool CVars::Coerce(Variant::Type in_eType, const Variant &varIn, Variant &out_va
 	}
 	switch (in_eType)
 	{
-	case Variant::BOOL: {
-		if (varIn.get_type() == Variant::BOOL)
+		case Variant::BOOL:
 		{
-			out_varOut = varIn;
-			return true;
+			if (varIn.get_type() == Variant::BOOL)
+			{
+				out_varOut = varIn;
+				return true;
+			}
+			if (varIn.get_type() == Variant::INT || varIn.get_type() == Variant::FLOAT)
+			{
+				out_varOut = bool(varIn);
+				return true;
+			}
 		}
-		if (varIn.get_type() == Variant::INT || varIn.get_type() == Variant::FLOAT)
-		{
-			out_varOut = bool(varIn);
-			return true;
-		}
-	}
-	break;
-	case Variant::INT: {
-		if (varIn.get_type() == Variant::INT)
-		{
-			out_varOut = varIn;
-			return true;
-		}
-		if (varIn.get_type() == Variant::FLOAT)
-		{
-			return ConvertInteger(double(varIn), out_varOut, out_strError);
-		}
-		if (varIn.get_type() == Variant::BOOL)
-		{
-			out_varOut = bool(varIn) ? 1 : 0;
-			return true;
-		}
-	}
-	break;
-	case Variant::FLOAT: {
-		if (varIn.get_type() == Variant::FLOAT || varIn.get_type() == Variant::INT)
-		{
-			out_varOut = (double)varIn;
-			return true;
-		}
-		if (varIn.get_type() == Variant::BOOL)
-		{
-			out_varOut = bool(varIn) ? 1.0 : 0.0;
-			return true;
-		}
-	}
-	break;
-	case Variant::STRING: {
-		out_varOut = String(varIn);
-		return true;
-	}
-	break;
-	default:
 		break;
+		case Variant::INT:
+		{
+			if (varIn.get_type() == Variant::INT)
+			{
+				out_varOut = varIn;
+				return true;
+			}
+			if (varIn.get_type() == Variant::FLOAT)
+			{
+				return ConvertInteger(double(varIn), out_varOut, out_strError);
+			}
+			if (varIn.get_type() == Variant::BOOL)
+			{
+				out_varOut = bool(varIn) ? 1 : 0;
+				return true;
+			}
+		}
+		break;
+		case Variant::FLOAT:
+		{
+			if (varIn.get_type() == Variant::FLOAT || varIn.get_type() == Variant::INT)
+			{
+				out_varOut = (double)varIn;
+				return true;
+			}
+			if (varIn.get_type() == Variant::BOOL)
+			{
+				out_varOut = bool(varIn) ? 1.0 : 0.0;
+				return true;
+			}
+		}
+		break;
+		case Variant::STRING:
+		{
+			out_varOut = String(varIn);
+			return true;
+		}
+		break;
+		default:
+			break;
 	}
 	if (varIn.get_type() != Variant::NIL)
 	{
@@ -260,16 +269,16 @@ bool CVars::SameValue(Variant::Type in_eType, const Variant &varA, const Variant
 {
 	switch (in_eType)
 	{
-	case Variant::INT:
-		return (int64_t)varA == (int64_t)varB;
-	case Variant::FLOAT:
-		return (double)varA == (double)varB;
-	case Variant::BOOL:
-		return bool(varA) == bool(varB);
-	case Variant::STRING:
-		return String(varA) == String(varB);
-	default:
-		return false;
+		case Variant::INT:
+			return (int64_t)varA == (int64_t)varB;
+		case Variant::FLOAT:
+			return (double)varA == (double)varB;
+		case Variant::BOOL:
+			return bool(varA) == bool(varB);
+		case Variant::STRING:
+			return String(varA) == String(varB);
+		default:
+			return false;
 	}
 }
 
@@ -286,16 +295,16 @@ const char *CVars::TypeName(Variant::Type in_eType)
 {
 	switch (in_eType)
 	{
-	case Variant::INT:
-		return "int";
-	case Variant::FLOAT:
-		return "float";
-	case Variant::BOOL:
-		return "bool";
-	case Variant::STRING:
-		return "String";
-	default:
-		return "?";
+		case Variant::INT:
+			return "int";
+		case Variant::FLOAT:
+			return "float";
+		case Variant::BOOL:
+			return "bool";
+		case Variant::STRING:
+			return "String";
+		default:
+			return "?";
 	}
 }
 
@@ -303,18 +312,18 @@ const char *CVars::SetByName(SetBy in_eSetBy)
 {
 	switch (in_eSetBy)
 	{
-	case SET_BY_CONSTRUCTOR:
-		return "constructor";
-	case SET_BY_PROJECT_SETTING:
-		return "project";
-	case SET_BY_CONFIG_FILE:
-		return "config";
-	case SET_BY_COMMAND_LINE:
-		return "command_line";
-	case SET_BY_CODE:
-		return "code";
-	case SET_BY_CONSOLE:
-		return "console";
+		case SET_BY_CONSTRUCTOR:
+			return "constructor";
+		case SET_BY_PROJECT_SETTING:
+			return "project";
+		case SET_BY_CONFIG_FILE:
+			return "config";
+		case SET_BY_COMMAND_LINE:
+			return "command_line";
+		case SET_BY_CODE:
+			return "code";
+		case SET_BY_CONSOLE:
+			return "console";
 	}
 	return "unknown";
 }
@@ -477,39 +486,42 @@ void CVars::WriteShadow(Variable *in_pVariable)
 {
 	switch (in_pVariable->eType)
 	{
-	case Variant::INT: {
-		if (!(in_pVariable->nFlags & FLAG_RENDER_THREAD_SAFE))
+		case Variant::INT:
 		{
-			break;
+			if (!(in_pVariable->nFlags & FLAG_RENDER_THREAD_SAFE))
+			{
+				break;
+			}
+			const int32_t nValue = static_cast<int32_t>(int64_t(in_pVariable->varValue));
+			in_pVariable->atomShadowInt.store(nValue, std::memory_order_release);
+			if (in_pVariable->pIntRef)
+			{
+				in_pVariable->pIntRef->store(nValue, std::memory_order_release);
+			}
 		}
-		const int32_t nValue = static_cast<int32_t>(int64_t(in_pVariable->varValue));
-		in_pVariable->atomShadowInt.store(nValue, std::memory_order_release);
-		if (in_pVariable->pIntRef)
-		{
-			in_pVariable->pIntRef->store(nValue, std::memory_order_release);
-		}
-	}
-	break;
-	case Variant::BOOL: {
-		const int32_t nValue = bool(in_pVariable->varValue) ? 1 : 0;
-		in_pVariable->atomShadowInt.store(nValue, std::memory_order_release);
-		if (in_pVariable->pBoolRef)
-		{
-			in_pVariable->pBoolRef->store(nValue, std::memory_order_release);
-		}
-	}
-	break;
-	case Variant::FLOAT: {
-		const double dValue = in_pVariable->varValue;
-		in_pVariable->atomShadowFloat.store(dValue, std::memory_order_release);
-		if (in_pVariable->pFloatRef)
-		{
-			in_pVariable->pFloatRef->store(dValue, std::memory_order_release);
-		}
-	}
-	break;
-	default:
 		break;
+		case Variant::BOOL:
+		{
+			const int32_t nValue = bool(in_pVariable->varValue) ? 1 : 0;
+			in_pVariable->atomShadowInt.store(nValue, std::memory_order_release);
+			if (in_pVariable->pBoolRef)
+			{
+				in_pVariable->pBoolRef->store(nValue, std::memory_order_release);
+			}
+		}
+		break;
+		case Variant::FLOAT:
+		{
+			const double dValue = in_pVariable->varValue;
+			in_pVariable->atomShadowFloat.store(dValue, std::memory_order_release);
+			if (in_pVariable->pFloatRef)
+			{
+				in_pVariable->pFloatRef->store(dValue, std::memory_order_release);
+			}
+		}
+		break;
+		default:
+			break;
 	}
 }
 

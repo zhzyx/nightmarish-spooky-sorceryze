@@ -44,8 +44,7 @@ TEST_FORCE_LINK(test_resource)
 
 namespace TestResource {
 
-TEST_CASE("[Resource] Discover internal classes in compressed binary resources")
-{
+TEST_CASE("[Resource] Discover internal classes in compressed binary resources") {
 	Ref<Resource> refBundle;
 	refBundle.instantiate();
 	refBundle->set_meta("image", Image::create_empty(8, 8, false, Image::FORMAT_RGBA8));

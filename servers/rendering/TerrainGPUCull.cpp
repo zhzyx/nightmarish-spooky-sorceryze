@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  TerrainGPUCull.cpp                                                   */
+/*  TerrainGPUCull.cpp                                                    */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -28,7 +28,7 @@
 /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
 /**************************************************************************/
 
-#include "renderer_scene_cull.h"
+#include "servers/rendering/renderer_scene_cull.h"
 
 #pragma region Engine ZXB
 // [ZXB] GPU-driven terrain entries. The extension creates the RD vertex/index arrays, the material

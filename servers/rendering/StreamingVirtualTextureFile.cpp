@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  StreamingVirtualTextureFile.cpp                                      */
+/*  StreamingVirtualTextureFile.cpp                                       */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -60,24 +60,24 @@ static uint32_t GetFormatTileBytes(const StreamingVirtualTextureFile::Header &in
 	const uint32_t nSide = in_stHeader.nTileSize + 2 * in_stHeader.nTileBorder;
 	switch (in_stHeader.nFormat)
 	{
-	case StreamingVirtualTextureFile::FORMAT_RGBA8:
-	case StreamingVirtualTextureFile::FORMAT_R32F:
-		return nSide * nSide * 4;
-	case StreamingVirtualTextureFile::FORMAT_BC1:
-		return (nSide / 4) * (nSide / 4) * 8;
-	case StreamingVirtualTextureFile::FORMAT_BC7:
-		return (nSide / 4) * (nSide / 4) * 16;
-	case StreamingVirtualTextureFile::FORMAT_TERRAIN_PBR:
-		return nSide * nSide * 12;
-	default:
-		return 0;
+		case StreamingVirtualTextureFile::FORMAT_RGBA8:
+		case StreamingVirtualTextureFile::FORMAT_R32F:
+			return nSide * nSide * 4;
+		case StreamingVirtualTextureFile::FORMAT_BC1:
+			return (nSide / 4) * (nSide / 4) * 8;
+		case StreamingVirtualTextureFile::FORMAT_BC7:
+			return (nSide / 4) * (nSide / 4) * 16;
+		case StreamingVirtualTextureFile::FORMAT_TERRAIN_PBR:
+			return nSide * nSide * 12;
+		default:
+			return 0;
 	}
 }
 
 static bool ValidPbrLayout(uint32_t nLog2, uint32_t in_nTileSize, uint32_t nBorder, uint32_t nFirst, const Rect2 &rectRect)
 {
 	return nLog2 <= 10 && nFirst <= nLog2 && in_nTileSize > 0 && in_nTileSize <= 2048 &&
-		   nBorder <= 16 && rectRect.is_finite() && rectRect.get_end().is_finite() && rectRect.has_area();
+			nBorder <= 16 && rectRect.is_finite() && rectRect.get_end().is_finite() && rectRect.has_area();
 }
 
 uint32_t StreamingVirtualTextureFile::TileBytes() const
@@ -629,32 +629,35 @@ Error StreamingVirtualTextureFile::BakeImage(const String &in_strPath, const Ref
 				Vector<uint8_t> arrData;
 				switch (eFormat)
 				{
-				case FORMAT_RGBA8:
-				case FORMAT_R32F: {
-					arrData = arrTileBytes;
-				}
-				break;
-				case FORMAT_BC1: {
-					Ref<Image> refC = Image::create_from_data(nStride, nStride, false, Image::FORMAT_RGBA8, arrTileBytes);
-					// Force BC1 (RGB) instead of letting the alpha channel pick BC3.
-					if (refC->compress_from_channels(Image::COMPRESS_S3TC, Image::USED_CHANNELS_RGB) != OK)
+					case FORMAT_RGBA8:
+					case FORMAT_R32F:
 					{
-						return ERR_CANT_CREATE;
+						arrData = arrTileBytes;
 					}
-					arrData = refC->get_data();
-				}
-				break;
-				case FORMAT_BC7: {
-					Ref<Image> refC = Image::create_from_data(nStride, nStride, false, Image::FORMAT_RGBA8, arrTileBytes);
-					if (refC->compress(Image::COMPRESS_BPTC) != OK)
+					break;
+					case FORMAT_BC1:
 					{
-						return ERR_CANT_CREATE;
+						Ref<Image> refC = Image::create_from_data(nStride, nStride, false, Image::FORMAT_RGBA8, arrTileBytes);
+						// Force BC1 (RGB) instead of letting the alpha channel pick BC3.
+						if (refC->compress_from_channels(Image::COMPRESS_S3TC, Image::USED_CHANNELS_RGB) != OK)
+						{
+							return ERR_CANT_CREATE;
+						}
+						arrData = refC->get_data();
 					}
-					arrData = refC->get_data();
-				}
-				break;
-				default:
-					return ERR_INVALID_PARAMETER;
+					break;
+					case FORMAT_BC7:
+					{
+						Ref<Image> refC = Image::create_from_data(nStride, nStride, false, Image::FORMAT_RGBA8, arrTileBytes);
+						if (refC->compress(Image::COMPRESS_BPTC) != OK)
+						{
+							return ERR_CANT_CREATE;
+						}
+						arrData = refC->get_data();
+					}
+					break;
+					default:
+						return ERR_INVALID_PARAMETER;
 				}
 				ERR_FAIL_COND_V(!refF->store_buffer(arrData.ptr(), arrData.size()), ERR_FILE_CANT_WRITE);
 				uint8_t *pEntry = pIndexPtr + arrLevelIndexOffset[nLevel] + 8 + uint64_t(nY * nSide + nX) * INDEX_ENTRY_SIZE;

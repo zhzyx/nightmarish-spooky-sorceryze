@@ -1,15 +1,46 @@
+/**************************************************************************/
+/*  terrain_3d_editor.cpp                                                 */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/config/engine.h"
-#include "core/os/time.h"
-#include "core/variant/callable.h"
+#include "terrain_3d_editor.h"
 
 #include "constants.h"
 #include "logger.h"
 #include "terrain_3d.h"
 #include "terrain_3d_data.h"
-#include "terrain_3d_editor.h"
 #include "terrain_3d_util.h"
+
+#include "core/config/engine.h"
+#include "core/os/time.h"
+#include "core/variant/callable.h"
 
 ///////////////////////////
 // Private Functions
@@ -115,7 +146,7 @@ void Terrain3DEditor::_operate_map(const Vector3 &p_global_position, const real_
 	Vector2i img_size = _brush_data["brush_image_size"];
 	real_t brush_size = CLAMP(real_t(_brush_data.get("size", 10.f)), 2.f, 4096.f); // Meters
 
-	// Typicall we multiply mouse pressure & strength setting, but
+	// Typically we multiply mouse pressure & strength setting, but
 	// * Mouse movement w/ button down has a pressure of 1
 	// * Mouse clicks always have pressure of 0
 	// * Pen movement pressure varies, sometimes lifting or clicking has a pressure of 0
@@ -139,7 +170,6 @@ void Terrain3DEditor::_operate_map(const Vector3 &p_global_position, const real_
 	bool enable_texture = _brush_data["enable_texture"];
 	bool texture_filter = _brush_data["texture_filter"];
 	int margin = _brush_data["margin"];
-	Array mesh_asset_ids = _brush_data["mesh_asset_ids"];
 	Array texture_asset_ids = _brush_data["texture_asset_ids"];
 
 	Vector2 slope_range = _brush_data["slope"];
@@ -293,8 +323,8 @@ void Terrain3DEditor::_operate_map(const Vector3 &p_global_position, const real_
 
 							real_t weight = dir.normalized().dot(brush_xz - point_1_xz) / dir.length();
 							weight = CLAMP(weight, (real_t)0.0f, (real_t)1.0f);
-							real_t height = Math::lerp(point_1.y, point_2.y, weight);
-							destf = Math::lerp(srcf, height, CLAMP(brush_alpha * strength, 0.f, 1.f));
+							const real_t target_height = Math::lerp(point_1.y, point_2.y, weight);
+							destf = Math::lerp(srcf, target_height, CLAMP(brush_alpha * strength, 0.f, 1.f));
 						}
 						break;
 					}
@@ -329,7 +359,7 @@ void Terrain3DEditor::_operate_map(const Vector3 &p_global_position, const real_
 						if (texture_asset_ids.is_empty()) {
 							continue;
 						}
-						const int texture_asset_id = texture_asset_ids[0];
+						const uint32_t texture_asset_id = texture_asset_ids[0];
 						switch (_operation) {
 							// Base Paint
 							case REPLACE: {
@@ -531,7 +561,7 @@ void Terrain3DEditor::_operate_map(const Vector3 &p_global_position, const real_
 						/* Roughness received from UI is -100 to 100. Changed to 0,1 before storing.
 						 * To convert 0,1 back to -100,100 use: 200 * (color.a - 0.5)
 						 * However Godot stores values as 8-bit ints. Roundtrip is = int(a*255)/255.0
-						 * Roughness 0 is saved as 0.5, but retreived is 0.498, or -0.4 roughness
+						 * Roughness 0 is saved as 0.5, but retrieved is 0.498, or -0.4 roughness
 						 * We round the final amount in tool_settings.gd:_on_picked().
 						 */
 						switch (_operation) {
@@ -611,13 +641,13 @@ void Terrain3DEditor::_store_undo() {
 
 	if (Terrain3D::debug_level >= DEBUG) {
 		LOG(DEBUG, "Storing Original Regions:");
-		for (const Ref<Terrain3DRegion> &region : _original_regions) {
+		for (const Ref<Terrain3DRegion> region : _original_regions) {
 			if (region.is_valid()) {
 				region->dump();
 			}
 		}
 		LOG(DEBUG, "Storing Edited Regions:");
-		for (const Ref<Terrain3DRegion> &region : _edited_regions) {
+		for (const Ref<Terrain3DRegion> region : _edited_regions) {
 			if (region.is_valid()) {
 				region->dump();
 			}
@@ -774,7 +804,7 @@ float Terrain3DEditor::_average(const AverageMode p_mode, const Vector3 &p_globa
 			index = 3; // Alpha
 			break;
 		default:
-			break;
+			ERR_FAIL_V(NAN);
 	}
 
 	Color pixel;

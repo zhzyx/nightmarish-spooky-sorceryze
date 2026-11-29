@@ -130,7 +130,9 @@ group_uniforms;
 		vec3 __ctrl_over = __t_colors[int(__control >>22u & 0x1Fu)];
 		float __blend = float(__control >>14u & 0xFFu) * 0.003921568627450; // 1.0/255.0
 		float base_over = (length(fract(uv) - 0.5) < fma(__blend, 0.45, 0.1) ? 1.0 : 0.0);
-)" "\t\tALBEDO = mix(__ctrl_base, __ctrl_over, base_over);\t" R"(
+)"
+		"\t\tALBEDO = mix(__ctrl_base, __ctrl_over, base_over);\t"
+		R"(
 		ROUGHNESS = 1.0;
 		SPECULAR = 0.0;
 		NORMAL_MAP = vec3(0.5, 0.5, 1.0);

@@ -37,7 +37,10 @@ layout(push_constant, std430) uniform Params {
 params;
 
 #ifdef NATIVE_MULTIMESH
-layout(set = 0, binding = 3, std430) buffer Compaction { uvec4 groups[]; } compaction;
+layout(set = 0, binding = 3, std430) buffer Compaction {
+	uvec4 groups[];
+}
+compaction;
 #endif
 
 void main() {

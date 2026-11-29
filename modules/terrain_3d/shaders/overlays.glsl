@@ -34,13 +34,19 @@ R"(
 		vec3 __vertex_add = vec3(0.);
 		float __distance_factor = clamp(1.-length(__camera_pos - __pixel_pos)/__view_distance, 0., 1.);
 		// Draw vertex grid
-)" "\t\tif ( mod(__pixel_pos.x * _vertex_density + __grid_line*.5, __grid_step) < __grid_line || " R"(
-)" "\t  \t\t mod(__pixel_pos.z * _vertex_density + __grid_line*.5, __grid_step) < __grid_line ) { " R"(
+)"
+		"\t\tif ( mod(__pixel_pos.x * _vertex_density + __grid_line*.5, __grid_step) < __grid_line || "
+		R"(
+)"
+		"\t  \t\t mod(__pixel_pos.z * _vertex_density + __grid_line*.5, __grid_step) < __grid_line ) { "
+		R"(
 			__vertex_mul = vec3(0.5) * __distance_factor;
 		}
 		// Draw Vertices
 		if ( mod(UV.x + __grid_line*__vertex_size*.5, __grid_step) < __grid_line*__vertex_size &&
-)" "\t  \t\t mod(UV.y + __grid_line*__vertex_size*.5, __grid_step) < __grid_line*__vertex_size ) { " R"(
+)"
+		"\t  \t\t mod(UV.y + __grid_line*__vertex_size*.5, __grid_step) < __grid_line*__vertex_size ) { "
+		R"(
 			__vertex_add = vec3(0.15) * __distance_factor;
 		}
 		ALBEDO = fma(ALBEDO, 1.-__vertex_mul, __vertex_add);

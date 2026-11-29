@@ -427,8 +427,7 @@ void unregister_core_extensions() {
 void unregister_core_types() {
 	OS::get_singleton()->benchmark_begin_measure("Core", "Unregister Types");
 
-	if (pCvars)
-	{
+	if (pCvars) {
 		memdelete(pCvars);
 		pCvars = nullptr;
 	}

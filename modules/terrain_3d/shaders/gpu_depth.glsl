@@ -28,7 +28,9 @@ void fragment() {
 	highp float r = (floor(scaledDepth * 127.0) + 128.0) / 255.0;
 	highp float g = (floor(fract(scaledDepth * 127.0) * 127.0) + 128.0) / 255.0;
 	highp float b = (floor(fract(scaledDepth * 127.0 * 127.0) * 127.0) + 128.0) / 255.0;
-)" "\t\t" R"(
+)"
+		"\t\t"
+		R"(
 	ALBEDO = vec3(r, g, b); // Return encoded value, required for Mobile & Compatibility renderers
 
 }

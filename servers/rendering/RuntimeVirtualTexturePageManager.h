@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  RuntimeVirtualTexturePageManager.h                                   */
+/*  RuntimeVirtualTexturePageManager.h                                    */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -101,10 +101,10 @@ public:
 		Vector3 vSize = Vector3(1, 1, 1); // Metric size of the volume.
 		HeightLOD stHeightLod;
 		float fPixelPerDistance = 0.001f; // World size of one pixel at distance 1 (perspective).
-		float fPixelOrtho = 0.0f;		  // If > 0, constant world size of one pixel (orthogonal cameras).
+		float fPixelOrtho = 0.0f; // If > 0, constant world size of one pixel (orthogonal cameras).
 		float fLodBias = 0.0f;
 		float fTexelSizeLevel0 = 0.01f; // Smallest world size of a level 0 texel.
-		Vector<Plane> arrFrustum;		// Outward facing planes. Empty = no frustum culling.
+		Vector<Plane> arrFrustum; // Outward facing planes. Empty = no frustum culling.
 	};
 
 	// Snapshot of one page, for debugging and page picking.
@@ -161,7 +161,7 @@ private:
 	uint64_t nMappingRevision = 1;
 
 	HashMap<uint32_t, Page> mapPages;
-	HashSet<uint32_t> setBlocked;		// Pages that failed to load; requests for them are ignored.
+	HashSet<uint32_t> setBlocked; // Pages that failed to load; requests for them are ignored.
 	LocalVector<uint32_t> arrSlotOwner; // Key id per slot, or INVALID_ID.
 	LocalVector<uint32_t> arrFreeSlots;
 	HashMap<uint32_t, float> mapRequests;

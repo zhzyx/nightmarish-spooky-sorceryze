@@ -38,7 +38,7 @@
 			<param index="0" name="value" type="float" />
 			<description>
 				Returns an integer typed variable with the contents of the memory stored in value, a float typed variable.
-				This function does not convert float values to integer values (e.g. 4.0 -&gt; 4). It reinterprets the memory block as if it were an integer. If the data in value was a valid float, it is now a valid integer, but probably an unexepctedly large value.
+				This function does not convert float values to integer values (e.g. 4.0 -&gt; 4). It reinterprets the memory block as if it were an integer. If the data in value was a valid float, it is now a valid integer, but probably an unexpectedly large value.
 				[code skip-lint]my_int == util.as_uint(util.as_float(my_int))[/code]
 				See [method as_float] for the opposite.
 			</description>
@@ -128,7 +128,7 @@
 			</description>
 		</method>
 		<method name="get_compress_mode" qualifiers="static">
-			<return type="int" enum="CompressMode" />
+			<return type="int" enum="Terrain3D.CompressMode" />
 			<param index="0" name="image_format" type="int" enum="Image.Format" />
 			<description>
 				Converts a Godot [code skip-lint]Image.Format[/code] enum value to a [enum Terrain3D.CompressMode] enum value (equivalent to Godot [code skip-lint]Image.CompressMode[/code]).
@@ -232,7 +232,7 @@
 			<return type="Image" />
 			<param index="0" name="src_rgb" type="Image" />
 			<description>
-				Generates a greyscale RGB8 height texture from the luminance values of the source image.
+				Generates a grayscale RGB8 height texture from the luminance values of the source image.
 			</description>
 		</method>
 		<method name="pack_image" qualifiers="static">

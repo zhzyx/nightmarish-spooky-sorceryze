@@ -470,7 +470,7 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 	bool can_use_storage = _render_buffers_can_be_storage();
 
 	RSE::ViewportScaling3DMode scale_mode = rb->get_scaling_3d_mode();
-	bool use_upscaled_texture = rb->has_upscaled_texture() && (scale_mode == RSE::VIEWPORT_SCALING_3D_MODE_FSR2 || scale_mode == RSE::VIEWPORT_SCALING_3D_MODE_METALFX_TEMPORAL);
+	bool use_upscaled_texture = rb->has_upscaled_texture() && RSE::scaling_3d_mode_type(scale_mode) == RSE::VIEWPORT_SCALING_3D_TYPE_TEMPORAL;
 	SpatialUpscaler *spatial_upscaler = nullptr;
 	if (can_use_effects) {
 		if (scale_mode == RSE::VIEWPORT_SCALING_3D_MODE_FSR) {
@@ -1563,51 +1563,42 @@ void RendererSceneRenderRD::set_debug_draw_mode(RSE::ViewportDebugDraw p_debug_d
 }
 
 #pragma region Engine ZXB
-RID RendererSceneRenderRD::RuntimeVirtualTextureGpuCreate(const RuntimeVirtualTextureGPUConfig &stConfig, RID ridPageTableTexture, RID ridPhysicalTexture0, RID ridPhysicalTexture1)
-{
+RID RendererSceneRenderRD::RuntimeVirtualTextureGpuCreate(const RuntimeVirtualTextureGPUConfig &stConfig, RID ridPageTableTexture, RID ridPhysicalTexture0, RID ridPhysicalTexture1) {
 	ERR_FAIL_NULL_V(pRuntimeVirtualTextureRd, RID());
 	return pRuntimeVirtualTextureRd->Create(stConfig, ridPageTableTexture, ridPhysicalTexture0, ridPhysicalTexture1);
 }
 
-void RendererSceneRenderRD::RuntimeVirtualTextureGpuFree(RID ridGpu)
-{
+void RendererSceneRenderRD::RuntimeVirtualTextureGpuFree(RID ridGpu) {
 	ERR_FAIL_NULL(pRuntimeVirtualTextureRd);
 	pRuntimeVirtualTextureRd->Free(ridGpu);
 }
 
-void RendererSceneRenderRD::RuntimeVirtualTextureGpuUpdatePageTable(RID ridGpu, const LocalVector<Vector<uint8_t>> &arrLevels)
-{
+void RendererSceneRenderRD::RuntimeVirtualTextureGpuUpdatePageTable(RID ridGpu, const LocalVector<Vector<uint8_t>> &arrLevels) {
 	ERR_FAIL_NULL(pRuntimeVirtualTextureRd);
 	pRuntimeVirtualTextureRd->UpdatePageTable(ridGpu, arrLevels);
 }
 
-void RendererSceneRenderRD::RuntimeVirtualTextureGpuRenderPage(RID ridGpu, const Transform3D &xformCamera, const Projection &projProjection, const PagedArray<RenderGeometryInstance *> &arrInstances, uint32_t nPoolX, uint32_t nPoolY, float fVolumeHeight)
-{
+void RendererSceneRenderRD::RuntimeVirtualTextureGpuRenderPage(RID ridGpu, const Transform3D &xformCamera, const Projection &projProjection, const PagedArray<RenderGeometryInstance *> &arrInstances, uint32_t nPoolX, uint32_t nPoolY, float fVolumeHeight) {
 	ERR_FAIL_NULL(pRuntimeVirtualTextureRd);
 	pRuntimeVirtualTextureRd->RenderPage(ridGpu, xformCamera, projProjection, arrInstances, nPoolX, nPoolY, fVolumeHeight);
 }
 
-void RendererSceneRenderRD::RuntimeVirtualTextureGpuFeedback(RID ridSurface, RID ridViewport, const Transform3D &xformVolume, uint32_t nLog2Tiles, uint32_t nTileSize, int nMaxAnisotropy, float fLodBias, const Vector4 &vLimits, uint64_t nRevision, RID ridGpu, const Ref<RenderSceneBuffers> &refBuffers, const CameraData &stCamera)
-{
-	if (pRuntimeVirtualTextureRd)
-	{
+void RendererSceneRenderRD::RuntimeVirtualTextureGpuFeedback(RID ridSurface, RID ridViewport, const Transform3D &xformVolume, uint32_t nLog2Tiles, uint32_t nTileSize, int nMaxAnisotropy, float fLodBias, const Vector4 &vLimits, uint64_t nRevision, RID ridGpu, const Ref<RenderSceneBuffers> &refBuffers, const CameraData &stCamera) {
+	if (pRuntimeVirtualTextureRd) {
 		pRuntimeVirtualTextureRd->CollectFeedback(ridSurface, ridViewport, xformVolume, nLog2Tiles, nTileSize, nMaxAnisotropy, fLodBias, vLimits, nRevision, ridGpu, refBuffers, stCamera);
 	}
 }
 
-Vector<uint8_t> RendererSceneRenderRD::RuntimeVirtualTextureGpuReadMaterialTile(RID ridGpu)
-{
+Vector<uint8_t> RendererSceneRenderRD::RuntimeVirtualTextureGpuReadMaterialTile(RID ridGpu) {
 	ERR_FAIL_NULL_V(pRuntimeVirtualTextureRd, Vector<uint8_t>());
 	return pRuntimeVirtualTextureRd->ReadMaterialTile(ridGpu);
 }
 
-bool RendererSceneRenderRD::RuntimeVirtualTextureGpuDrawHeight(RID ridGpu, const HeightGrid &stSource, const Vector2i &vPage, uint32_t nLevel, const Vector2i &vSlot)
-{
+bool RendererSceneRenderRD::RuntimeVirtualTextureGpuDrawHeight(RID ridGpu, const HeightGrid &stSource, const Vector2i &vPage, uint32_t nLevel, const Vector2i &vSlot) {
 	return pRuntimeVirtualTextureRd && pRuntimeVirtualTextureRd->DrawHeight(ridGpu, stSource, vPage, nLevel, vSlot);
 }
 
-void RendererSceneRenderRD::RuntimeVirtualTextureGpuUploadPage(RID ridGpu, uint32_t nPoolX, uint32_t nPoolY, const Vector<uint8_t> &arrData)
-{
+void RendererSceneRenderRD::RuntimeVirtualTextureGpuUploadPage(RID ridGpu, uint32_t nPoolX, uint32_t nPoolY, const Vector<uint8_t> &arrData) {
 	ERR_FAIL_NULL(pRuntimeVirtualTextureRd);
 	pRuntimeVirtualTextureRd->UploadPage(ridGpu, nPoolX, nPoolY, arrData);
 }
@@ -1948,8 +1939,7 @@ void RendererSceneRenderRD::init() {
 
 RendererSceneRenderRD::~RendererSceneRenderRD() {
 #pragma region Engine ZXB
-	if (pRuntimeVirtualTextureRd)
-	{
+	if (pRuntimeVirtualTextureRd) {
 		memdelete(pRuntimeVirtualTextureRd);
 	}
 #pragma endregion

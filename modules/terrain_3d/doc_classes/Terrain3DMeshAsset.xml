@@ -98,7 +98,7 @@
 			If enabled, this mesh asset will be set to a generated QuadMesh to be used as a texture card.
 		</member>
 		<member name="height_offset" type="float" setter="set_height_offset" getter="get_height_offset" default="0.0">
-			Vertically offsets the origin point of the mesh asset. For example, if you have a 2 meter diameter rock with the mesh origin point in the center, but you want all rocks to be sitting on the ground, you could enter 1 or 0.9 here and it will be placed near its edge. You can also adjust this when painting using the tool settings bar; both options are cummulative.
+			Vertically offsets the origin point of the mesh asset. For example, if you have a 2 meter diameter rock with the mesh origin point in the center, but you want all rocks to be sitting on the ground, you could enter 1 or 0.9 here and it will be placed near its edge. You can also adjust this when painting using the tool settings bar; both options are cumulative.
 		</member>
 		<member name="id" type="int" setter="set_id" getter="get_id" default="0">
 			The user settable ID of the mesh. You can change this to reorder meshes in the list.

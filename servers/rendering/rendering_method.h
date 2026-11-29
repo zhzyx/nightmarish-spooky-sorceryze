@@ -111,8 +111,7 @@ public:
 	// The vertex/index arrays, material and indirect buffers are created and filled by the extension
 	// through RenderingServer (gpu_driven_terrain_*). RendererSceneCull owns the entries and the
 	// RD renderer issues draw_list_draw_indirect during the opaque/shadow passes.
-	struct GPUTerrain
-	{
+	struct GPUTerrain {
 		bool bEnabled = true;
 		bool bCastShadows = true;
 		uint32_t nRenderLayers = 1;

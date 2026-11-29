@@ -1,13 +1,44 @@
+/**************************************************************************/
+/*  terrain_3d_mesh_asset.cpp                                             */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "core/io/file_access.h"
-#include "scene/resources/image_texture.h"
-#include "scene/resources/material.h"
-#include "core/config/project_settings.h"
-#include "scene/resources/3d/primitive_meshes.h"
+#include "terrain_3d_mesh_asset.h"
 
 #include "logger.h"
-#include "terrain_3d_mesh_asset.h"
+
+#include "core/config/project_settings.h"
+#include "core/io/file_access.h"
+#include "scene/resources/3d/primitive_meshes.h"
+#include "scene/resources/image_texture.h"
+#include "scene/resources/material.h"
 
 ///////////////////////////
 // Private Functions
@@ -94,7 +125,7 @@ Ref<ArrayMesh> Terrain3DMeshAsset::_create_generated_mesh(const GenType p_type) 
 }
 
 void Terrain3DMeshAsset::_assign_generated_mesh() {
-	LOG(DEBUG, "Assiging generated mesh & lod settings");
+	LOG(DEBUG, "Assigning generated mesh & lod settings");
 	_packed_scene.unref();
 	_pending_meshes.clear();
 	_pending_meshes.push_back(_create_generated_mesh());
@@ -225,14 +256,14 @@ void Terrain3DMeshAsset::update_instance_count(const int p_amount) {
 	if (p_amount == 0) {
 		return;
 	}
-	int new_count = _instance_count + p_amount;
-	_instance_count = CLAMP(new_count, 0, UINT32_MAX);
+	const int64_t new_count = int64_t(_instance_count) + p_amount;
+	_instance_count = uint32_t(CLAMP(new_count, int64_t(0), int64_t(UINT32_MAX)));
 	LOG(EXTREME, "Emitting instance_count_changed, ID: ", _id, ", count: ", _instance_count);
 	emit_signal("instance_count_changed");
 }
 
 void Terrain3DMeshAsset::set_instance_count(const uint32_t p_amount) {
-	SET_IF_DIFF(_instance_count, CLAMP(p_amount, 0, UINT32_MAX));
+	SET_IF_DIFF(_instance_count, p_amount);
 	LOG(INFO, "ID ", _id, ", ", _name, ": Setting instance_count: ", _instance_count);
 	LOG(DEBUG, "Emitting instance_count_changed");
 	emit_signal("instance_count_changed");
@@ -381,7 +412,7 @@ void Terrain3DMeshAsset::set_cast_shadows(const ShadowCasting p_cast_shadows) {
 	emit_signal("instancer_setting_changed", _id);
 }
 
-// Returns the approproate cast_shadows setting for the given LOD ID
+// Returns the appropriate cast_shadows setting for the given LOD ID
 ShadowCasting Terrain3DMeshAsset::get_lod_cast_shadows(const int p_lod_id) const {
 	// If cast shadows is off, disable all shadows
 	if (_cast_shadows == SHADOWS_OFF) {
@@ -528,8 +559,7 @@ void Terrain3DMeshAsset::set_fade_margin(const real_t p_fade_margin) {
 ///////////////////////////
 
 void Terrain3DMeshAsset::_validate_property(PropertyInfo &p_property) const {
-	if (p_property.name != StringName("generated_type") && String(p_property.name).begins_with("generated_"))
-	{
+	if (p_property.name != StringName("generated_type") && String(p_property.name).begins_with("generated_")) {
 		if (_generated_type == TYPE_NONE) {
 			p_property.usage = PROPERTY_USAGE_NO_EDITOR;
 		} else {
@@ -556,32 +586,23 @@ bool Terrain3DMeshAsset::_property_can_revert(const StringName &p_name) const {
 }
 
 bool Terrain3DMeshAsset::_property_get_revert(const StringName &p_name, Variant &r_property) const {
-	if ((p_name == SNAME("last_lod")))
-	{
+	if ((p_name == SNAME("last_lod"))) {
 		r_property = get_lod_count() - 1;
 		return true;
-	}
-	else if ((p_name == SNAME("last_shadow_lod")))
-	{
+	} else if ((p_name == SNAME("last_shadow_lod"))) {
 		r_property = get_lod_count() - 1;
 		return true;
-	}
-	else if ((p_name == SNAME("density")))
-	{
+	} else if ((p_name == SNAME("density"))) {
 		r_property = 10.f;
 		return true;
-	}
-	else if ((p_name == SNAME("generated_type")))
-	{
+	} else if ((p_name == SNAME("generated_type"))) {
 		r_property = TYPE_TEXTURE_CARD;
 		return true;
 	} else if (_generated_type > TYPE_NONE) {
 		if ((p_name == SNAME("height_offset"))) {
 			r_property = 0.5f;
 			return true;
-		}
-		else if ((p_name == SNAME("lod0_range")))
-		{
+		} else if ((p_name == SNAME("lod0_range"))) {
 			r_property = 128.f;
 			return true;
 		}

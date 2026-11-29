@@ -34,7 +34,7 @@
 		</method>
 		<method name="compress_color_map" experimental="This function is experimental.">
 			<return type="void" />
-			<param index="0" name="mode" type="int" enum="CompressMode" />
+			<param index="0" name="mode" type="int" enum="Terrain3D.CompressMode" />
 			<description>
 				Compresses the color map with the specified compression mode. Compression only works in the editor, not at runtime.
 			</description>
@@ -95,7 +95,7 @@
 			<return type="int" enum="Error" />
 			<param index="0" name="path" type="String" default="&quot;&quot;" />
 			<param index="1" name="save_16_bit" type="bool" default="false" />
-			<param index="2" name="color_compress_mode" type="int" enum="CompressMode" default="5" />
+			<param index="2" name="color_compress_mode" type="int" enum="Terrain3D.CompressMode" default="5" />
 			<description>
 				Saves this region to the current file name.
 				- path - specifies a directory and file name to use from now on.
@@ -149,7 +149,7 @@
 	</methods>
 	<members>
 		<member name="color_map" type="Image" setter="set_color_map" getter="get_color_map">
-			This map stores wetness that modifies texture roughness and color that is multipled into the terrain textures.
+			This map stores wetness that modifies texture roughness and color that is multiplied into the terrain textures.
 			[code skip-lint]get_color_map()[/code] returns the uncompressed map, only.
 			In game, this map will be cleared if [member Terrain3D.color_compress_mode] is set and [member Terrain3D.keep_uncompressed_color] is not.
 			Image format: FORMAT_RGBA8, 32-bits per pixel as four 8-bit components.

@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  Terrain3DExport.cpp                                                  */
+/*  Terrain3DExport.cpp                                                   */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -44,8 +44,7 @@ namespace
 class TerrainExportDependencies
 {
 public:
-	explicit TerrainExportDependencies(HashSet<String> &out_setPaths)
-		: setPaths(out_setPaths)
+	explicit TerrainExportDependencies(HashSet<String> &out_setPaths) : setPaths(out_setPaths)
 	{
 	}
 
@@ -216,46 +215,49 @@ private:
 	{
 		switch (vValue.get_type())
 		{
-		case Variant::OBJECT: {
-			const Ref<Resource> refResource = vValue;
-			// External resources are visited as independent files in the export selection.
-			if (refResource.is_valid() && refResource->is_built_in())
+			case Variant::OBJECT:
 			{
-				CollectResource(refResource);
+				const Ref<Resource> refResource = vValue;
+				// External resources are visited as independent files in the export selection.
+				if (refResource.is_valid() && refResource->is_built_in())
+				{
+					CollectResource(refResource);
+				}
+				break;
 			}
-			break;
-		}
-		case Variant::ARRAY: {
-			const Array arrValues = vValue;
-			if (setContainers.has(arrValues.id()))
+			case Variant::ARRAY:
 			{
-				return;
+				const Array arrValues = vValue;
+				if (setContainers.has(arrValues.id()))
+				{
+					return;
+				}
+				setContainers.insert(arrValues.id());
+				for (const Variant &vElement : arrValues)
+				{
+					CollectEmbeddedMaterials(vElement);
+				}
+				setContainers.erase(arrValues.id());
+				break;
 			}
-			setContainers.insert(arrValues.id());
-			for (const Variant &vElement : arrValues)
+			case Variant::DICTIONARY:
 			{
-				CollectEmbeddedMaterials(vElement);
+				const Dictionary mapValues = vValue;
+				if (setContainers.has(mapValues.id()))
+				{
+					return;
+				}
+				setContainers.insert(mapValues.id());
+				for (const KeyValue<Variant, Variant> &stEntry : mapValues)
+				{
+					CollectEmbeddedMaterials(stEntry.key);
+					CollectEmbeddedMaterials(stEntry.value);
+				}
+				setContainers.erase(mapValues.id());
+				break;
 			}
-			setContainers.erase(arrValues.id());
-			break;
-		}
-		case Variant::DICTIONARY: {
-			const Dictionary mapValues = vValue;
-			if (setContainers.has(mapValues.id()))
-			{
-				return;
-			}
-			setContainers.insert(mapValues.id());
-			for (const KeyValue<Variant, Variant> &stEntry : mapValues)
-			{
-				CollectEmbeddedMaterials(stEntry.key);
-				CollectEmbeddedMaterials(stEntry.value);
-			}
-			setContainers.erase(mapValues.id());
-			break;
-		}
-		default:
-			break;
+			default:
+				break;
 		}
 	}
 

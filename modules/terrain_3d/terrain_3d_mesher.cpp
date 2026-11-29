@@ -1,12 +1,43 @@
+/**************************************************************************/
+/*  terrain_3d_mesher.cpp                                                 */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 // Copyright © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors.
 
-#include "servers/rendering/rendering_server.h"
-#include "scene/resources/3d/world_3d.h"
-#include "core/version.h"
+#include "terrain_3d_mesher.h"
 
 #include "logger.h"
 #include "terrain_3d.h"
-#include "terrain_3d_mesher.h"
+
+#include "core/version.h"
+#include "scene/resources/3d/world_3d.h"
+#include "servers/rendering/rendering_server.h"
 
 ///////////////////////////
 // Private Functions
@@ -43,7 +74,7 @@ RID Terrain3DMesher::_generate_mesh(const Vector2i &p_size, const bool p_standar
 	PackedVector3Array vertices;
 	PackedInt32Array indices;
 	AABB aabb = AABB(V3_ZERO, Vector3(p_size.x, 0.1f, p_size.y));
-	LOG(DEBUG, "Generating verticies and indices for a", p_standard_grid ? " symmetric " : " standard ", "grid mesh of width: ", p_size.x, " and height: ", p_size.y);
+	LOG(DEBUG, "Generating vertices and indices for a", p_standard_grid ? " symmetric " : " standard ", "grid mesh of width: ", p_size.x, " and height: ", p_size.y);
 
 	// Generate vertices
 	for (int y = 0; y <= p_size.y; ++y) {
@@ -252,9 +283,9 @@ void Terrain3DMesher::_generate_offset_data() {
 // Frees all clipmap instance RIDs. Mesh rids must be freed separately.
 void Terrain3DMesher::_clear_clipmap() {
 	LOG(INFO, "Freeing all clipmap instances");
-	for (const Array &lod_array : _clipmap_rids) {
-		for (const Array &mesh_array : lod_array) {
-			for (const RID &rid : mesh_array) {
+	for (const Array lod_array : _clipmap_rids) {
+		for (const Array mesh_array : lod_array) {
+			for (const RID rid : mesh_array) {
 				TERRAIN_RS->free_rid(rid);
 			}
 		}
@@ -266,7 +297,7 @@ void Terrain3DMesher::_clear_clipmap() {
 // Frees all Mesh RIDs use for clipmap instances.
 void Terrain3DMesher::_clear_mesh_types() {
 	LOG(INFO, "Freeing all clipmap meshes");
-	for (const RID &rid : _mesh_rids) {
+	for (const RID rid : _mesh_rids) {
 		TERRAIN_RS->free_rid(rid);
 	}
 	_mesh_rids.clear();
@@ -318,8 +349,7 @@ void Terrain3DMesher::destroy() {
 
 // Outermost clipmap ring in terrain vertex-grid units. Tessellation adds lower
 // LODs while shrinking the first spacing; its coarsest spacing stays unchanged.
-Rect2i Terrain3DMesher::GetClipmapBounds() const
-{
+Rect2i Terrain3DMesher::GetClipmapBounds() const {
 	const int nOuterStride = 1 << MAX(0, _lods - 1);
 	const real_t fDensity = real_t(1 << _tessellation_level);
 	const Vector2 vTarget = (v3v2(_terrain->get_clipmap_target_position()) * (fDensity / _vertex_spacing)).floor() / fDensity;
@@ -386,7 +416,7 @@ void Terrain3DMesher::snap() {
 						t.origin.x -= _offset_a;
 						break;
 					}
-					// LOD0 doesnt have fills so the trims share the same index.
+					// LOD0 doesn't have fills so the trims share the same index.
 					case FILL_A: {
 						if (lod > 0) {
 							t.origin = _fill_a_pos[instance];
@@ -447,9 +477,9 @@ void Terrain3DMesher::update() {
 	bool visible = _terrain->is_visible_in_tree();
 
 	LOG(INFO, "Updating all mesh instances for ", _clipmap_rids.size(), " LODs");
-	for (const Array &lod_array : _clipmap_rids) {
-		for (const Array &mesh_array : lod_array) {
-			for (const RID &rid : mesh_array) {
+	for (const Array lod_array : _clipmap_rids) {
+		for (const Array mesh_array : lod_array) {
+			for (const RID rid : mesh_array) {
 				TERRAIN_RS->instance_set_visible(rid, visible);
 				TERRAIN_RS->instance_set_scenario(rid, _scenario);
 				TERRAIN_RS->instance_set_layer_mask(rid, _render_layers);
@@ -481,7 +511,7 @@ void Terrain3DMesher::update_aabbs(const real_t p_cull_margin, const Vector2 &p_
 		height_range = p_height_range;
 	}
 	height_range.y += std::abs(height_range.x);
-	for (const RID &rid : _mesh_rids) {
+	for (const RID rid : _mesh_rids) {
 		AABB aabbAabb = TERRAIN_RS->mesh_get_custom_aabb(rid);
 		aabbAabb.position.y = height_range.x - cull_margin;
 		aabbAabb.size.y = height_range.y + cull_margin * 2.f;

@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  TerrainGPUDrivenRD.h                                                 */
+/*  TerrainGPUDrivenRD.h                                                  */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -30,11 +30,11 @@
 
 #pragma once
 
-#include "servers/rendering/rendering_method.h"
-#include "servers/rendering/renderer_geometry_instance.h"
 #include "core/templates/paged_array.h"
+#include "servers/rendering/renderer_geometry_instance.h"
 #include "servers/rendering/renderer_rd/shaders/terrain_cull.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/terrain_cull_finalize.glsl.gen.h"
+#include "servers/rendering/rendering_method.h"
 
 namespace RendererRD
 {

@@ -17,9 +17,13 @@ group_uniforms;
 		float auto_blend = clamp(fma(auto_slope * 2.0, (w_normal.y - 1.0), 1.0)
 			- auto_height_reduction * 0.01 * sample_vertex.y, 0.0, 1.0);
 		// Enable Autoshader if outside regions or painted in regions, otherwise manual painted
-)" "\t\tuvec4 is_auto = (control & uvec4(0x1u)) | " R"(
+)"
+		"\t\tuvec4 is_auto = (control & uvec4(0x1u)) | "
+		R"(
 			uvec4(lessThan(ivec4(index[0].z, index[1].z, index[2].z, index[3].z), ivec4(0)));
-)" "\t\tuint u_auto = " R"(
+)"
+		"\t\tuint u_auto = "
+		R"(
 			((uint(auto_base_texture) & 0x1Fu) << 27u) |
 			((uint(auto_overlay_texture) & 0x1Fu) << 22u) |
 			((uint(fma(auto_blend, 255.0 , 0.5)) & 0xFFu) << 14u);

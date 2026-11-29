@@ -41,7 +41,7 @@
 			<param index="5" name="format" type="int" enum="RuntimeVirtualTexture.FileFormat" />
 			<param index="6" name="srgb" type="bool" />
 			<description>
-			Bakes [param image] into a page file that [member source] = [constant SOURCE_STREAM] can stream. The virtual texture is [code]2 ^ log2_tile_count * tile_size[/code] texels wide; every page carries [param tile_border] texels of edge clamped neighbours so bilinear filtering works across page edges. [constant FORMAT_BC1] and [constant FORMAT_BC7] require the tile size and border to be multiples of 4. Returns [constant OK] on success.
+			Bakes [param image] into a page file that [member source] = [constant SOURCE_STREAM] can stream. The virtual texture is [code]2 ^ log2_tile_count * tile_size[/code] texels wide; every page carries [param tile_border] texels of edge clamped neighbors so bilinear filtering works across page edges. [constant FORMAT_BC1] and [constant FORMAT_BC7] require the tile size and border to be multiples of 4. Returns [constant OK] on success.
 		</description>
 		</method>
 		<method name="get_layer_count" qualifiers="const">

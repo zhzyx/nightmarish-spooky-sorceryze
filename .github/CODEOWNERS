@@ -321,6 +321,17 @@
 ## Text
 /modules/freetype/                            @godotengine/buildsystem
 /modules/msdfgen/                             @godotengine/buildsystem
+/modules/terrain_3d/                          @godotengine/rendering
+/modules/terrain_3d/**/*.py                   @godotengine/rendering @godotengine/buildsystem
+/modules/terrain_3d/**/SCsub                  @godotengine/rendering @godotengine/buildsystem
+/modules/terrain_3d/doc_classes/              @godotengine/rendering @godotengine/documentation
+/modules/terrain_3d/editor/                   @godotengine/rendering @godotengine/editor
+/modules/terrain_3d/editor/**/*.py            @godotengine/rendering @godotengine/editor @godotengine/buildsystem
+/modules/terrain_3d/editor/**/SCsub           @godotengine/rendering @godotengine/editor @godotengine/buildsystem
+/modules/terrain_3d/editor/tests/             @godotengine/rendering @godotengine/editor @godotengine/tests
+/modules/terrain_3d/editor/tests/**/*.py      @godotengine/rendering @godotengine/editor @godotengine/tests @godotengine/buildsystem
+/modules/terrain_3d/tests/                    @godotengine/rendering @godotengine/tests
+/modules/terrain_3d/tests/**/*.py             @godotengine/rendering @godotengine/tests @godotengine/buildsystem
 /modules/text_server_adv/                     @godotengine/gui-nodes
 /modules/text_server_adv/**/*.py              @godotengine/gui-nodes @godotengine/buildsystem
 /modules/text_server_adv/**/SCsub             @godotengine/gui-nodes @godotengine/buildsystem

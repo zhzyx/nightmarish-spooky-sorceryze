@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  StreamingVirtualTextureLoader.h                                      */
+/*  StreamingVirtualTextureLoader.h                                       */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -39,8 +39,8 @@
 #include "core/os/mutex.h"
 #include "core/templates/local_vector.h"
 #include "core/variant/variant.h"
-#include "servers/rendering/TerrainHeightPageSource.h"
 #include "servers/rendering/StreamingVirtualTextureFile.h"
+#include "servers/rendering/TerrainHeightPageSource.h"
 
 class StreamingVirtualTextureLoader
 {
@@ -68,7 +68,6 @@ private:
 	LocalVector<Request> arrPending;
 	LocalVector<Result> arrDone;
 	WorkerThreadPool::TaskID nTask = WorkerThreadPool::INVALID_TASK_ID;
-	bool bFailing = false;
 
 	void Run();
 	static void RunStatic(void *pSelf)
