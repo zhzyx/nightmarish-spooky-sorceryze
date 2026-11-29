@@ -58,6 +58,8 @@
 #include "modules/noise/fastnoise_lite.h"
 #include "modules/noise/noise_texture_2d.h"
 
+#include <cmath>
+
 // Initialize static member variable
 Terrain3D::DebugLevel Terrain3D::debug_level{ ERROR };
 

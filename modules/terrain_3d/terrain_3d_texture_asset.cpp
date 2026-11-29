@@ -38,6 +38,8 @@
 #include "core/config/engine.h"
 #include "core/io/image.h"
 
+#include <cstdlib>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////
@@ -111,7 +113,7 @@ void Terrain3DTextureAsset::set_id(const int p_new_id) {
 void Terrain3DTextureAsset::set_highlighted(const bool p_highlighted) {
 	SET_IF_DIFF(_highlighted, p_highlighted);
 	LOG(INFO, "Set texture ID ", _id, " highlight: ", _highlighted);
-	real_t random_float = real_t(rand()) / real_t(RAND_MAX);
+	real_t random_float = real_t(std::rand()) / real_t(RAND_MAX);
 	_highlight_color.set_hsv(random_float, 1.f, 1.f, 1.f);
 	LOG(DEBUG, "Emitting setting_changed");
 	emit_signal("setting_changed");

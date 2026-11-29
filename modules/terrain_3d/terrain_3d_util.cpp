@@ -39,6 +39,8 @@
 #include "core/io/file_access.h"
 #include "core/os/time.h"
 
+#include <cmath>
+
 ///////////////////////////
 // Public Functions
 ///////////////////////////

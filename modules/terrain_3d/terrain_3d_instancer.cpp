@@ -40,6 +40,10 @@
 #include "core/io/resource_saver.h"
 #include "scene/resources/3d/world_3d.h"
 
+#include <cmath>
+#include <unordered_set>
+#include <utility>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////

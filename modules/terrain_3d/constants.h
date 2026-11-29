@@ -47,8 +47,9 @@
 #include "core/variant/typed_array.h"
 #include "core/variant/variant_utility.h"
 
-#include <array>
+#include <cstddef>
 #include <functional>
+#include <utility>
 
 template <typename... Args>
 inline String VformatTerrainArgs(const Args &...stArgs) {

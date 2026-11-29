@@ -44,6 +44,8 @@
 #include "scene/resources/3d/height_map_shape_3d.h"
 #include "scene/resources/3d/world_3d.h"
 
+#include <cmath>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////

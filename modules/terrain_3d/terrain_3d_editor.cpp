@@ -42,6 +42,9 @@
 #include "core/os/time.h"
 #include "core/variant/callable.h"
 
+#include <array>
+#include <cmath>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////

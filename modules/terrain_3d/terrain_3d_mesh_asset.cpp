@@ -40,6 +40,8 @@
 #include "scene/resources/image_texture.h"
 #include "scene/resources/material.h"
 
+#include <cstdlib>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////
@@ -228,7 +230,7 @@ void Terrain3DMeshAsset::set_highlighted(const bool p_highlighted) {
 		mat.instantiate();
 		mat->set_cull_mode(BaseMaterial3D::CULL_DISABLED);
 		Color color;
-		real_t random_float = real_t(rand()) / real_t(RAND_MAX);
+		real_t random_float = real_t(std::rand()) / real_t(RAND_MAX);
 		color.set_hsv(random_float, 1.f, 1.f, 1.f);
 		mat->set_albedo(color);
 		_highlight_mat = mat;

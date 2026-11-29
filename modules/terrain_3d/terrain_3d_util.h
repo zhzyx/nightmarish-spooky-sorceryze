@@ -43,6 +43,10 @@
 #include "core/variant/variant_utility.h"
 #include "scene/main/node.h"
 
+#include <cmath>
+#include <limits>
+#include <type_traits>
+
 class Terrain3D;
 
 // This file holds stateless utility functions for both C++ and GDScript

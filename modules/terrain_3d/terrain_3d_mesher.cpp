@@ -39,6 +39,8 @@
 #include "scene/resources/3d/world_3d.h"
 #include "servers/rendering/rendering_server.h"
 
+#include <cmath>
+
 ///////////////////////////
 // Private Functions
 ///////////////////////////

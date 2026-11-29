@@ -39,6 +39,9 @@
 #include "generated_texture.h"
 #include "terrain_3d_region.h"
 
+#include <array>
+#include <cmath>
+
 class Terrain3D;
 
 class Terrain3DData : public Object {
