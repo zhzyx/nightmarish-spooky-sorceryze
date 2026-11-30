@@ -6,7 +6,7 @@
 	<description>
 		MultiMesh provides low-level mesh instancing. Drawing thousands of [MeshInstance3D] nodes can be slow, since each object is submitted to the GPU then drawn individually.
 		MultiMesh is much faster as it can draw thousands of instances with a single draw call, resulting in less API overhead.
-		As a drawback, if the instances are too far away from each other, performance may be reduced as every single instance will always render (they are spatially indexed as one, for the whole object).
+		The scene indexes the whole MultiMesh as one object. If its bounds are visible, the default rendering path submits all instances within [member visible_instance_count]. On desktop Forward+, [member ProjectSettings.rendering/renderer/forward_plus/multimesh_gpu_culling] can further cull eligible 3D instances by frustum, distance and, with a suitable depth prepass, occlusion.
 		Since instances may have any behavior, the AABB used for visibility must be provided by the user.
 		[b]Note:[/b] A MultiMesh is a single object, therefore the same maximum lights per object restriction applies. This means, that once the maximum lights are consumed by one or more instances, the rest of the MultiMesh instances will [b]not[/b] receive any lighting.
 		[b]Note:[/b] Blend Shapes will be ignored if used in a MultiMesh.

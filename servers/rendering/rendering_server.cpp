@@ -3798,6 +3798,14 @@ void RenderingServer::init() {
 	GLOBAL_DEF("rendering/shading/overrides/force_lambert_over_burley", false);
 	GLOBAL_DEF("rendering/shading/overrides/force_lambert_over_burley.mobile", true);
 
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/gpu_scene_batching", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/gpu_scene_culling", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/gpu_scene_resident_culling", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/gpu_scene_hzb", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/multimesh_gpu_lod", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/multimesh_batching", false);
+	GLOBAL_DEF_RST("rendering/renderer/forward_plus/multimesh_gpu_culling", false);
+	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/renderer/forward_plus/multimesh_instance_cull_distance", PROPERTY_HINT_RANGE, "0,10000,0.1,or_greater,suffix:m"), 0.0);
 	GLOBAL_DEF_RST("rendering/driver/depth_prepass/enable", true);
 	GLOBAL_DEF_RST("rendering/driver/depth_prepass/disable_for_vendors", "PowerVR,Mali,Adreno,Apple");
 

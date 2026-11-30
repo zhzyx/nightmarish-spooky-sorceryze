@@ -42,6 +42,8 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	//compile
 
 	code = p_code;
+	bGPUSceneSurface = false;
+	bUsesOriginalInstanceID = false;
 	ubo_size = 0;
 	uniforms.clear();
 	_clear_vertex_input_mask_cache();
@@ -134,6 +136,7 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 
 	actions.usage_flag_pointers["DISCARD"] = &uses_discard;
 	actions.usage_flag_pointers["TIME"] = &uses_time;
+	actions.usage_flag_pointers["INSTANCE_ID"] = &bUsesOriginalInstanceID;
 	actions.usage_flag_pointers["ROUGHNESS"] = &uses_roughness;
 	actions.usage_flag_pointers["NORMAL"] = &uses_normal;
 	actions.usage_flag_pointers["NORMAL_MAP"] = &uses_normal_map;
@@ -245,6 +248,10 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	}
 
 	uses_blend_alpha = blend_mode_uses_blend_alpha(BlendMode(blend_mode));
+	bGPUSceneSurface = !uses_alpha_pass() && !uses_alpha && !uses_alpha_clip && !uses_discard &&
+			!uses_vertex && !uses_position && !writes_modelview_or_projection && !uses_world_coordinates &&
+			!uses_z_clip_scale && !uses_point_size && !wireframe && !stencil_enabled &&
+			!gen_code.defines.has("#define SKIP_TRANSFORM_USED\n") && !gen_code.defines.has("#define DEPTH_USED\n");
 }
 
 bool SceneShaderForwardClustered::ShaderData::is_animated() const {
@@ -726,7 +733,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.renames["UV2"] = "uv2_interp";
 		actions.renames["COLOR"] = "color_interp";
 		actions.renames["POINT_SIZE"] = "point_size";
-		actions.renames["INSTANCE_ID"] = "INSTANCE_INDEX";
+		actions.renames["INSTANCE_ID"] = "MATERIAL_INSTANCE_ID";
 		actions.renames["VERTEX_ID"] = "VERTEX_INDEX";
 		actions.renames["Z_CLIP_SCALE"] = "z_clip_scale";
 
@@ -921,7 +928,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.default_filter = ShaderLanguage::FILTER_LINEAR_MIPMAP;
 		actions.default_repeat = ShaderLanguage::REPEAT_ENABLE;
 		actions.global_buffer_array_variable = "global_shader_uniforms.data";
-		actions.instance_uniform_index_variable = "instances.data[instance_index_interp].instance_uniforms_ofs";
+		actions.instance_uniform_index_variable = "INSTANCE_FIELD(instance_index_interp, instance_uniforms_ofs)";
 
 		actions.check_multiview_samplers = true;
 

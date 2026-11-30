@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "github-issue-2263-request",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "godot-forward-plus-gpu-scene-20261201",
+  "kind": "request",
+  "occurred_at": "2026-11-30T16:16:32Z",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2263",
+  "agent": {
+    "id": "codex-current-operator-host",
+    "version": "not-reported-by-host",
+    "definition_sha256": "c2318989bc39ce163bd89714251ff75fdff6c4a8bcbc52232f92b0df256834db",
+    "origin": "github-issue-readback"
+  },
+  "payload": {
+    "issue_number": 2263,
+    "title": "为 Godot Forward+ 接入 GPUScene、同视图 HZB 与 MultiMesh 实例绘制",
+    "issue_body_sha256": "70733b423b2ba73d81a0843b55d2ecdb25321be07eb3ec274011d8d3acbef78f",
+    "issue_author": "1401213887"
+  },
+  "evidence_refs": [],
+  "sha256": "a2c925fddb95ff91dcb838b4250a4658cb30e6e8fcfd2be2b38292c743dd8381"
+}

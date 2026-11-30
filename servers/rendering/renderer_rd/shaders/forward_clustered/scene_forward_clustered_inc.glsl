@@ -381,6 +381,18 @@ layout(set = 1, binding = 2, std430) buffer restrict readonly InstanceDataBuffer
 }
 instances;
 
+#ifdef ENABLE_RESIDENT_GPU_SCENE
+layout(set = 1, binding = 40, std430) restrict readonly buffer ResidentInstanceData {
+	InstanceData data[];
+}
+resident_instances;
+#endif
+#if defined(ENABLE_RESIDENT_GPU_SCENE) && !defined(MODE_RENDER_DEPTH)
+#define INSTANCE_FIELD(row, field) ((draw_call.uv_offset == 2u) ? resident_instances.data[row].field : instances.data[row].field)
+#else
+#define INSTANCE_FIELD(row, field) instances.data[row].field
+#endif
+
 #ifdef USE_RADIANCE_OCTMAP_ARRAY
 
 layout(set = 1, binding = 3) uniform texture2DArray radiance_octmap;
@@ -521,6 +533,20 @@ layout(set = 1, binding = 38, std430) buffer restrict MaterialFeedbackBuffer {
 	uint data[];
 }
 material_feedback;
+#endif
+
+#ifdef ENABLE_GPU_SCENE
+layout(set = 1, binding = 39, std430) restrict readonly buffer GPUSceneVisible {
+	uvec2 rows[];
+}
+gpu_scene_visible;
+#endif
+
+#ifdef ENABLE_MULTIMESH_LOD
+layout(set = 1, binding = 41, std430) restrict readonly buffer MultiMeshLODVisible {
+	uint ids[];
+}
+multimesh_lod_visible;
 #endif
 
 /* Set 2 Skeleton & Instancing (can change per item) */

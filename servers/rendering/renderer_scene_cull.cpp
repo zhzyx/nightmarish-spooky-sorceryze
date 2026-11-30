@@ -35,6 +35,7 @@
 #include "core/math/geometry_3d.h"
 #include "core/object/callable_mp.h"
 #include "core/object/worker_thread_pool.h"
+#include "core/os/os.h"
 #include "servers/rendering/rendering_light_culler.h"
 #include "servers/rendering/rendering_server.h"
 #include "servers/rendering/rendering_server_default.h"
@@ -44,9 +45,6 @@
 #endif
 
 //#define DEBUG_CULL_TIME
-#ifdef DEBUG_CULL_TIME
-#include "core/os/os.h"
-#endif
 
 /* HALTON SEQUENCE */
 
@@ -1203,6 +1201,9 @@ void RendererSceneCull::instance_set_ignore_culling(RID p_instance, bool p_enabl
 	Instance *instance = instance_owner.get_or_null(p_instance);
 	ERR_FAIL_NULL(instance);
 	instance->ignore_all_culling = p_enabled;
+	if (instance->scenario) {
+		instance->scenario->bResidentLayoutDirty = true;
+	}
 
 	if (instance->scenario && instance->array_index >= 0) {
 		InstanceData &idata = instance->scenario->instance_data[instance->array_index];
@@ -1893,6 +1894,7 @@ void RendererSceneCull::_update_instance(Instance *p_instance) const {
 			idata.flags |= InstanceData::FLAG_IGNORE_ALL_CULLING;
 		}
 
+		p_instance->scenario->bResidentLayoutDirty = true;
 		p_instance->scenario->instance_data.push_back(idata);
 		p_instance->scenario->instance_aabbs.push_back(InstanceBounds(p_instance->transformed_aabb));
 		_update_instance_visibility_dependencies(p_instance);
@@ -1903,6 +1905,9 @@ void RendererSceneCull::_update_instance(Instance *p_instance) const {
 			p_instance->scenario->indexers[Scenario::INDEXER_VOLUMES].update(p_instance->indexer_id, bvh_aabb);
 		}
 		p_instance->scenario->instance_aabbs[p_instance->array_index] = InstanceBounds(p_instance->transformed_aabb);
+		if (p_instance->prev_transformed_aabb != p_instance->transformed_aabb) {
+			p_instance->scenario->bResidentLayoutDirty = true;
+		}
 	}
 
 	if (p_instance->visibility_index != -1) {
@@ -1967,6 +1972,7 @@ void RendererSceneCull::_unpair_instance(Instance *p_instance) {
 	if (!p_instance->indexer_id.is_valid()) {
 		return; //nothing to do
 	}
+	p_instance->scenario->bResidentLayoutDirty = true;
 
 	while (p_instance->pairs.first()) {
 		InstancePair *pair = p_instance->pairs.first()->self();
@@ -2934,6 +2940,82 @@ void RendererSceneCull::_scene_cull_threaded(uint32_t p_thread, CullData *cull_d
 	_scene_cull(*cull_data, scene_cull_result_threads[p_thread], cull_from, cull_to);
 }
 
+bool RendererSceneCull::RebuildResidentCells(Scenario &stScenario) {
+	stScenario.mapResidentCells.clear();
+	constexpr real_t CELL_WIDTH = 16.0;
+	for (uint32_t nIndex = 0; nIndex < stScenario.instance_data.size(); ++nIndex) {
+		const InstanceData &stData = stScenario.instance_data[nIndex];
+		const Instance *pInstance = stData.instance;
+		const AABB &stBox = pInstance->transformed_aabb;
+		if (pInstance->base_type != RSE::INSTANCE_MESH || pInstance->ignore_all_culling ||
+				!stBox.is_finite() || !stBox.has_surface() || stBox.get_longest_axis_size() > CELL_WIDTH) {
+			return false;
+		}
+		const Vector3 vCenter = stBox.get_center();
+		const real_t fMagnitude = vCenter.abs()[vCenter.abs().max_axis_index()];
+		if (fMagnitude > 1000000.0) {
+			return false;
+		}
+		// Adding offscreen members can change the order of equal sort keys. Decline
+		// geometry with overlapping boxes so equal-depth fragments cannot change owner.
+		const AABB stPadded = stBox.grow(0.0001 + fMagnitude * 0.000002);
+		bool bOverlap = false;
+		const auto fnCheck = [pInstance, &stPadded, &bOverlap](void *pValue) {
+			const Instance *pOther = static_cast<const Instance *>(pValue);
+			bOverlap = pOther != pInstance && stPadded.intersects_inclusive(pOther->transformed_aabb);
+			return bOverlap;
+		};
+		stScenario.indexers[Scenario::INDEXER_GEOMETRY].aabb_query(stPadded, fnCheck);
+		if (bOverlap) {
+			return false;
+		}
+		const Vector3i vCell = Vector3i((vCenter / CELL_WIDTH).floor());
+		Scenario::ResidentCell &stCell = stScenario.mapResidentCells[vCell];
+		stCell.bounds = stCell.arrMembers.is_empty() ? stPadded : stCell.bounds.merge(stPadded);
+		stCell.arrMembers.push_back(nIndex);
+	}
+	return !stScenario.mapResidentCells.is_empty();
+}
+
+bool RendererSceneCull::CollectResidentCells(CullData &stCull, PagedArray<RenderGeometryInstance *> &out_arrGeometry) {
+	Scenario &stScenario = *stCull.scenario;
+	if (stScenario.bResidentLayoutDirty) {
+		stScenario.bResidentLayoutValid = RebuildResidentCells(stScenario);
+		stScenario.bResidentLayoutDirty = false;
+	}
+	if (!stScenario.bResidentLayoutValid) {
+		return false;
+	}
+	uint32_t nAcceptedCells = 0;
+	for (const KeyValue<Vector3i, Scenario::ResidentCell> &stEntry : stScenario.mapResidentCells) {
+		if (!InstanceBounds(stEntry.value.bounds).in_frustum(stCull.cull->frustum)) {
+			continue;
+		}
+		++nAcceptedCells;
+		for (uint32_t nIndex : stEntry.value.arrMembers) {
+			const InstanceData &stData = stScenario.instance_data[nIndex];
+			if (!(stData.layer_mask & stCull.visible_layers)) {
+				continue;
+			}
+			const Instance &stInstance = *stData.instance;
+			if (stData.visibility_index >= 0 || stInstance.visibility_parent || !stInstance.visibility_dependencies.is_empty() ||
+					stInstance.custom_aabb || stInstance.extra_margin != 0 || stInstance.lightmap ||
+					(stData.flags & (InstanceData::FLAG_REDRAW_IF_VISIBLE | InstanceData::FLAG_CAST_SHADOWS_ONLY | InstanceData::FLAG_USES_MESH_INSTANCE | InstanceData::FLAG_LIGHTMAP_CAPTURE | InstanceData::FLAG_GEOM_VOXEL_GI_DIRTY | InstanceData::FLAG_GEOM_PROJECTOR_SOFTSHADOW_DIRTY | InstanceData::FLAG_VISIBILITY_DEPENDENCY_NEEDS_CHECK)) ||
+					!scene_render->IsResidentGeometry(stData.instance_geometry)) {
+				out_arrGeometry.clear();
+				return false;
+			}
+			stData.instance_geometry->bAllowInstanceOcclusion = !stInstance.ignore_occlusion_culling;
+			out_arrGeometry.push_back(stData.instance_geometry);
+		}
+	}
+	static const bool bVerify = OS::get_singleton()->get_environment("GODOT_GPU_SCENE_VERIFY") == "1";
+	if (bVerify) {
+		print_line(vformat("GPUScene cells: tested=%d accepted=%d candidates=%d", stScenario.mapResidentCells.size(), nAcceptedCells, out_arrGeometry.size()));
+	}
+	return true;
+}
+
 void RendererSceneCull::_scene_cull(CullData &cull_data, InstanceCullResult &cull_result, uint64_t p_from, uint64_t p_to) {
 	uint64_t frame_number = RSG::rasterizer->get_frame_number();
 	float lightmap_probe_update_speed = RSG::light_storage->lightmap_get_probe_capture_update_speed() * RSG::rasterizer->get_frame_delta_time();
@@ -3277,6 +3359,9 @@ void RendererSceneCull::_scene_cull(CullData &cull_data, InstanceCullResult &cul
 					}
 
 					if (keep) {
+						idata.instance_geometry->bAllowSurfaceCulling = !idata.instance->custom_aabb &&
+								idata.instance->extra_margin == 0 && !idata.instance->ignore_all_culling;
+						idata.instance_geometry->bAllowInstanceOcclusion = !idata.instance->ignore_occlusion_culling;
 						cull_result.geometry_instances.push_back(idata.instance_geometry);
 					}
 				}
@@ -3466,6 +3551,7 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 
 	scene_cull_result.clear();
 
+	bool bResidentGeometry = false;
 	{
 		uint64_t cull_from = 0;
 		uint64_t cull_to = scenario->instance_data.size();
@@ -3486,7 +3572,13 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 		uint64_t time_from = OS::get_singleton()->get_ticks_usec();
 #endif
 
-		if (cull_to > thread_cull_threshold) {
+		bResidentGeometry = scene_render->IsResidentCullingEnabled() && p_reflection_probe.is_null() &&
+				p_camera_data->view_count == 1 && !p_camera_data->is_orthogonal && p_camera_data->taa_jitter == Vector2() &&
+				p_compositor.is_null() && !cull_data.occlusion_buffer && cull.shadow_count == 0 && cull.sdfgi.region_count == 0 &&
+				arrRuntimeVirtualTextures.is_empty() && mapGpuDrivenTerrains.is_empty() &&
+				scene_render->CanCollectResidentGeometry(p_render_buffers, p_environment) &&
+				CollectResidentCells(cull_data, scene_cull_result.geometry_instances);
+		if (!bResidentGeometry && cull_to > thread_cull_threshold) {
 			//multiple threads
 			for (InstanceCullResult &thread : scene_cull_result_threads) {
 				thread.clear();
@@ -3499,7 +3591,7 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 				scene_cull_result.append_from(thread);
 			}
 
-		} else {
+		} else if (!bResidentGeometry) {
 			//single threaded
 			_scene_cull(cull_data, scene_cull_result, cull_from, cull_to);
 		}
@@ -3754,6 +3846,12 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 	}
 
 	RENDER_TIMESTAMP("Render 3D Scene");
+	RendererSceneRender::CameraData stResidentCamera;
+	if (bResidentGeometry) {
+		stResidentCamera = *p_camera_data;
+		stResidentCamera.bResidentGeometry = true;
+		p_camera_data = &stResidentCamera;
+	}
 	scene_render->render_scene(p_render_buffers, p_camera_data, prev_camera_data, scene_cull_result.geometry_instances, scene_cull_result.light_instances, scene_cull_result.reflections, scene_cull_result.voxel_gi_instances, scene_cull_result.decals, scene_cull_result.lightmaps, scene_cull_result.fog_volumes, p_environment, camera_attributes, p_compositor, p_shadow_atlas, occluders_tex, p_reflection_probe.is_valid() ? RID() : scenario->reflection_atlas, p_reflection_probe, p_reflection_probe_pass, p_screen_mesh_lod_threshold, render_shadow_data, max_shadows_used, render_sdfgi_data, cull.sdfgi.region_count, p_window_output_max_value, &sdfgi_update_data, r_render_info);
 
 	if (p_reflection_probe.is_null() && p_viewport.is_valid() && !arrRuntimeVirtualTextures.is_empty()) {

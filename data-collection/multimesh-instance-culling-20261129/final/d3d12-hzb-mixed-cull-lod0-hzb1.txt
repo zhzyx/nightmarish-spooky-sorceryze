@@ -1,0 +1,105 @@
+Godot Engine v4.8.beta.custom_build.aab89dc65 (2026-11-25 02:54:00 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+
+MM_SETTINGS true false true 0.0
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=1 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=1 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=2 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=2 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=3 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=3 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=4 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=4 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=5 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=5 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=6 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=6 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=7 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=7 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=8 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=8 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=9 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=9 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=10 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=10 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=11 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=11 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=12 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=12 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=13 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=13 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=14 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=14 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=15 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=15 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=16 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=16 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=17 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=17 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=18 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=18 route=A phase=draw visible=6 prefix=0 active=1
+MM_DONE d3d12 NVIDIA GeForce RTX 2070 SUPER
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=19 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=19 route=A phase=draw visible=6 prefix=0 active=1
+MultiMesh GPU LOD counts=4
+MultiMesh GPU LOD counts=3
+MultiMesh culling phase=hzb counts=3
+GPUScene HZB: token=20 route=A phase=frustum visible=16 prefix=0 active=1
+GPUScene HZB: token=20 route=A phase=draw visible=6 prefix=0 active=1

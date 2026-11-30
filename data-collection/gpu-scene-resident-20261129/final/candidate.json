@@ -1,0 +1,15 @@
+{
+  "candidate": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.windows.editor.x86_64.exe",
+  "sha256": "187A91A054E4BAFAC4CC880152E45B6B9906B0586CB9D2F9D623104633E41828",
+  "last_write": "2026-11-29T16:58:56.8242306+08:00",
+  "commit": "aab89dc65247612104c8e2ee951410968a91b57a",
+  "gpu": {
+    "Name": "NVIDIA GeForce RTX 2070 SUPER",
+    "DriverVersion": "32.0.15.9159"
+  },
+  "verification": "256x256, perspective Forward+ fov=58, depth prepass and CPU occlusion disabled; 192x192 shared-world SubViewports",
+  "benchmark": "960x540, 10k single-surface nodes; 90 warmup plus 180 measured frames per process; off/batch/resident then resident/batch/off; diagnostic readback disabled during timing",
+  "timestamp": "2026-11-29T16:59:56.3294271+08:00",
+  "verified_after_sha256": "187A91A054E4BAFAC4CC880152E45B6B9906B0586CB9D2F9D623104633E41828",
+  "performance_evidence": "Two repetitions, three modes, per backend, 180 frames each. GPU reserved exclusively until completion. 500 block-bootstrap draws, 15-frame contiguous blocks."
+}
