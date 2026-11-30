@@ -39,10 +39,13 @@
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
 #include "servers/rendering/renderer_rd/effects/ss_effects.h"
 #include "servers/rendering/renderer_rd/effects/taa.h"
+#include "servers/rendering/renderer_rd/forward_clustered/GPUSceneRD.h"
 #include "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/forward_clustered/multimesh_batch.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/forward_clustered/multimesh_lod.glsl.gen.h"
 
 #ifdef METAL_ENABLED
 #include "servers/rendering/renderer_rd/effects/metal_fx.h"
@@ -106,6 +109,7 @@ public:
 
 	public:
 		uint64_t nHistoryGeneration = UINT64_MAX;
+		RendererRD::GPUSceneRD::HZBCache stHZBCache;
 		RendererRD::TemporalUpscaler stTemporalUpscaler;
 		ClusterBuilderRD *cluster_builder = nullptr;
 
@@ -182,7 +186,7 @@ private:
 
 	void _update_render_base_uniform_set();
 	RID _setup_sdfgi_render_pass_uniform_set(RID p_albedo_texture, RID p_emission_texture, RID p_emission_aniso_texture, RID p_geom_facing_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index);
-	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false);
+	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, RID ridVisible = RID(), RID ridResidentRows = RID(), RID ridMultiMeshLOD = RID());
 
 	struct BestFitNormal {
 		BestFitNormalShaderRD shader;
@@ -225,10 +229,73 @@ private:
 	struct GeometryInstanceSurfaceDataCache;
 	struct RenderElementInfo;
 
+	struct GPUSceneDraw {
+		uint32_t nCount = 0;
+		uint32_t nRemapBase = 0;
+		uint32_t nArgsOffset = 0;
+	};
+
+	struct MultiMeshLODDraw {
+		uint32_t nFirstCommand = 0;
+		uint32_t nFirstRow = 0;
+		uint32_t nInstances = 0;
+		uint32_t nLevels = 0;
+		uint32_t nFirstLOD = 0;
+		bool bIndexed = true;
+	};
+
+	struct MultiMeshBatchSource {
+		RID ridBuffer;
+		uint64_t nRevision;
+		uint32_t nCurrentOffset;
+		uint32_t nInstances;
+		bool operator!=(const MultiMeshBatchSource &stOther) const {
+			return ridBuffer != stOther.ridBuffer || nRevision != stOther.nRevision ||
+					nCurrentOffset != stOther.nCurrentOffset || nInstances != stOther.nInstances;
+		}
+	};
+	struct MultiMeshBatchDraw {
+		RID ridTransformsSet;
+		RID ridArguments;
+		uint32_t nOwners;
+		uint32_t nInstances;
+	};
+
+	struct MultiMeshDepthBatch {
+		MultiMeshBatchDraw stDraw;
+		Vector<MultiMeshBatchSource> arrSources;
+		LocalVector<uint32_t> arrFirstCommands;
+	};
+
+	struct MultiMeshLODView {
+		HashMap<const GeometryInstanceSurfaceDataCache *, MultiMeshLODDraw> mapDraws;
+		RID ridRows;
+		RID ridArguments;
+		// A color pass may consume exactly the visibility plan that its depth pass used.
+		mutable HashMap<const GeometryInstanceSurfaceDataCache *, MultiMeshDepthBatch> mapDepthBatches;
+		mutable LocalVector<RID> arrDepthBatchBuffers;
+		bool bHasHZBCandidates = false;
+		bool HasSameDraws(const MultiMeshLODView &stOther) const;
+		~MultiMeshLODView();
+	};
+
+	struct MultiMeshBatchView {
+		HashMap<uint32_t, MultiMeshBatchDraw> mapDraws;
+		LocalVector<RID> arrBuffers;
+		~MultiMeshBatchView();
+	};
+
 	struct RenderListParameters {
+		const MultiMeshBatchView *pMultiMeshBatches = nullptr;
 		GeometryInstanceSurfaceDataCache **elements = nullptr;
 		RenderElementInfo *element_info = nullptr;
 		int element_count = 0;
+		const GPUSceneDraw *pGPUSceneDraws = nullptr;
+		bool bUseResidentRows = false;
+		RID ridGPUSceneArgs;
+		const MultiMeshLODView *pMultiMeshLOD = nullptr;
+		int *pLODRenderInfo = nullptr;
+		uint32_t nGPUSceneDrawsSubmitted = 0;
 		bool reverse_cull = false;
 		PassMode pass_mode = PASS_MODE_COLOR;
 		uint32_t color_pass_flags = 0;
@@ -427,6 +494,7 @@ private:
 
 		MultiUmaBuffer<1u> instance_buffer[RENDER_LIST_MAX] = { MultiUmaBuffer<1u>("RENDER_LIST_OPAQUE"), MultiUmaBuffer<1u>("RENDER_LIST_MOTION"), MultiUmaBuffer<1u>("RENDER_LIST_ALPHA"), MultiUmaBuffer<1u>("RENDER_LIST_SECONDARY") };
 		InstanceData *curr_gpu_ptr[RENDER_LIST_MAX] = {};
+		LocalVector<InstanceData> arrResidentDrawRows;
 
 		LightmapCaptureData *lightmap_captures = nullptr;
 		uint32_t max_lightmap_captures;
@@ -443,6 +511,9 @@ private:
 		bool used_opaque_stencil = false;
 
 		struct ShadowPass {
+			Vector3 vLODCamera;
+			bool bLODOrthogonal = false;
+			int *pLODRenderInfo = nullptr;
 			Projection projTerrainVp;
 			LocalVector<uint64_t> arrTerrainBuffers;
 			bool bTerrainPancake = false;
@@ -491,6 +562,68 @@ private:
 		uint32_t repeat;
 	};
 
+	bool bGPUSceneBatching = false;
+	bool bResidentCulling = false;
+	uint32_t nResidentSlots = 0;
+	LocalVector<uint32_t> arrFreeResidentSlots;
+	virtual bool IsResidentCullingEnabled() const override { return bResidentCulling; }
+	virtual bool CanCollectResidentGeometry(const Ref<RenderSceneBuffers> &refBuffers, RID ridEnvironment) override;
+	virtual bool IsResidentGeometry(RenderGeometryInstance *pInstance) const override;
+	bool PublishResidentBounds(uint32_t &out_nDirty);
+	bool bGPUSceneCulling = false;
+	bool bGPUSceneCPUReference = false;
+	bool bGPUSceneHZB = false;
+	struct MultiMeshBatchCache {
+		Vector<MultiMeshBatchSource> arrSources;
+		RID ridAtlas;
+		RID ridDirectSet;
+		uint32_t nHeaderBytes = 0;
+	};
+	// 64 slots of up to 256 KiB bound retained GPU memory to 16 MiB.
+	MultiMeshBatchCache arrMultiMeshBatchCache[64];
+	bool bMultiMeshBatching = false;
+	MultimeshBatchShaderRD stMultiMeshBatchShader;
+	RID ridMultiMeshBatchVersion;
+	RID ridMultiMeshBatchPipeline;
+	void PrepareMultiMeshBatches(const RenderListParameters &stParams, MultiMeshBatchView &out_stView);
+	void BuildMultiMeshBatch(const RenderListParameters &stParams, uint32_t nStart, uint32_t nOwners, uint32_t &out_nBudget, MultiMeshBatchView &out_stView);
+	bool bMultiMeshLOD = false;
+	bool bMultiMeshCulling = false;
+	float fMultiMeshCullDistance = 0.0f;
+	MultimeshLodShaderRD stMultiMeshLODShader;
+	RID ridMultiMeshLODVersion;
+	RID arrMultiMeshLODPipelines[3];
+	void PrepareMultiMeshLOD(Span<GeometryInstanceSurfaceDataCache *> arrSurfaces, const Vector3 &vCamera, bool bOrthogonal,
+			float fMultiplier, float fThreshold, MultiMeshLODView &out_stPlan, const RenderSceneDataRD *pCullView = nullptr,
+			const RenderElementInfo *pElementInfo = nullptr, const RendererRD::GPUSceneRD::HZBView *pHZB = nullptr);
+	void VerifyMultiMeshColor(const MultiMeshLODView *pPlan, bool bHZB);
+	bool bHZBSplitOnly = false;
+	uint64_t nHZBInvocation = 0;
+	bool bVerifyGPUScene = false;
+	RendererRD::GPUSceneRD stGPUScene;
+	static bool CanBatchGPUSceneSurface(const GeometryInstanceSurfaceDataCache &stSurface);
+	static bool HaveSameGPUSceneBindings(const GeometryInstanceSurfaceDataCache &stLeft, const RenderElementInfo &stLeftInfo,
+			const GeometryInstanceSurfaceDataCache &stRight, const RenderElementInfo &stRightInfo);
+	bool PrepareGPUScene(const RenderListParameters &stParams, const RenderDataRD &stView,
+			LocalVector<GPUSceneDraw> &out_arrDraws, RendererRD::GPUSceneRD::View &out_stResources, uint32_t &out_nRuns, bool bResident = false,
+			const RendererRD::GPUSceneRD::HZBView *pHZB = nullptr);
+	struct HZBColorPass {
+		RID ridFramebuffer;
+		RID ridRadiance;
+		uint32_t nUniformBuffer = 0;
+		BitField<RD::DrawFlags> eInitialFlags;
+		bool bPrepass = false;
+		bool bRefineMultiMesh = false;
+		RID ridBaseRemap;
+	};
+	static bool HasCertifiedHZBBounds(const GeometryInstanceSurfaceDataCache &stSurface, const AABB &stLocal);
+	bool DrawHZBColor(const HZBColorPass &stPass, const Vector<Color> &arrClear, const RenderDataRD &stView,
+			const RendererRD::MaterialStorage::Samplers &stSamplers, RenderListParameters &stParams, const LocalVector<GPUSceneDraw> &arrBaseDraws);
+	static void ReportResidentScene(const PackedByteArray &arrArguments, uint32_t nCandidates, uint32_t nDirty, uint64_t nDrawBytes);
+	static void ReportGPUScene(const PackedByteArray &arrArguments, uint32_t nRuns, uint32_t nCandidates, uint32_t nDraws);
+	bool HasActiveRawTerrain() const;
+	static bool ColorDrawIncludes(const GeometryInstanceSurfaceDataCache &stSurface, uint32_t nColorFlags);
+
 	static_assert(std::is_trivially_destructible_v<RenderElementInfo>);
 	static_assert(std::is_trivially_constructible_v<RenderElementInfo>);
 
@@ -505,7 +638,7 @@ private:
 	void RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams);
 #pragma endregion
 
-	void _fill_instance_data(RenderListType p_render_list, int *p_render_info = nullptr, uint32_t p_offset = 0, int32_t p_max_elements = -1, bool p_update_buffer = true);
+	bool _fill_instance_data(RenderListType p_render_list, int *p_render_info = nullptr, uint32_t p_offset = 0, int32_t p_max_elements = -1, bool p_update_buffer = true, bool bResident = false);
 	void _fill_render_list(RenderListType p_render_list, const RenderDataRD *p_render_data, PassMode p_pass_mode, bool p_using_sdfgi = false, bool p_using_opaque_gi = false, bool p_using_motion_pass = false, bool p_append = false);
 
 	HashMap<Size2i, RID> sdfgi_framebuffer_size_cache;
@@ -533,6 +666,7 @@ private:
 			FLAG_USES_PARTICLE_TRAILS = 65536,
 			FLAG_USES_MOTION_VECTOR = 131072,
 			FLAG_USES_STENCIL = 262144,
+			FLAG_MATERIAL_CHAIN = 524288,
 		};
 
 		union {
@@ -589,6 +723,9 @@ private:
 
 	class GeometryInstanceForwardClustered : public RenderGeometryInstanceBase {
 	public:
+		uint32_t nResidentSlot = UINT32_MAX;
+		AABB stPublishedBounds;
+		bool bPublishedBounds = false;
 		// lightmap
 		RID lightmap_instance;
 		Rect2 lightmap_uv_scale;
@@ -693,7 +830,7 @@ private:
 
 	void _update_global_pipeline_data_requirements_from_project();
 	void _update_global_pipeline_data_requirements_from_light_storage();
-	void _geometry_instance_add_surface_with_material(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, uint32_t p_material_id, uint32_t p_shader_id, RID p_mesh);
+	void _geometry_instance_add_surface_with_material(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, uint32_t p_material_id, uint32_t p_shader_id, RID p_mesh, bool bMaterialChain);
 	void _geometry_instance_add_surface_with_material_chain(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, RID p_mat_src, RID p_mesh);
 	void _geometry_instance_add_surface(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, RID p_material, RID p_mesh);
 	void _geometry_instance_update(RenderGeometryInstance *p_geometry_instance);

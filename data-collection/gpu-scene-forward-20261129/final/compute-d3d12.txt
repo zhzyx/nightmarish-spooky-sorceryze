@@ -1,0 +1,4 @@
+Godot Engine v4.8.beta.custom_build.aab89dc65 (2026-11-25 02:54:00 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+
+GPU_SCENE_COMPUTE_PASS driver=d3d12 device=NVIDIA GeForce RTX 2070 SUPER candidates=208 survivors=[0, 3, 0, 46, 17, 1] remap_words=422 args_words=40

@@ -43,3 +43,14 @@
 - 编辑器 UI 语义操作进入 `../editor-control/README.md`。
 - 编译、链接和构建产物证据进入 `../build/README.md`。
 - 只有跨宿主的核心公共契约、生命周期和迁移规则保留在本模块。
+
+## Godot Forward+ GPUScene
+
+需求是降低共享网格的提交开销，并在 GPU 上选择可见实例及 MultiMesh LOD。项目按能力独立启用，场景中的节点、资源和局部实例编号仍保留原有语义。
+
+- 普通 MeshInstance3D 从 CPU 粗筛的渲染列表构造同状态批次。常驻路径按空间格提供候选与持久实例行，兼容性检查失败时回到当前视图的标准列表。
+- HZB 使用同一视图已经产生的深度。普通路径可消费深度预通道，常驻路径可消费先提交的不透明批次。每次视图生成的结果绑定对应的间接命令，遇到不安全的范围、材质或视图条件时保留候选。
+- MultiMesh 保持资源的变换、颜色和自定义数据布局。逐实例可见性先于 LOD 分组，合批在当前通道选定可见列表后汇总同网格表面、同材质状态的绘制。同一节点的 shader 参数和 INSTANCE_ID 通过原始行或局部编号读取。
+- 验证在真实渲染后端对照关闭开关的画面，并分别核对 GPU 命令、幸存实例数和性能。复杂场景与合成场景的计时各自记录。
+
+[GPUScene 设计](../../design-docs/godot-rd-gpu-scene-20261129.md) · [同视图 HZB](../../design-docs/godot-gpu-scene-hzb-20261129.md) · [MultiMesh 逐实例剔除](../../design-docs/godot-multimesh-instance-culling-20261129.md) · [跨 MultiMesh 合批](../../data-collection/multimesh-batching-20261129/README.md)

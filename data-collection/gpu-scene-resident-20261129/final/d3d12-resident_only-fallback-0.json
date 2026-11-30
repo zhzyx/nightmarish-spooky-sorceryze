@@ -1,0 +1,14 @@
+{
+  "driver": "d3d12",
+  "fixture": "fallback",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "method": "forward_plus",
+  "probes": [
+    "ffff00",
+    "0000ff",
+    "ffffff"
+  ],
+  "started_utc": "2026-11-29T09:00:30.738918+00:00",
+  "finished_utc": "2026-11-29T09:00:32.253902+00:00",
+  "png_sha256": "083ab5f7db8ffb0fb37d95e49b2837cf5e101e40ad164f1272979067fa712035"
+}

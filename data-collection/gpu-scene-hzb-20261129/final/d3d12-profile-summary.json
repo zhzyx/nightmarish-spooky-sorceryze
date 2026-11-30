@@ -1,0 +1,40 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.windows.editor.x86_64.exe",
+  "sha256": "f6bbee5cb5727a880616b3148f8a0df79bb08cb705504c1a822fc9fc31b7817c",
+  "driver": "d3d12",
+  "results": {
+    "a_frustum": {
+      "Render Opaque Pass": 0.006144
+    },
+    "a_hzb": {
+      "GPUScene HZB Build": 0.057088,
+      "GPUScene HZB Color": 0.050944,
+      "GPUScene HZB Cull": 0.022656,
+      "Render Opaque Pass": 0.006144
+    },
+    "b_frustum": {
+      "Render Opaque Pass": 0.006144
+    },
+    "b_split": {
+      "GPUScene HZB Build": 0.004096,
+      "GPUScene HZB Color": 0.024576,
+      "GPUScene HZB Prefix": 0.040704,
+      "Render Opaque Pass": 0.006144
+    },
+    "b_hzb": {
+      "GPUScene HZB Build": 0.05632,
+      "GPUScene HZB Color": 0.023296,
+      "GPUScene HZB Cull": 0.028672,
+      "GPUScene HZB Prefix": 0.04096,
+      "Render Opaque Pass": 0.006144
+    }
+  },
+  "cargo_triangles_per_mesh": 12,
+  "protocol": {
+    "resolution": [
+      960,
+      540
+    ],
+    "statistic": "median milliseconds between named RD timestamp and following timestamp"
+  }
+}
