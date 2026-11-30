@@ -1,0 +1,432 @@
+{
+  "candidate_sha256": "01ACF9DDCFFECD39F527FBAF38D0D16C5B09A1A5840AF07FDAA9823B6A4D88AE",
+  "renderdoc": "1.44 (050034a0faa37d606ce1b8cf677dba4bc36984ea)",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "fixture": "256x256 Forward+ verify_gpu_scene.gd with batching and GPU culling enabled",
+  "captures": [
+    {
+      "driver": "vulkan",
+      "api": "GraphicsAPI.Vulkan",
+      "local_capture": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\gpu-scene-renderdoc-20261129\\vulkan_frame366.rdc",
+      "capture_sha256": "CAD7911D1D18A4C2DDEA098441EA8A5E468660A7D0530ECE72DF321F634DFA48",
+      "captured_with_diagnostic_readback": true,
+      "frame_report": {
+        "colors": {
+          "-2.0,0.0": "00aa00",
+          "-2.0,2.0": "ff0000",
+          "-3.0,-2.0": "ffff00",
+          "-4.0,0.0": "00d300",
+          "0.0,-2.0": "0000ff",
+          "2.0,0.0": "00f300",
+          "2.0,2.0": "ff0000",
+          "3.0,-2.0": "0000ff",
+          "4.0,0.0": "00d300"
+        },
+        "draws": 4,
+        "driver": "vulkan",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "method": "forward_plus",
+        "primitives": 132
+      },
+      "dispatch": {
+        "event": 29,
+        "name": "vkCmdDispatch()",
+        "groups": [
+          4,
+          1,
+          1
+        ]
+      },
+      "indirect_draws": [
+        {
+          "event": 71,
+          "name": "vkCmdDrawIndexedIndirect(1) => <36, 2>",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 77,
+          "name": "vkCmdDrawIndexedIndirect(1) => <36, 2>",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 82,
+          "name": "vkCmdDrawIndexedIndirect(1) => <36, 2>",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 88,
+          "name": "vkCmdDrawIndexedIndirect(1) => <36, 3>",
+          "numIndices": 36,
+          "numInstances": 3,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        }
+      ],
+      "args": {
+        "resource": "ResourceId::7432",
+        "name": "Buffer 7432",
+        "usage": [
+          {
+            "event": 17,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 29,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 30,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 31,
+            "usage": "ResourceUsage.CopySrc"
+          },
+          {
+            "event": 59,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 71,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 77,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 82,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 88,
+            "usage": "ResourceUsage.Indirect"
+          }
+        ],
+        "dwords": [
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "remap": {
+        "resource": "ResourceId::7430",
+        "name": "Buffer 7430",
+        "usage": [
+          {
+            "event": 17,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 29,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 59,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 71,
+            "usage": "ResourceUsage.VS_RWResource"
+          },
+          {
+            "event": 71,
+            "usage": "ResourceUsage.PS_RWResource"
+          },
+          {
+            "event": 77,
+            "usage": "ResourceUsage.VS_RWResource"
+          },
+          {
+            "event": 77,
+            "usage": "ResourceUsage.PS_RWResource"
+          },
+          {
+            "event": 82,
+            "usage": "ResourceUsage.VS_RWResource"
+          },
+          {
+            "event": 82,
+            "usage": "ResourceUsage.PS_RWResource"
+          },
+          {
+            "event": 88,
+            "usage": "ResourceUsage.VS_RWResource"
+          },
+          {
+            "event": 88,
+            "usage": "ResourceUsage.PS_RWResource"
+          }
+        ],
+        "dwords": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          0,
+          0,
+          6,
+          1,
+          7,
+          2,
+          0,
+          0,
+          8,
+          0,
+          9,
+          1,
+          10,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "driver": "d3d12",
+      "api": "GraphicsAPI.D3D12",
+      "local_capture": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\gpu-scene-renderdoc-20261129\\d3d12-confirm_frame388.rdc",
+      "capture_sha256": "0DDFE3846AE5A20AAF6DEA42B696D8E6D1BC210D1BBBA05C23CA0CEAD7B718B0",
+      "captured_with_diagnostic_readback": false,
+      "frame_report": {
+        "colors": {
+          "-2.0,0.0": "00aa00",
+          "-2.0,2.0": "ff0000",
+          "-3.0,-2.0": "ffff00",
+          "-4.0,0.0": "00d300",
+          "0.0,-2.0": "0000ff",
+          "2.0,0.0": "00f300",
+          "2.0,2.0": "ff0000",
+          "3.0,-2.0": "0000ff",
+          "4.0,0.0": "00d300"
+        },
+        "draws": 4,
+        "driver": "d3d12",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "method": "forward_plus",
+        "primitives": 132
+      },
+      "dispatch": {
+        "event": 90,
+        "name": "ID3D12GraphicsCommandList::Dispatch()",
+        "groups": [
+          4,
+          1,
+          1
+        ]
+      },
+      "indirect_draws": [
+        {
+          "event": 147,
+          "name": "[0] arg0: IndirectDrawIndexed(<36, 2>)",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 154,
+          "name": "[0] arg0: IndirectDrawIndexed(<36, 2>)",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 160,
+          "name": "[0] arg0: IndirectDrawIndexed(<36, 2>)",
+          "numIndices": 36,
+          "numInstances": 2,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 167,
+          "name": "[0] arg0: IndirectDrawIndexed(<36, 3>)",
+          "numIndices": 36,
+          "numInstances": 3,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        }
+      ],
+      "args": {
+        "resource": "ResourceId::4287",
+        "name": "Buffer 4287",
+        "usage": [
+          {
+            "event": 88,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 90,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 145,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 145,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 146,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 153,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 159,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 166,
+            "usage": "ResourceUsage.Indirect"
+          }
+        ],
+        "dwords": [
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          2,
+          0,
+          0,
+          0,
+          36,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "remap": {
+        "resource": "ResourceId::4286",
+        "name": "Buffer 4286",
+        "usage": [
+          {
+            "event": 88,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 90,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 137,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 137,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 147,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 147,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 154,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 154,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 160,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 160,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 167,
+            "usage": "ResourceUsage.All_Resource"
+          },
+          {
+            "event": 167,
+            "usage": "ResourceUsage.All_Resource"
+          }
+        ],
+        "dwords": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          1,
+          1,
+          6,
+          1,
+          7,
+          2,
+          1075104973,
+          1075104973,
+          8,
+          0,
+          9,
+          1,
+          10,
+          0,
+          3238133760,
+          3218499174
+        ]
+      }
+    }
+  ]
+}

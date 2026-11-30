@@ -3330,6 +3330,30 @@
 		<member name="rendering/reflections/specular_occlusion/enabled" type="bool" setter="" getter="" default="true">
 			If [code]true[/code], reduces reflections based on ambient light.
 		</member>
+		<member name="rendering/renderer/forward_plus/gpu_scene_batching" type="bool" setter="" getter="" default="false">
+			Allows the desktop Forward+ opaque pass to combine adjacent compatible indexed mesh draws across depth layers. Per-instance shader data and the original material [code]INSTANCE_ID[/code] are preserved. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/gpu_scene_culling" type="bool" setter="" getter="" default="false">
+			Enables GPU frustum culling of rigid mesh surfaces in the desktop Forward+ opaque pass. The CPU first selects visible objects. Supported batches draw the surviving surfaces using indexed indirect commands. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/gpu_scene_hzb" type="bool" setter="" getter="" default="false">
+			Enables current-view hierarchical depth occlusion for eligible desktop Forward+ GPUScene draws. With GPUScene frustum culling it uses an existing single-sample depth prepass. With resident culling it can use depth from an earlier opaque batch in the same view. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/gpu_scene_resident_culling" type="bool" setter="" getter="" default="false">
+			Enables resident GPU instance data and per-instance frustum culling for eligible desktop Forward+ views. Spatial cells provide ordinary mesh candidates, and the GPU selects visible instances for indexed indirect draws. The first path supports single-view perspective color rendering of disjoint, rigid, single-surface opaque meshes without mesh LOD, depth prepass, temporal rendering, or occlusion culling. Unsupported views use the standard renderer. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/multimesh_batching" type="bool" setter="" getter="" default="false">
+			Enables automatic batching of adjacent, compatible 3D [MultiMesh] surfaces in Forward+ on Vulkan and Direct3D 12. Each node keeps its own transform, instance shader parameters and local instance IDs. If GPU instance culling or GPU LOD is enabled, batching uses the selected instances for each level. Applies to eligible opaque, depth and shadow draws. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/multimesh_gpu_culling" type="bool" setter="" getter="" default="false">
+			Enables per-instance frustum and optional distance culling for eligible opaque 3D MultiMeshes on desktop Forward+. Works with meshes with and without LODs. Enabling [member rendering/renderer/forward_plus/gpu_scene_hzb] additionally allows the main color pass to reject occluded instances using the current view's depth prepass. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/multimesh_gpu_lod" type="bool" setter="" getter="" default="false">
+			Enables per-instance mesh LOD for eligible opaque 3D MultiMeshes in desktop Forward+. The GPU selects the mesh surface LOD for each instance and generates indexed indirect draws for the main view. Requires a restart.
+		</member>
+		<member name="rendering/renderer/forward_plus/multimesh_instance_cull_distance" type="float" setter="" getter="" default="0.0">
+			With [member rendering/renderer/forward_plus/multimesh_gpu_culling] enabled, a positive value limits the distance from the main view camera to the nearest point of each eligible MultiMesh instance's world-space bounds. Applies project-wide in world units. A value of [code]0.0[/code] allows any distance. Shadows retain their own visibility range. Requires a restart.
+		</member>
 		<member name="rendering/renderer/forward_plus/opaque_shading" type="int" setter="" getter="" default="0">
 			Selects how Forward+ shades opaque surfaces. [code]0[/code] uses forward shading. [code]1[/code] requests deferred shading for single-sample, single-view scenes with supported opaque materials, including GPU terrain. Directional, omni, and spot lights can cast shadow maps. Directional lights can also use screen-space contact shadows. The renderer uses forward shading for views that require unsupported features. Transparent surfaces use forward shading in both modes.
 		</member>

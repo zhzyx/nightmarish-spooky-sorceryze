@@ -348,6 +348,14 @@ public:
 
 		DynamicBVH indexers[INDEXER_MAX];
 
+		struct ResidentCell {
+			AABB bounds;
+			LocalVector<uint32_t> arrMembers;
+		};
+		HashMap<Vector3i, ResidentCell> mapResidentCells;
+		bool bResidentLayoutDirty = true;
+		bool bResidentLayoutValid = false;
+
 		RID self;
 
 		List<Instance *> directional_lights;
@@ -1163,6 +1171,8 @@ public:
 
 	void _scene_cull_threaded(uint32_t p_thread, CullData *cull_data);
 	void _scene_cull(CullData &cull_data, InstanceCullResult &cull_result, uint64_t p_from, uint64_t p_to);
+	static bool RebuildResidentCells(Scenario &stScenario);
+	bool CollectResidentCells(CullData &stCull, PagedArray<RenderGeometryInstance *> &out_arrGeometry);
 	static void _scene_particles_set_view_axis(RID p_particles, const Vector3 &p_axis, const Vector3 &p_up_axis);
 	_FORCE_INLINE_ bool _visibility_parent_check(const CullData &p_cull_data, const InstanceData &p_instance_data);
 

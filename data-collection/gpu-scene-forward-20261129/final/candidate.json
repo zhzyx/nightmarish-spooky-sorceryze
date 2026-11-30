@@ -1,0 +1,26 @@
+{
+  "candidate": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.windows.editor.x86_64.exe",
+  "sha256": "01ACF9DDCFFECD39F527FBAF38D0D16C5B09A1A5840AF07FDAA9823B6A4D88AE",
+  "last_write": "2026-11-29T16:02:55.7567699+08:00",
+  "revision": "aab89dc65247612104c8e2ee951410968a91b57a",
+  "os": "Microsoft Windows NT 10.0.19045.0",
+  "timestamp": "2026-11-29T16:03:21.6155727+08:00",
+  "gpu": {
+    "Name": "NVIDIA GeForce RTX 2070 SUPER",
+    "DriverVersion": "32.0.15.9159"
+  },
+  "verification": "256x256, Forward+, 30 warmup frames; image and diagnostic readback",
+  "benchmark": "960x540; 10000 MeshInstance3D; VSync disabled; 90 warmup, 180 sampled frames; untimed route audit in separate process",
+  "verified_after_sha256": "01ACF9DDCFFECD39F527FBAF38D0D16C5B09A1A5840AF07FDAA9823B6A4D88AE",
+  "benchmark_repetitions_per_mode": 2,
+  "benchmark_mode_order": "off, CPU reference, GPU; GPU, CPU reference, off",
+  "confidence_interval": "500 bootstrap draws of contiguous 15-frame blocks; conditional on this device and these runs",
+  "timing_isolation": {
+    "timezone": "Asia/Shanghai",
+    "vulkan_all_start": "2026-11-29T16:08:18.1369390+08:00",
+    "vulkan_all_end": "2026-11-29T16:08:40.2780590+08:00",
+    "replaced_reason": "The earlier Vulkan all-visible run overlapped an independent compute test. All six timed captures and both route audits were replaced after RenderDoc exited.",
+    "vulkan_partial_window": "16:04:53.518-16:05:17.860",
+    "d3d12_window": "16:05:21.571-16:05:54.649"
+  }
+}

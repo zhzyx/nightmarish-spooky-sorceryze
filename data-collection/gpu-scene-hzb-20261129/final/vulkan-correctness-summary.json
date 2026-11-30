@@ -1,0 +1,62 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.windows.editor.x86_64.exe",
+  "sha256": "f6bbee5cb5727a880616b3148f8a0df79bb08cb705504c1a822fc9fc31b7817c",
+  "driver": "vulkan",
+  "results": {
+    "a_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "a_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_split-color": {
+      "tokens": 45,
+      "active_tokens": 0,
+      "max_rejected": 0
+    },
+    "b_split-depth": {
+      "tokens": 45,
+      "active_tokens": 0,
+      "max_rejected": 0
+    },
+    "b_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    }
+  },
+  "protocol": {
+    "stages": [
+      "closed",
+      "opened",
+      "removed",
+      "replaced",
+      "closed_again",
+      "camera_cut",
+      "two_east",
+      "two_west",
+      "two_east_open",
+      "two_west_resized"
+    ],
+    "modes": [
+      "a_legacy",
+      "a_frustum",
+      "a_hzb",
+      "b_legacy",
+      "b_frustum",
+      "b_split",
+      "b_hzb"
+    ],
+    "comparisons": "same-driver route baseline RGB pixels and visible-fragment FRAGCOORD.z witness"
+  },
+  "cargo_triangles_per_mesh": 12
+}

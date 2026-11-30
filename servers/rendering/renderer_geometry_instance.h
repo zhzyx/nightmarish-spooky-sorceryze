@@ -39,6 +39,10 @@
 // API definition for our RenderGeometryInstance class so we can expose this through GDExtension in the near future
 class RenderGeometryInstance {
 public:
+	// Set by the scene culler when publishing geometry to a camera view.
+	bool bAllowSurfaceCulling = false;
+	bool bAllowInstanceOcclusion = false;
+
 	virtual ~RenderGeometryInstance() {}
 
 	virtual void _mark_dirty() = 0;

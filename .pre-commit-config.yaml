@@ -35,6 +35,7 @@ repos:
               (editor/scene/3d/gizmos|scene/3d|scene/resources)/RuntimeVirtualTexture[^/]*|
               modules/terrain_3d/(editor/)?Terrain3D[^/]*|
               servers/rendering/(renderer_rd/)?(RuntimeVirtualTexture|StreamingVirtualTexture|TerrainGPU|TerrainHeight)[^/]*|
+              servers/rendering/renderer_rd/forward_clustered/(GPUScene(RD|HZBForward)|MultiMesh(Batch|LOD))|
               tests/servers/rendering/Test(RuntimeVirtualTexture|StreamingVirtualTexture)[^/]*
             )\.(cpp|h)
           )$
