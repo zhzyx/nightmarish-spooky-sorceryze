@@ -10,6 +10,7 @@
 [ext_resource type="Shader" path="res://world/evening_sky.gdshader" id="6"]
 [ext_resource type="PackedScene" path="res://world/meadow/meadow.scn" id="7"]
 [ext_resource type="PackedScene" path="res://world/springhouse/Springhouse.gltf" id="8"]
+[ext_resource type="Script" path="res://world/castle/windcrown.gd" id="9"]
 
 [sub_resource type="ShaderMaterial" id="skyMat"]
 shader = ExtResource("6")
@@ -117,6 +118,9 @@ visible = false
 mesh = null
 
 [node name="Springhouse" parent="Landmarks/废弃泉亭" instance=ExtResource("8")]
+
+[node name="Windcrown" type="Node3D" parent="Landmarks/风冠残堡"]
+script = ExtResource("9")
 
 [node name="WindMeadow" parent="." instance=ExtResource("7")]
 
