@@ -1,4 +1,5 @@
 """Measure disocclusion and stationary-region flicker in matched March history clips."""
+
 import argparse
 import json
 from pathlib import Path
@@ -49,13 +50,21 @@ def summarize(clear_root, covered_root, repeat_root, driver):
         residuals = np.max(np.abs(covered[mode][1:] - clear[mode][1:]), axis=3)
         vector = [p95(frame[mask]) for frame in residuals]
         change = np.diff(clear[mode] @ weights, axis=0)[:, stable]
-        values[mode] = {"post_reveal_p95_codes": vector, "first_settled_frame": first_settled(vector, threshold),
-                        "clear_luma_frame_difference_rms_codes": float(np.sqrt(np.mean(change ** 2)))}
+        values[mode] = {
+            "post_reveal_p95_codes": vector,
+            "first_settled_frame": first_settled(vector, threshold),
+            "clear_luma_frame_difference_rms_codes": float(np.sqrt(np.mean(change**2))),
+        }
     extra = (covered["deferred"] - clear["deferred"]) - (covered["forward"] - clear["forward"])
-    return {"reveal_frames": len(repeat) - 1, "affected_pixels": int(mask.sum()), "stationary_pixels": int(stable.sum()),
-            "forward_repeat_p95_codes": noise, "threshold_codes": threshold,
-            "excess_disocclusion_p95_codes": [p95(np.max(np.abs(f), axis=2)[mask]) for f in extra[1:]],
-            "modes": values}
+    return {
+        "reveal_frames": len(repeat) - 1,
+        "affected_pixels": int(mask.sum()),
+        "stationary_pixels": int(stable.sum()),
+        "forward_repeat_p95_codes": noise,
+        "threshold_codes": threshold,
+        "excess_disocclusion_p95_codes": [p95(np.max(np.abs(f), axis=2)[mask]) for f in extra[1:]],
+        "modes": values,
+    }
 
 
 def main():
@@ -63,13 +72,16 @@ def main():
     for name in ("clear", "occluded", "forward_repeat", "output"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
-    settings = [json.loads((path / "summary.json").read_text(encoding="utf-8"))
-                for path in (args.clear, args.occluded, args.forward_repeat)]
+    settings = [
+        json.loads((path / "summary.json").read_text(encoding="utf-8"))
+        for path in (args.clear, args.occluded, args.forward_repeat)
+    ]
     for key in ("binary_sha256", "project_sha256", "scene_sha256", "profile", "warmup"):
         if len({item[key] for item in settings}) != 1:
             raise ValueError(f"History controls differ in {key}")
-    result = {driver: summarize(args.clear, args.occluded, args.forward_repeat, driver)
-              for driver in ("d3d12", "vulkan")}
+    result = {
+        driver: summarize(args.clear, args.occluded, args.forward_repeat, driver) for driver in ("d3d12", "vulkan")
+    }
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
 
 

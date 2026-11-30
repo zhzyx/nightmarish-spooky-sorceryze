@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  DeferredOpaqueRD.h                                                  */
+/*  DeferredOpaqueRD.h                                                    */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -36,11 +36,9 @@
 
 namespace RendererRD {
 
-class DeferredOpaqueRD final
-{
+class DeferredOpaqueRD final {
 public:
-	struct Lights
-	{
+	struct Lights {
 		RID ridOmni;
 		RID ridSpot;
 		RID ridDirectional;
@@ -69,8 +67,7 @@ public:
 		bool bSingleDirectional = false;
 	};
 
-	struct Frame
-	{
+	struct Frame {
 		RID ridGeometryFramebuffer;
 		RID ridHdrFramebuffer;
 		RID ridLightingPipeline;

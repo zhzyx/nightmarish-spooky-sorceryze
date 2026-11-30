@@ -37,7 +37,6 @@
 #include "servers/rendering/renderer_rd/storage_rd/mesh_storage.h"
 #include "servers/rendering/renderer_rd/storage_rd/particles_storage.h"
 #include "servers/rendering/renderer_rd/storage_rd/texture_storage.h"
-#include "servers/rendering/renderer_scene_cull.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
 #include "servers/rendering/renderer_scene_cull.h"
 #include "servers/rendering/rendering_device.h"
@@ -320,63 +319,51 @@ void RenderForwardClustered::update() {
 
 /// RENDERING ///
 
-bool RenderForwardClustered::ColorDrawIncludes(const GeometryInstanceSurfaceDataCache &stSurface, uint32_t nColorFlags)
-{
+bool RenderForwardClustered::ColorDrawIncludes(const GeometryInstanceSurfaceDataCache &stSurface, uint32_t nColorFlags) {
 	return stSurface.color_pass_inclusion_mask == 0 || (nColorFlags & stSurface.color_pass_inclusion_mask) != 0;
 }
 
-const char *RenderForwardClustered::GetDeferredViewFallback(const RenderDataRD &stView)
-{
-	if (bForceVertexShading || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED)
-	{
+const char *RenderForwardClustered::GetDeferredViewFallback(const RenderDataRD &stView) {
+	if (bForceVertexShading || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
 		return "vertex shading or debug draw";
 	}
-	if (stView.decals->size())
-	{
+	if (stView.decals->size()) {
 		return "visible decal";
 	}
-	if (stView.environment.is_valid() && environment_get_volumetric_fog_enabled(stView.environment))
-	{
+	if (stView.environment.is_valid() && environment_get_volumetric_fog_enabled(stView.environment)) {
 		return "volumetric fog";
 	}
 	return nullptr;
 }
 
-bool RenderForwardClustered::IsNativeTerrainDraw(const GeometryInstanceSurfaceDataCache &stSurface) const
-{
+bool RenderForwardClustered::IsNativeTerrainDraw(const GeometryInstanceSurfaceDataCache &stSurface) const {
 	const GeometryInstanceForwardClustered *pOwner = stSurface.owner;
-	if (!(pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_INDIRECT))
-	{
+	if (!(pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_INDIRECT)) {
 		return false;
 	}
 	const HashMap<RID, RenderingMethod::GPUTerrain> *pMap = RSG::scene->GpuDrivenTerrainGetMap();
-	if (!pMap || pMap->is_empty())
-	{
+	if (!pMap || pMap->is_empty()) {
 		return false;
 	}
 	RendererRD::MeshStorage *pMeshes = RendererRD::MeshStorage::get_singleton();
 	const RID ridTransforms = pMeshes->multimesh_get_buffer_rd_rid(pOwner->data->base);
 	const RID ridCommands = pMeshes->_multimesh_get_command_buffer_rd_rid(pOwner->data->base);
-	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stEntry : *pMap)
-	{
+	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stEntry : *pMap) {
 		const RenderingMethod::GPUTerrain &stTerrain = stEntry.value;
 		if (stTerrain.bEnabled && (stTerrain.nRenderLayers & nTerrainCullCameraLayers) && stTerrain.ridVertexArray.is_null() &&
 				stTerrain.nCullNodeCount && !stTerrain.nCullShadowArgsRd && stTerrain.nCullCompactNodesRd == ridTransforms.get_id() &&
 				stTerrain.nCullArgsRd == ridCommands.get_id() && stTerrain.ridMaterial.is_valid() &&
-				RendererRD::MaterialStorage::get_singleton()->material_get_data(stTerrain.ridMaterial, RendererRD::MaterialStorage::SHADER_TYPE_3D) == stSurface.material)
-		{
+				RendererRD::MaterialStorage::get_singleton()->material_get_data(stTerrain.ridMaterial, RendererRD::MaterialStorage::SHADER_TYPE_3D) == stSurface.material) {
 			return true;
 		}
 	}
 	return false;
 }
 
-String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stParams, RID ridFramebuffer, LocalVector<DeferredDraw> &out_arrDraws)
-{
+String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stParams, RID ridFramebuffer, LocalVector<DeferredDraw> &out_arrDraws) {
 	RD *pDevice = RD::get_singleton();
 	if (!pDevice->uniform_set_is_valid(render_base_uniform_set) || !pDevice->uniform_set_is_valid(stParams.render_pass_uniform_set) ||
-			!pDevice->uniform_set_is_valid(scene_shader.default_vec4_xform_uniform_set))
-	{
+			!pDevice->uniform_set_is_valid(scene_shader.default_vec4_xform_uniform_set)) {
 		return "geometry uniform sets";
 	}
 
@@ -393,11 +380,9 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 	SceneShaderForwardClustered::ShaderData::PipelineKey stPreviousKey = {};
 	RID ridPreviousPipeline;
 	RendererRD::MeshStorage *pMeshes = RendererRD::MeshStorage::get_singleton();
-	for (uint32_t nIndex = 0; nIndex < uint32_t(stParams.element_count);)
-	{
+	for (uint32_t nIndex = 0; nIndex < uint32_t(stParams.element_count);) {
 		const GeometryInstanceSurfaceDataCache &stSurface = *stParams.elements[nIndex];
-		if (!ColorDrawIncludes(stSurface, stParams.color_pass_flags) || stSurface.owner->instance_count == 0 || !stSurface.surface)
-		{
+		if (!ColorDrawIncludes(stSurface, stParams.color_pass_flags) || stSurface.owner->instance_count == 0 || !stSurface.surface) {
 			++nIndex;
 			continue;
 		}
@@ -405,52 +390,34 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 		SceneShaderForwardClustered::ShaderData *pShader = stSurface.shader;
 		const bool bNativeTerrain = IsNativeTerrainDraw(stSurface);
 		const bool bPrelit = !(bNativeTerrain ? pShader->bDeferredTerrainSurface : pShader->bDeferredSurface);
-		if ((bPrelit && !pShader->bDeferredPrelitSurface) || stSurface.primitive != RSE::PRIMITIVE_TRIANGLES)
-		{
+		if ((bPrelit && !pShader->bDeferredPrelitSurface) || stSurface.primitive != RSE::PRIMITIVE_TRIANGLES) {
 			return vformat("unsupported %s material or primitive (shader %d, %s)", bNativeTerrain ? "terrain" : "mesh", stSurface.sort.shader_id, pShader->path);
 		}
 
 		// A single Godot draw can cover multiple repeated surfaces. Validate each
 		// instance while preserving the original offset into the pass instance buffer.
-		for (uint32_t nMember = nIndex; nMember < nIndex + stInfo.repeat; ++nMember)
-		{
+		for (uint32_t nMember = nIndex; nMember < nIndex + stInfo.repeat; ++nMember) {
 			const GeometryInstanceSurfaceDataCache &stMember = *stParams.elements[nMember];
 			const GeometryInstanceForwardClustered *pInstance = stMember.owner;
 			const char *pReason = nullptr;
-			if (!ColorDrawIncludes(stMember, stParams.color_pass_flags))
-			{
+			if (!ColorDrawIncludes(stMember, stParams.color_pass_flags)) {
 				pReason = "repeat member color pass mismatch";
-			}
-			else if (stMember.flags & GeometryInstanceSurfaceDataCache::FLAG_DEFERRED_MATERIAL_CHAIN)
-			{
+			} else if (stMember.flags & GeometryInstanceSurfaceDataCache::FLAG_DEFERRED_MATERIAL_CHAIN) {
 				pReason = "material next-pass chain";
-			}
-			else if (pInstance->mesh_instance.is_valid())
-			{
+			} else if (pInstance->mesh_instance.is_valid()) {
 				pReason = "deformed mesh instance";
-			}
-			else if (pInstance->data->material_overlay.is_valid())
-			{
+			} else if (pInstance->data->material_overlay.is_valid()) {
 				pReason = "material overlay";
-			}
-			else if (pInstance->lightmap_instance.is_valid() || pInstance->lightmap_sh || stParams.element_info[nMember].uses_lightmap)
-			{
+			} else if (pInstance->lightmap_instance.is_valid() || pInstance->lightmap_sh || stParams.element_info[nMember].uses_lightmap) {
 				pReason = "lightmap or lightmap capture";
-			}
-			else if (pInstance->base_flags & INSTANCE_DATA_FLAG_PARTICLES)
-			{
+			} else if (pInstance->base_flags & INSTANCE_DATA_FLAG_PARTICLES) {
 				pReason = "particle instance";
-			}
-			else if (pInstance->fade_near || pInstance->fade_far)
-			{
+			} else if (pInstance->fade_near || pInstance->fade_far) {
 				pReason = "distance fade";
-			}
-			else if (pInstance->force_alpha != 1.0f || pInstance->parent_fade_alpha != 1.0f)
-			{
+			} else if (pInstance->force_alpha != 1.0f || pInstance->parent_fade_alpha != 1.0f) {
 				pReason = "instance or inherited alpha fade";
 			}
-			if (pReason)
-			{
+			if (pReason) {
 				const uint32_t nMaterial = (uint32_t(stMember.sort.material_id_hi) << 24) | uint32_t(stMember.sort.material_id_lo);
 				return vformat("%s (mesh RID %d, surface %d, material %d, shader %d, member %d/%d, inclusion %d, pass %d)",
 						pReason, pInstance->data->base.get_id(), stMember.surface_index, nMaterial, stMember.sort.shader_id,
@@ -466,8 +433,7 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 		stDraw.pMaterial = stSurface.material;
 		stDraw.ridMaterialSet = stSurface.material_uniform_set;
 		if ((pShader->ubo_size || !pShader->texture_uniforms.is_empty() || stDraw.ridMaterialSet.is_valid()) &&
-				!pDevice->uniform_set_is_valid(stDraw.ridMaterialSet))
-		{
+				!pDevice->uniform_set_is_valid(stDraw.ridMaterialSet)) {
 			return "geometry material bindings";
 		}
 
@@ -475,16 +441,14 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 		const bool bWriteVelocity = (stParams.color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS) != 0;
 		stKey.color_pass_flags = bWriteVelocity ? uint32_t(SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS) : 0;
 		stKey.version = bPrelit ? SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER_PRELIT : SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER;
-		if (bNativeTerrain && bWriteVelocity && !bPrelit)
-		{
+		if (bNativeTerrain && bWriteVelocity && !bPrelit) {
 			stKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION;
 		}
 		stKey.framebuffer_format_id = nFormat;
 		stKey.primitive_type = stSurface.primitive;
 		stKey.shader_specialization = stParams.base_specialization;
 		stDraw.ridTransforms = scene_shader.default_vec4_xform_uniform_set;
-		if (stSurface.owner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH)
-		{
+		if (stSurface.owner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH) {
 			const GeometryInstanceForwardClustered *pOwner = stSurface.owner;
 			stKey.shader_specialization.multimesh = true;
 			stKey.shader_specialization.multimesh_format_2d = bool(pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_FORMAT_2D);
@@ -492,22 +456,18 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 			stKey.shader_specialization.multimesh_has_custom_data = bool(pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_HAS_CUSTOM_DATA);
 			stDraw.ridTransforms = pOwner->transforms_uniform_set;
 			pMeshes->_multimesh_get_motion_vectors_offsets(pOwner->data->base, stDraw.nCurrentOffset, stDraw.nPreviousOffset);
-			if (!pDevice->uniform_set_is_valid(stDraw.ridTransforms))
-			{
+			if (!pDevice->uniform_set_is_valid(stDraw.ridTransforms)) {
 				return "MultiMesh transform bindings";
 			}
-			if (pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_INDIRECT)
-			{
+			if (pOwner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH_INDIRECT) {
 				stDraw.ridIndirect = pMeshes->_multimesh_get_command_buffer_rd_rid(pOwner->data->base);
 				stDraw.nIndirectOffset = stSurface.surface_index * sizeof(uint32_t) * RendererRD::MeshStorage::INDIRECT_MULTIMESH_COMMAND_STRIDE;
-				if (stDraw.ridIndirect.is_null())
-				{
+				if (stDraw.ridIndirect.is_null()) {
 					return "MultiMesh indirect commands";
 				}
 			}
 		}
-		if (bPrelit)
-		{
+		if (bPrelit) {
 			stKey.shader_specialization.use_light_soft_shadows = stInfo.uses_softshadow;
 			stKey.shader_specialization.use_directional_soft_shadows = stParams.use_directional_soft_shadow;
 			stKey.shader_specialization.use_light_projector = stInfo.uses_projector;
@@ -518,11 +478,9 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 		stKey.cull_mode = pShader->get_cull_mode_from_cull_variant(bReverse ? SceneShaderForwardClustered::ShaderData::CULL_VARIANT_REVERSED : SceneShaderForwardClustered::ShaderData::CULL_VARIANT_NORMAL);
 		const uint64_t nMask = pShader->get_vertex_input_mask(stKey.version, stKey.color_pass_flags, false);
 		const bool bVertexVelocity = bWriteVelocity && stKey.version != SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION;
-		if (pPreviousSurface != stSurface.surface || nPreviousMask != nMask || bPreviousVelocity != bVertexVelocity)
-		{
+		if (pPreviousSurface != stSurface.surface || nPreviousMask != nMask || bPreviousVelocity != bVertexVelocity) {
 			pMeshes->mesh_surface_get_vertex_arrays_and_format(stSurface.surface, nMask, bVertexVelocity, false, ridPreviousVertexArray, nPreviousVertexFormat);
-			if (ridPreviousVertexArray.is_null())
-			{
+			if (ridPreviousVertexArray.is_null()) {
 				return "geometry vertex array";
 			}
 			pPreviousSurface = stSurface.surface;
@@ -532,39 +490,30 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 		stDraw.ridVertexArray = ridPreviousVertexArray;
 		stKey.vertex_format_id = nPreviousVertexFormat;
 		stDraw.ridIndexArray = pMeshes->mesh_surface_get_index_array(stSurface.surface, stInfo.lod_index);
-		if (ridPreviousPipeline.is_null() || pPreviousShader != pShader || !(stPreviousKey == stKey))
-		{
+		if (ridPreviousPipeline.is_null() || pPreviousShader != pShader || !(stPreviousKey == stKey)) {
 			ridPreviousPipeline = pShader->pipeline_hash_map.get_pipeline(stKey, stKey.hash(), false, RSE::PIPELINE_SOURCE_SPECIALIZATION);
 			pPreviousShader = pShader;
 			stPreviousKey = stKey;
 		}
 		stDraw.ridPipeline = ridPreviousPipeline;
-		if (stDraw.ridPipeline.is_null())
-		{
+		if (stDraw.ridPipeline.is_null()) {
 			// Queue the other visible variants in this frame as well. Returning at the
 			// first miss serializes otherwise independent material PSO compilations.
-			if (strPendingPipeline.is_empty())
-			{
+			if (strPendingPipeline.is_empty()) {
 				strPendingPipeline = vformat("geometry PSO pending or failed (shader %d, key %d)", stSurface.sort.shader_id, stKey.hash());
 			}
-		}
-		else
-		{
+		} else {
 			out_arrDraws.push_back(stDraw);
 		}
 		nIndex += stInfo.repeat;
 	}
 	String strFallback = RenderGpuDrivenTerrains(0, nFormat, &stParams, RENDER_LIST_OPAQUE, &out_arrDraws);
-	if (!strPendingPipeline.is_empty())
-	{
+	if (!strPendingPipeline.is_empty()) {
 		return strPendingPipeline;
 	}
-	if (strFallback.is_empty() && !out_arrDraws.is_empty())
-	{
-		for (const DeferredDraw &stDraw : out_arrDraws)
-		{
-			if (!stDraw.bPrelit)
-			{
+	if (strFallback.is_empty() && !out_arrDraws.is_empty()) {
+		for (const DeferredDraw &stDraw : out_arrDraws) {
+			if (!stDraw.bPrelit) {
 				return String();
 			}
 		}
@@ -574,18 +523,16 @@ String RenderForwardClustered::PrepareDeferredDraws(RenderListParameters &stPara
 }
 
 void RenderForwardClustered::DrawDeferredGeometry(const RenderListParameters &stParams, const LocalVector<DeferredDraw> &arrDraws,
-		RID ridFramebuffer, bool bDepthPrepass, bool bClearVelocity, const Rect2i &stRegion)
-{
+		RID ridFramebuffer, bool bDepthPrepass, bool bClearVelocity, const Rect2i &stRegion) {
 	RD *pDevice = RD::get_singleton();
 	Vector<Color> arrClear = { Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0) };
-	if (stParams.color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS)
-	{
+	if (stParams.color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS) {
 		arrClear.push_back(Color(0, 0, 0, 0));
 	}
 	// Lighting checks the coverage word before consuming any surface channels.
 	// Every surviving geometry fragment writes the complete surface record.
 	const BitField<RD::DrawFlags> nFlags = RD::DrawFlags(RD::DRAW_IGNORE_COLOR_0 | RD::DRAW_IGNORE_COLOR_1 |
-			RD::DRAW_IGNORE_COLOR_2 | RD::DRAW_IGNORE_COLOR_3 | RD::DRAW_CLEAR_COLOR_4) |
+												   RD::DRAW_IGNORE_COLOR_2 | RD::DRAW_IGNORE_COLOR_3 | RD::DRAW_CLEAR_COLOR_4) |
 			(bDepthPrepass ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_DEPTH);
 	RD::DrawListID nList = pDevice->draw_list_begin(ridFramebuffer, nFlags | (bClearVelocity ? RD::DRAW_CLEAR_COLOR_5 : RD::DRAW_DEFAULT_ALL), arrClear, 0.0f, 0, stRegion);
 	pDevice->draw_list_bind_uniform_set(nList, render_base_uniform_set, SCENE_UNIFORM_SET);
@@ -599,34 +546,28 @@ void RenderForwardClustered::DrawDeferredGeometry(const RenderListParameters &st
 	bool bMarkedTerrain = false;
 	bool bHasPrelit = false;
 	bool bRedraw = false;
-	for (const DeferredDraw &stDraw : arrDraws)
-	{
+	for (const DeferredDraw &stDraw : arrDraws) {
 		stDraw.pMaterial->set_as_used();
 		bRedraw |= stDraw.pMaterial->shader_data->uses_time;
 		bHasPrelit |= stDraw.bPrelit;
-		if (ridPipeline != stDraw.ridPipeline)
-		{
+		if (ridPipeline != stDraw.ridPipeline) {
 			ridPipeline = stDraw.ridPipeline;
 			pDevice->draw_list_bind_render_pipeline(nList, ridPipeline);
 		}
-		if (ridVertexArray != stDraw.ridVertexArray)
-		{
+		if (ridVertexArray != stDraw.ridVertexArray) {
 			ridVertexArray = stDraw.ridVertexArray;
 			pDevice->draw_list_bind_vertex_array(nList, ridVertexArray);
 		}
-		if (stDraw.ridIndexArray.is_valid() && stDraw.ridIndexArray != ridIndexArray)
-		{
+		if (stDraw.ridIndexArray.is_valid() && stDraw.ridIndexArray != ridIndexArray) {
 			ridIndexArray = stDraw.ridIndexArray;
 			pDevice->draw_list_bind_index_array(nList, ridIndexArray);
 		}
-		if (stDraw.ridMaterialSet.is_valid() && stDraw.ridMaterialSet != ridMaterialSet)
-		{
+		if (stDraw.ridMaterialSet.is_valid() && stDraw.ridMaterialSet != ridMaterialSet) {
 			ridMaterialSet = stDraw.ridMaterialSet;
 			pDevice->draw_list_bind_uniform_set(nList, ridMaterialSet, MATERIAL_UNIFORM_SET);
 		}
 		SceneState::PushConstant stPush = {};
-		if (ridTransforms != stDraw.ridTransforms)
-		{
+		if (ridTransforms != stDraw.ridTransforms) {
 			ridTransforms = stDraw.ridTransforms;
 			pDevice->draw_list_bind_uniform_set(nList, ridTransforms, TRANSFORMS_UNIFORM_SET);
 		}
@@ -634,27 +575,21 @@ void RenderForwardClustered::DrawDeferredGeometry(const RenderListParameters &st
 		stPush.multimesh_motion_vectors_current_offset = stDraw.nCurrentOffset;
 		stPush.multimesh_motion_vectors_previous_offset = stDraw.nPreviousOffset;
 		pDevice->draw_list_set_push_constant(nList, &stPush, sizeof(stPush) - sizeof(SceneState::PushConstantUbershader));
-		if (stDraw.ridIndirect.is_valid())
-		{
+		if (stDraw.ridIndirect.is_valid()) {
 			bMarkedTerrain |= stDraw.bTerrain;
 			pDevice->draw_list_draw_indirect(nList, stDraw.ridIndexArray.is_valid(), stDraw.ridIndirect, stDraw.nIndirectOffset, 1, 0);
-		}
-		else
-		{
+		} else {
 			pDevice->draw_list_draw(nList, stDraw.ridIndexArray.is_valid(), stDraw.nInstances);
 		}
 	}
 	pDevice->draw_list_end();
-	if (bRedraw)
-	{
+	if (bRedraw) {
 		RenderingServerDefault::redraw_request();
 	}
-	if (bHasPrelit)
-	{
+	if (bHasPrelit) {
 		RENDER_TIMESTAMP("Deferred Forward Material");
 	}
-	if (bMarkedTerrain)
-	{
+	if (bMarkedTerrain) {
 		RENDER_TIMESTAMP("Deferred Terrain Indirect");
 	}
 }
@@ -968,8 +903,7 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 				}
 				RD::get_singleton()->draw_list_draw(draw_list, false, mesh_storage->mesh_surface_get_vertex_count(mesh_surface), instance_count * 6);
 			} else if (indirect) {
-				if (RSG::utilities->capturing_timestamps && !p_params->bSubmittedTerrain && IsNativeTerrainDraw(*surf))
-				{
+				if (RSG::utilities->capturing_timestamps && !p_params->bSubmittedTerrain && IsNativeTerrainDraw(*surf)) {
 					p_params->bSubmittedTerrain = true;
 				}
 				RD::get_singleton()->draw_list_draw_indirect(draw_list, index_array_rd.is_valid(), mesh_storage->_multimesh_get_command_buffer_rd_rid(surf->owner->data->base), surf->surface_index * sizeof(uint32_t) * mesh_storage->INDIRECT_MULTIMESH_COMMAND_STRIDE, 1, 0);
@@ -991,11 +925,9 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 // [ZXB] GPU-driven terrain: quadtree tiles selected by a compute pass, drawn with indirect draws.
 // Mirrors the instance draw bindings: vertex/index arrays, the material uniform set, the per-draw
 // pipeline for this pass mode and the 16 byte (non ubershader) push constant block.
-String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams, RenderListType eTerrainList, LocalVector<DeferredDraw> *out_pDeferred)
-{
+String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams, RenderListType eTerrainList, LocalVector<DeferredDraw> *out_pDeferred) {
 	const HashMap<RID, RenderingMethod::GPUTerrain> *pMap = RSG::scene->GpuDrivenTerrainGetMap();
-	if (!pMap || pMap->is_empty())
-	{
+	if (!pMap || pMap->is_empty()) {
 		return String();
 	}
 	RenderingDevice *pRd = RenderingDevice::get_singleton();
@@ -1007,99 +939,79 @@ String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawList
 	stPipelineKey.ubershader = 0;
 	stPipelineKey.primitive_type = RSE::PRIMITIVE_TRIANGLES;
 
-	switch (pParams->pass_mode)
-	{
-	case PASS_MODE_COLOR: {
-		stPipelineKey.version = out_pDeferred ? SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER : SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
-	}
-	break;
-	case PASS_MODE_SHADOW_DP: {
-		stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_DP;
-	}
-	break;
-	case PASS_MODE_SHADOW:
-	case PASS_MODE_DEPTH: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS;
-	}
-	break;
-	case PASS_MODE_DEPTH_NORMAL_ROUGHNESS: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS;
-	}
-	break;
-	case PASS_MODE_DEPTH_NORMAL_ROUGHNESS_VOXEL_GI: {
-		stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI;
-	}
-	break;
-	default: {
-		return String(); // Not drawn in this pass mode.
-	}
+	switch (pParams->pass_mode) {
+		case PASS_MODE_COLOR: {
+			stPipelineKey.version = out_pDeferred ? SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER : SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
+		} break;
+		case PASS_MODE_SHADOW_DP: {
+			stPipelineKey.version = SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_DP;
+		} break;
+		case PASS_MODE_SHADOW:
+		case PASS_MODE_DEPTH: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS;
+		} break;
+		case PASS_MODE_DEPTH_NORMAL_ROUGHNESS: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS;
+		} break;
+		case PASS_MODE_DEPTH_NORMAL_ROUGHNESS_VOXEL_GI: {
+			stPipelineKey.version = pParams->view_count > 1 ? SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI_MULTIVIEW : SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI;
+		} break;
+		default: {
+			return String(); // Not drawn in this pass mode.
+		}
 	}
 
 	stPipelineKey.color_pass_flags = pParams->pass_mode == PASS_MODE_COLOR ? pParams->color_pass_flags : 0;
 	// Native TAA adds a velocity target to the original color pass. Upscalers instead
 	// draw a separate motion list, which must not submit indirect terrain again.
 	const bool bColorVelocity = pParams->pass_mode == PASS_MODE_COLOR && (pParams->color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS);
-	if (bColorVelocity && pParams->bRawTerrainWithVelocity)
-	{
+	if (bColorVelocity && pParams->bRawTerrainWithVelocity) {
 		stPipelineKey.version = out_pDeferred ? SceneShaderForwardClustered::PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION : SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_TERRAIN_MOTION;
 		stPipelineKey.color_pass_flags = SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS;
 	}
-	if (pParams->pass_mode == PASS_MODE_COLOR && ((pParams->color_pass_flags & (COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_SEPARATE_SPECULAR)) || (bColorVelocity && !pParams->bRawTerrainWithVelocity)))
-	{
+	if (pParams->pass_mode == PASS_MODE_COLOR && ((pParams->color_pass_flags & (COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_SEPARATE_SPECULAR)) || (bColorVelocity && !pParams->bRawTerrainWithVelocity))) {
 		return String();
 	}
 
 	bool bIsShadow = pParams->pass_mode == PASS_MODE_SHADOW || pParams->pass_mode == PASS_MODE_SHADOW_DP;
 
-	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stKv : *pMap)
-	{
+	for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stKv : *pMap) {
 		const RenderingMethod::GPUTerrain &stT = stKv.value;
-		if (!stT.bEnabled || !stT.ridMaterial.is_valid() || !stT.ridVertexArray.is_valid())
-		{
+		if (!stT.bEnabled || !stT.ridMaterial.is_valid() || !stT.ridVertexArray.is_valid()) {
 			continue;
 		}
-		if ((stT.nRenderLayers & nTerrainCullCameraLayers) == 0)
-		{
+		if ((stT.nRenderLayers & nTerrainCullCameraLayers) == 0) {
 			continue; // Not visible to this camera (e.g. the mouse picking viewport on layer 32).
 		}
 		RID ridIndirect;
 		uint32_t nOffset = 0;
-		if (bIsShadow)
-		{
-			if (!stT.bCastShadows)
-			{
+		if (bIsShadow) {
+			if (!stT.bCastShadows) {
 				continue;
 			}
 			ridIndirect = stT.ridIndirectShadow;
 			nOffset = stT.nIndirectShadowOffset;
-		}
-		else
-		{
+		} else {
 			ridIndirect = stT.ridIndirectColor;
 			nOffset = stT.nIndirectColorOffset;
 		}
-		if (!ridIndirect.is_valid())
-		{
+		if (!ridIndirect.is_valid()) {
 			continue;
 		}
 
 		SceneShaderForwardClustered::MaterialData *pMaterial = static_cast<SceneShaderForwardClustered::MaterialData *>(pMaterialStorage->material_get_data(stT.ridMaterial, RendererRD::MaterialStorage::SHADER_TYPE_3D));
 		SceneShaderForwardClustered::ShaderData *pShader = pMaterial ? pMaterial->shader_data : nullptr;
-		if (out_pDeferred && (!pShader || !pShader->bDeferredTerrainSurface || pMaterial->next_pass.is_valid()))
-		{
+		if (out_pDeferred && (!pShader || !pShader->bDeferredTerrainSurface || pMaterial->next_pass.is_valid())) {
 			return "unsupported raw terrain material";
 		}
 		const uint32_t *pInstanceIndex = mapRawTerrainInstances[eTerrainList].getptr(stKv.key);
-		if (!pInstanceIndex || stT.ridIndexArray.is_null())
-		{
-			if (out_pDeferred)
-			{
+		if (!pInstanceIndex || stT.ridIndexArray.is_null()) {
+			if (out_pDeferred) {
 				return "raw terrain geometry or instance data";
 			}
 			continue;
 		}
-		if (!pShader)
-		{
+		if (!pShader) {
 			continue;
 		}
 
@@ -1115,8 +1027,7 @@ String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawList
 		stSpecialization.use_light_soft_shadows = false;
 		stSpecialization.use_lightmap_specular = false;
 		stSpecialization.material_feedback = false;
-		if (pParams->pass_mode == PASS_MODE_COLOR)
-		{
+		if (pParams->pass_mode == PASS_MODE_COLOR) {
 			stSpecialization.use_directional_soft_shadows = pParams->use_directional_soft_shadow;
 		}
 		stPipelineKey.shader_specialization = stSpecialization;
@@ -1125,20 +1036,16 @@ String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawList
 		// Deferred preflight can fall back while its PSO compiles. A submitted terrain
 		// draw has no other color/velocity writer, so obtain its PSO before issuing it.
 		RID ridPipelineRd = pShader->pipeline_hash_map.get_pipeline(stPipelineKey, nPipelineHash, !out_pDeferred, RSE::PIPELINE_SOURCE_SPECIALIZATION);
-		if (!ridPipelineRd.is_valid())
-		{
-			if (out_pDeferred)
-			{
+		if (!ridPipelineRd.is_valid()) {
+			if (out_pDeferred) {
 				return vformat("raw terrain PSO pending or failed (key %d)", nPipelineHash);
 			}
 			continue;
 		}
 
 		RID ridMaterialUniformSet = pMaterialStorage->MaterialGetUniformSet(stT.ridMaterial);
-		if (out_pDeferred)
-		{
-			if ((pShader->ubo_size || !pShader->texture_uniforms.is_empty() || ridMaterialUniformSet.is_valid()) && !pRd->uniform_set_is_valid(ridMaterialUniformSet))
-			{
+		if (out_pDeferred) {
+			if ((pShader->ubo_size || !pShader->texture_uniforms.is_empty() || ridMaterialUniformSet.is_valid()) && !pRd->uniform_set_is_valid(ridMaterialUniformSet)) {
 				return "raw terrain material bindings";
 			}
 			DeferredDraw stDraw;
@@ -1159,8 +1066,7 @@ String RenderForwardClustered::RenderGpuDrivenTerrains(RenderingDevice::DrawList
 		pRd->draw_list_bind_vertex_array(nDrawList, stT.ridVertexArray);
 		pRd->draw_list_bind_index_array(nDrawList, stT.ridIndexArray);
 		pRd->draw_list_bind_render_pipeline(nDrawList, ridPipelineRd);
-		if (ridMaterialUniformSet.is_valid() && pRd->uniform_set_is_valid(ridMaterialUniformSet))
-		{
+		if (ridMaterialUniformSet.is_valid() && pRd->uniform_set_is_valid(ridMaterialUniformSet)) {
 			pRd->draw_list_bind_uniform_set(nDrawList, ridMaterialUniformSet, MATERIAL_UNIFORM_SET);
 		}
 		SceneState::PushConstant stPushConstant = {};
@@ -1242,18 +1148,12 @@ void RenderForwardClustered::_render_list_with_draw_list(RenderListParameters *p
 	(void)RenderGpuDrivenTerrains(draw_list, fb_format, p_params, eTerrainList);
 #pragma endregion
 	RD::get_singleton()->draw_list_end();
-	if (p_params->bSubmittedTerrain)
-	{
-		if (p_params->pass_mode == PASS_MODE_COLOR)
-		{
+	if (p_params->bSubmittedTerrain) {
+		if (p_params->pass_mode == PASS_MODE_COLOR) {
 			RENDER_TIMESTAMP("Forward Terrain Indirect");
-		}
-		else if (p_params->pass_mode == PASS_MODE_SHADOW || p_params->pass_mode == PASS_MODE_SHADOW_DP)
-		{
+		} else if (p_params->pass_mode == PASS_MODE_SHADOW || p_params->pass_mode == PASS_MODE_SHADOW_DP) {
 			RENDER_TIMESTAMP("Shadow Terrain Indirect");
-		}
-		else
-		{
+		} else {
 			RENDER_TIMESTAMP("Depth Terrain Indirect");
 		}
 	}
@@ -1381,14 +1281,11 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 	HashMap<RID, uint32_t> &mapTerrain = mapRawTerrainInstances[p_render_list];
 	mapTerrain.clear();
 	const HashMap<RID, RenderingMethod::GPUTerrain> *pTerrains = RSG::scene->GpuDrivenTerrainGetMap();
-	if ((p_render_list == RENDER_LIST_OPAQUE || p_render_list == RENDER_LIST_SECONDARY) && pTerrains)
-	{
-		for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stEntry : *pTerrains)
-		{
+	if ((p_render_list == RENDER_LIST_OPAQUE || p_render_list == RENDER_LIST_SECONDARY) && pTerrains) {
+		for (const KeyValue<RID, RenderingMethod::GPUTerrain> &stEntry : *pTerrains) {
 			const RenderingMethod::GPUTerrain &stTerrain = stEntry.value;
 			if (stTerrain.bEnabled && (stTerrain.nRenderLayers & nTerrainCullCameraLayers) && stTerrain.ridVertexArray.is_valid() &&
-					stTerrain.ridMaterial.is_valid() && (stTerrain.ridIndirectColor.is_valid() || stTerrain.ridIndirectShadow.is_valid()))
-			{
+					stTerrain.ridMaterial.is_valid() && (stTerrain.ridIndirectColor.is_valid() || stTerrain.ridIndirectShadow.is_valid())) {
 				mapTerrain.insert(stEntry.key, p_offset + element_total + mapTerrain.size());
 			}
 		}
@@ -1503,8 +1400,7 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		}
 	}
 
-	for (const KeyValue<RID, uint32_t> &stEntry : mapTerrain)
-	{
+	for (const KeyValue<RID, uint32_t> &stEntry : mapTerrain) {
 		SceneState::InstanceData stInstance = {};
 		RendererRD::MaterialStorage::store_transform_transposed_3x4(Transform3D(), stInstance.transform);
 		RendererRD::MaterialStorage::store_transform_transposed_3x4(Transform3D(), stInstance.prev_transform);
@@ -1512,8 +1408,7 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		stInstance.gi_offset = UINT32_MAX;
 		stInstance.material_feedback_index = UINT32_MAX;
 		stInstance.layer_mask = (*pTerrains)[stEntry.key].nRenderLayers;
-		for (uint32_t nAxis = 0; nAxis < 3; nAxis++)
-		{
+		for (uint32_t nAxis = 0; nAxis < 3; nAxis++) {
 			stInstance.compressed_aabb_size[nAxis] = 1.0f;
 		}
 		scene_state.curr_gpu_ptr[p_render_list][stEntry.value] = stInstance;
@@ -2908,8 +2803,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	}
 	const PreOpaqueEffects pre_opaque_effects = _pre_opaque_render(p_render_data, using_ssao, using_ssil, using_ssr, using_sscs, using_sdfgi || using_voxelgi, normal_roughness_views, rb_data.is_valid() && rb_data->has_voxelgi() ? rb_data->get_voxelgi() : RID(), depth_pre_pass);
 	const RID ridScreenAo = pre_opaque_effects.ssao;
-	if (pTerrainGpuDriven)
-	{
+	if (pTerrainGpuDriven) {
 		pTerrainGpuDriven->EndShadows();
 	}
 
@@ -2954,42 +2848,29 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			RID opaque_framebuffer = using_motion_pass ? rb_data->get_color_pass_fb(opaque_color_pass_flags) : color_framebuffer;
 			RenderListParameters render_list_params(render_list[RENDER_LIST_OPAQUE].elements.ptr(), render_list[RENDER_LIST_OPAQUE].element_info.ptr(), render_list[RENDER_LIST_OPAQUE].elements.size(), reverse_cull, PASS_MODE_COLOR, opaque_color_pass_flags, rb_data.is_null(), p_render_data->directional_light_soft_shadows, rp_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization, !is_reflection_probe);
 			render_list_params.bRawTerrainWithVelocity = using_taa && !using_upscaling && !is_multiview && !use_msaa && !using_separate_specular;
-			if (bDeferredRequested)
-			{
+			if (bDeferredRequested) {
 				RENDER_TIMESTAMP("Deferred Opaque Prepare");
 				String strFallback;
 				const bool bTemporalSupported = !ce_needs_motion_vectors && !using_debug_mvs &&
 						(scale_type == SCALE_VENDOR || scale_type == SCALE_FSR2 || (using_taa && !using_upscaling));
 				if (is_reflection_probe || is_multiview || use_msaa || (motion_vectors_required && !bTemporalSupported) || rb_data.is_null() ||
-						rb->has_texture(RB_SCOPE_VRS, RB_TEXTURE))
-				{
+						rb->has_texture(RB_SCOPE_VRS, RB_TEXTURE)) {
 					strFallback = "capture, multiview, MSAA, VRS or unsupported motion consumer";
-				}
-				else if (using_ssil || using_separate_specular || using_voxelgi || using_sdfgi)
-				{
+				} else if (using_ssil || using_separate_specular || using_voxelgi || using_sdfgi) {
 					strFallback = "screen-space effects, separate specular or GI";
-				}
-				else if (using_ssr && !pre_opaque_effects.ssr_warming && pre_opaque_effects.ssr_color.is_null())
-				{
+				} else if (using_ssr && !pre_opaque_effects.ssr_warming && pre_opaque_effects.ssr_color.is_null()) {
 					strFallback = "ssr_input_unavailable";
-				}
-				else if (const char *pReason = GetDeferredViewFallback(*p_render_data))
-				{
+				} else if (const char *pReason = GetDeferredViewFallback(*p_render_data)) {
 					strFallback = pReason;
-				}
-				else if (using_ssao && ridScreenAo.is_null())
-				{
+				} else if (using_ssao && ridScreenAo.is_null()) {
 					strFallback = "ssao_input_unavailable";
-				}
-				else
-				{
+				} else {
 					RendererRD::DeferredOpaqueRD::Frame stFrame;
 					LocalVector<DeferredDraw> arrDraws;
 					RendererRD::DeferredOpaqueRD::Lights stLights;
 					stLights.nMaxRoughnessLod = get_roughness_layers() - 1;
 					stLights.bRadianceArray = is_using_radiance_octmap_array();
-					if (p_render_data->environment.is_valid())
-					{
+					if (p_render_data->environment.is_valid()) {
 						const RID ridEnvironment = p_render_data->environment;
 						const bool bSkyBackground = environment_get_background(ridEnvironment) == RSE::ENV_BG_SKY;
 						const RSE::EnvironmentAmbientSource eAmbient = environment_get_ambient_source(ridEnvironment);
@@ -2997,12 +2878,9 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 						stLights.bUseEnvironment = environment_get_fog_enabled(ridEnvironment) ||
 								eAmbient == RSE::ENV_AMBIENT_SOURCE_SKY || eReflection == RSE::ENV_REFLECTION_SOURCE_SKY ||
 								(bSkyBackground && (eAmbient == RSE::ENV_AMBIENT_SOURCE_BG || eReflection == RSE::ENV_REFLECTION_SOURCE_BG));
-						if (stLights.bUseEnvironment)
-						{
+						if (stLights.bUseEnvironment) {
 							stLights.bUseDepthFog = base_specialization.use_depth_fog;
-							stLights.ridRadiance = radiance_texture.is_valid() ? radiance_texture :
-									RendererRD::TextureStorage::get_singleton()->texture_rd_get_default(stLights.bRadianceArray ?
-													RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_2D_ARRAY_BLACK : RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_BLACK);
+							stLights.ridRadiance = radiance_texture.is_valid() ? radiance_texture : RendererRD::TextureStorage::get_singleton()->texture_rd_get_default(stLights.bRadianceArray ? RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_2D_ARRAY_BLACK : RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_BLACK);
 							stLights.ridRadianceSampler = RendererRD::MaterialStorage::get_singleton()->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
 						}
 					}
@@ -3014,52 +2892,41 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 					const uint32_t nReflectionProbes = current_cluster_builder ? current_cluster_builder->get_cluster_count_by_type(ClusterBuilderRD::ELEMENT_TYPE_REFLECTION_PROBE) : 0;
 					stLights.bUseReflectionProbes = nReflectionProbes > 0;
 					stLights.bSingleReflectionProbe = nReflectionProbes == 1;
-					if (stLights.bUseReflectionProbes)
-					{
+					if (stLights.bUseReflectionProbes) {
 						stLights.ridReflectionBuffer = light_storage->get_reflection_probe_buffer();
-						if (p_render_data->reflection_atlas.is_valid())
-						{
+						if (p_render_data->reflection_atlas.is_valid()) {
 							stLights.ridReflectionAtlas = light_storage->reflection_atlas_get_texture(p_render_data->reflection_atlas);
 						}
-						if (stLights.ridReflectionBuffer.is_null() || stLights.ridReflectionAtlas.is_null())
-						{
+						if (stLights.ridReflectionBuffer.is_null() || stLights.ridReflectionAtlas.is_null()) {
 							strFallback = "reflection probe atlas or buffer unavailable";
 						}
 					}
-					for (uint32_t nIndex = 0; nIndex < p_render_data->lights->size(); ++nIndex)
-					{
+					for (uint32_t nIndex = 0; nIndex < p_render_data->lights->size(); ++nIndex) {
 						const RID ridLight = light_storage->light_instance_get_base_light((*p_render_data->lights)[nIndex]);
 						const RSE::LightType eType = light_storage->light_get_type(ridLight);
 						if ((eType != RSE::LIGHT_DIRECTIONAL && eType != RSE::LIGHT_OMNI && eType != RSE::LIGHT_SPOT) ||
-								light_storage->light_get_projector(ridLight).is_valid())
-						{
+								light_storage->light_get_projector(ridLight).is_valid()) {
 							strFallback = "unsupported light type or projector";
 							break;
 						}
-						if (eType == RSE::LIGHT_OMNI && (light_storage->light_has_shadow(ridLight) || light_storage->light_get_param(ridLight, RSE::LIGHT_PARAM_SIZE) != 0.0f))
-						{
+						if (eType == RSE::LIGHT_OMNI && (light_storage->light_has_shadow(ridLight) || light_storage->light_get_param(ridLight, RSE::LIGHT_PARAM_SIZE) != 0.0f)) {
 							stLights.bSimpleOmniSources = false;
 						}
 					}
 					stLights.bPlainOmni = stLights.bSimpleOmniSources && p_render_data->directional_light_count == 0 && stLights.nSpotCount == 0;
-					if (strFallback.is_empty() && !stLights.bPlainOmni)
-					{
+					if (strFallback.is_empty() && !stLights.bPlainOmni) {
 						stLights.ridSpot = light_storage->get_spot_light_buffer();
 						stLights.ridDirectional = light_storage->get_directional_light_buffer();
 						stLights.ridShadowSampler = scene_shader.shadow_sampler;
-						if (p_render_data->shadow_atlas.is_valid())
-						{
+						if (p_render_data->shadow_atlas.is_valid()) {
 							stLights.ridPositionalAtlas = light_storage->shadow_atlas_get_texture(p_render_data->shadow_atlas);
 						}
 						stLights.ridDirectionalAtlas = light_storage->directional_shadow_get_texture();
-						if (using_sscs && !p_render_data->contact_shadows.is_empty())
-						{
-							if (rb->has_texture(RB_SCOPE_SSCS, RB_SSCS))
-							{
+						if (using_sscs && !p_render_data->contact_shadows.is_empty()) {
+							if (rb->has_texture(RB_SCOPE_SSCS, RB_SSCS)) {
 								stLights.ridContactShadows = rb->get_texture(RB_SCOPE_SSCS, RB_SSCS);
 							}
-							if (stLights.ridContactShadows.is_null())
-							{
+							if (stLights.ridContactShadows.is_null()) {
 								strFallback = "contact shadow buffer unavailable";
 							}
 						}
@@ -3067,17 +2934,12 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 						stLights.bSingleDirectional = p_render_data->directional_light_count == 1;
 						stLights.nPackedShadowSamples = base_specialization.packed_0;
 					}
-					if (strFallback.is_empty() && !stDeferredOpaque.Prepare(rb, scene_state.uniform_buffers[opaque_pass_uniform_buffer_index],
-								scene_state.implementation_uniform_buffers[opaque_pass_uniform_buffer_index], stLights,
-								dfg_lut.texture, p_render_data->cluster_buffer, (opaque_color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS) ? rb->get_velocity_buffer(false, 0) : RID(), ridScreenAo, stFrame))
-					{
+					if (strFallback.is_empty() && !stDeferredOpaque.Prepare(rb, scene_state.uniform_buffers[opaque_pass_uniform_buffer_index], scene_state.implementation_uniform_buffers[opaque_pass_uniform_buffer_index], stLights, dfg_lut.texture, p_render_data->cluster_buffer, (opaque_color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS) ? rb->get_velocity_buffer(false, 0) : RID(), ridScreenAo, stFrame)) {
 						strFallback = "geometry framebuffer, lighting PSO or lighting bindings";
 					}
-					if (strFallback.is_empty())
-					{
+					if (strFallback.is_empty()) {
 						strFallback = PrepareDeferredDraws(render_list_params, stFrame.ridGeometryFramebuffer, arrDraws);
-						if (strFallback.is_empty())
-						{
+						if (strFallback.is_empty()) {
 							RENDER_TIMESTAMP("Deferred GBuffer");
 							DrawDeferredGeometry(render_list_params, arrDraws, stFrame.ridGeometryFramebuffer, depth_pre_pass,
 									!load_color && (opaque_color_pass_flags & COLOR_PASS_FLAG_MOTION_VECTORS), p_render_data->render_region);
@@ -3088,18 +2950,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 						}
 					}
 				}
-				if (rb_data.is_valid() && (!rb_data->bReportedOpaquePath || rb_data->strDeferredFallback != strFallback))
-				{
+				if (rb_data.is_valid() && (!rb_data->bReportedOpaquePath || rb_data->strDeferredFallback != strFallback)) {
 					rb_data->bReportedOpaquePath = true;
 					rb_data->strDeferredFallback = strFallback;
 					print_verbose(vformat("Deferred opaque viewport %d: %s", rb->get_render_target().get_id(),
 							strFallback.is_empty() ? String("Deferred") : "Forward: " + strFallback));
 				}
 			}
-			if (!bUsedDeferred)
-			{
-				if (is_reflection_probe)
-				{
+			if (!bUsedDeferred) {
+				if (is_reflection_probe) {
 					RENDER_TIMESTAMP("Forward Reflection Probe Capture");
 				}
 				RENDER_TIMESTAMP("Forward Opaque");
@@ -3134,16 +2993,13 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 			RD::get_singleton()->draw_command_end_label();
 		}
-		if (rb_data.is_valid() && !is_reflection_probe && (using_taa || using_upscaling))
-		{
-			if (rb_data->bLastTemporalDeferred != bUsedDeferred)
-			{
+		if (rb_data.is_valid() && !is_reflection_probe && (using_taa || using_upscaling)) {
+			if (rb_data->bLastTemporalDeferred != bUsedDeferred) {
 				rb_data->nHistoryGeneration = UINT64_MAX;
 			}
 			rb_data->bLastTemporalDeferred = bUsedDeferred;
 		}
-		if (!bUsedDeferred)
-		{
+		if (!bUsedDeferred) {
 			RENDER_TIMESTAMP("Forward Opaque End");
 		}
 	}
@@ -3472,8 +3328,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			const Transform3D &stCurrentCamera = p_render_data->scene_data->cam_transform;
 			const Transform3D &stPreviousCamera = p_render_data->scene_data->prev_cam_transform;
 			const bool bCameraCut = is_temporal_camera_cut(stCurrentCamera, stPreviousCamera);
-			if (rb_data->nHistoryGeneration != rb->nHistoryGeneration || bCameraCut)
-			{
+			if (rb_data->nHistoryGeneration != rb->nHistoryGeneration || bCameraCut) {
 				rb->clear_context(SNAME("taa"));
 			}
 			taa->process(rb, rb->get_base_data_format(), p_render_data->scene_data->z_near, p_render_data->scene_data->z_far);
@@ -3495,8 +3350,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 		const bool bShowAo = get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_SSAO && ridScreenAo.is_valid();
 		const bool bShowSsil = get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_SSIL && pre_opaque_effects.ssil_ready && rb->has_texture(RB_SCOPE_SSIL, RB_FINAL);
-		if (bShowAo || bShowSsil)
-		{
+		if (bShowAo || bShowSsil) {
 			const RID ridPreview = bShowAo ? ridScreenAo : rb->get_texture_slice(RB_SCOPE_SSIL, RB_FINAL, 0, 0);
 			const RID ridTarget = rb->get_render_target();
 			RendererRD::TextureStorage *pTextures = RendererRD::TextureStorage::get_singleton();
@@ -5219,8 +5073,7 @@ void RenderForwardClustered::_geometry_instance_add_surface_with_material(Geomet
 	GeometryInstanceSurfaceDataCache *sdcache = geometry_instance_surface_alloc.alloc();
 
 	sdcache->flags = flags;
-	if (bMaterialChain)
-	{
+	if (bMaterialChain) {
 		sdcache->flags |= GeometryInstanceSurfaceDataCache::FLAG_DEFERRED_MATERIAL_CHAIN;
 	}
 

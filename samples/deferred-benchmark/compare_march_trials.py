@@ -1,4 +1,5 @@
 """Compare paired March captures (NumPy/Pillow), or summarize paired performance samples."""
+
 import argparse
 import json
 from pathlib import Path
@@ -26,13 +27,18 @@ def pair_images(ref, candidate, name, width, height):
         change = np.max(np.abs(pixels - adjacent), axis=2) > np.maximum(magnitude * 0.08, 0.015)
         edges |= change | np.roll(change, -1, axis=axis)
     ldr = np.max(np.abs(photograph(ref / (name + ".png")) - photograph(candidate / (name + ".png"))), axis=2)
-    return {"hdr_rel_p95": float(np.quantile(relative[~edges], .95)),
-            "hdr_rel_p95_all": float(np.quantile(relative, .95)),
-            "hdr_abs_p95": float(np.quantile(delta, .95)), "hdr_abs_max": float(delta.max()),
-            "hdr_alpha_different": int(np.count_nonzero(reference[:, :, 3] != image[:, :, 3])),
-            "nonedge_pixels": int(np.count_nonzero(~edges)), "display_abs_p95": float(np.quantile(ldr, .95)),
-            "display_rgb_rmse": float(np.sqrt(np.mean((photograph(ref / (name + ".png")) -
-                                                     photograph(candidate / (name + ".png"))) ** 2)))}
+    return {
+        "hdr_rel_p95": float(np.quantile(relative[~edges], 0.95)),
+        "hdr_rel_p95_all": float(np.quantile(relative, 0.95)),
+        "hdr_abs_p95": float(np.quantile(delta, 0.95)),
+        "hdr_abs_max": float(delta.max()),
+        "hdr_alpha_different": int(np.count_nonzero(reference[:, :, 3] != image[:, :, 3])),
+        "nonedge_pixels": int(np.count_nonzero(~edges)),
+        "display_abs_p95": float(np.quantile(ldr, 0.95)),
+        "display_rgb_rmse": float(
+            np.sqrt(np.mean((photograph(ref / (name + ".png")) - photograph(candidate / (name + ".png"))) ** 2))
+        ),
+    }
 
 
 def main():
@@ -43,8 +49,10 @@ def main():
     summary = json.loads((args.trial / "summary.json").read_text())
     results = {}
     for driver in sorted({run["driver"] for run in summary["runs"]}):
-        groups = {mode: [run for run in summary["runs"] if run["driver"] == driver and run["mode"] == mode]
-                  for mode in ("forward", "deferred")}
+        groups = {
+            mode: [run for run in summary["runs"] if run["driver"] == driver and run["mode"] == mode]
+            for mode in ("forward", "deferred")
+        }
         data = {"timing": {}, "captures": {}}
         for name in ("south", "overview", "crossing", "keep", "walk"):
             timing = {}
@@ -53,8 +61,10 @@ def main():
                 for mode, runs in groups.items():
                     block = np.asarray([run["metrics"][name][metric] for run in runs])
                     columns[mode] = np.median(block, axis=0).tolist()
-                paired = np.asarray([np.subtract(d["metrics"][name][metric], f["metrics"][name][metric])
-                                     for f, d in zip(groups["forward"], groups["deferred"], strict=True)])
+                paired = np.asarray([
+                    np.subtract(d["metrics"][name][metric], f["metrics"][name][metric])
+                    for f, d in zip(groups["forward"], groups["deferred"], strict=True)
+                ])
                 columns["paired_delta_ms"] = paired.tolist()
                 timing[metric] = columns
             data["timing"][name] = timing
@@ -66,8 +76,10 @@ def main():
                     values = pair_images(fwd, deferred, name, *entry["size"])
                     values.update(markers=entry["markers"], mask_counts=entry["coverage_at_stride_4"])
                     data["captures"][name] = values
-                clips = [photograph(deferred / f"motion-{i:02}.png") -
-                         photograph(fwd / f"motion-{i:02}.png") for i in range(1, 4)]
+                clips = [
+                    photograph(deferred / f"motion-{i:02}.png") - photograph(fwd / f"motion-{i:02}.png")
+                    for i in range(1, 4)
+                ]
                 data["walk_temporal_delta_rms"] = float(np.sqrt(np.mean(np.diff(clips, axis=0) ** 2)))
         results[driver] = data
     args.output.write_text(json.dumps(results, indent=2, allow_nan=False), encoding="utf-8")

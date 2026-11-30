@@ -32,9 +32,9 @@ void main() {
 #define SPECULAR_SCHLICK_GGX
 
 #include "../half_inc.glsl"
-#include "../scene_data_inc.glsl"
 #include "../light_data_inc.glsl"
 #include "../oct_inc.glsl"
+#include "../scene_data_inc.glsl"
 #include "scene_ssao_inc.glsl"
 
 layout(location = 0) in vec2 view_uv;
@@ -44,10 +44,12 @@ layout(location = 0) out vec4 hdr_color;
 layout(set = 0, binding = 2) uniform sampler shadow_sampler;
 layout(set = 0, binding = 4, std430) restrict readonly buffer SpotBuffer {
 	LightData data[];
-} spot_lights;
+}
+spot_lights;
 layout(set = 0, binding = 7, std140) uniform DirectionalBuffer {
 	DirectionalLightData data[MAX_DIRECTIONAL_LIGHT_DATA_STRUCTS];
-} directional_lights;
+}
+directional_lights;
 layout(set = 1, binding = 5) uniform texture2D shadow_atlas;
 layout(set = 1, binding = 6) uniform texture2D directional_shadow_atlas;
 layout(set = 1, binding = 37) uniform texture2DArray contact_shadow_layers;
@@ -85,15 +87,18 @@ uint sc_directional_penumbra_shadow_samples() {
 
 layout(set = 0, binding = 3, std430) restrict readonly buffer OmniBuffer {
 	LightData data[];
-} omni_lights;
+}
+omni_lights;
 layout(set = 0, binding = 6, std430) restrict readonly buffer ReflectionProbeData {
 	ReflectionData data[];
-} reflections;
+}
+reflections;
 layout(set = 0, binding = 17) uniform texture2D dfg;
 layout(set = 1, binding = 4) uniform texture2DArray reflection_atlas;
 layout(set = 1, binding = 0, std140) uniform SceneBlock {
 	SceneData data;
-} scene_data_block;
+}
+scene_data_block;
 
 #define scene scene_data_block.data
 layout(set = 1, binding = 1, std140) uniform ClusterLayout {

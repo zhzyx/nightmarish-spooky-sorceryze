@@ -36,14 +36,12 @@
 #include "servers/rendering/renderer_rd/cluster_builder_rd.h"
 #include "servers/rendering/renderer_rd/effects/TemporalUpscaler.h"
 #include "servers/rendering/renderer_rd/effects/fsr2.h"
-#include "servers/rendering/renderer_rd/effects/TemporalUpscaler.h"
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
 #include "servers/rendering/renderer_rd/effects/ss_effects.h"
 #include "servers/rendering/renderer_rd/effects/taa.h"
 #include "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h"
 #include "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
-#include "servers/rendering/renderer_rd/TerrainGPUDrivenRD.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl.gen.h"
 
@@ -508,8 +506,7 @@ private:
 		uint32_t repeat;
 	};
 
-	struct DeferredDraw
-	{
+	struct DeferredDraw {
 		RID ridPipeline;
 		RID ridVertexArray;
 		RID ridIndexArray;

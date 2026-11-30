@@ -1,4 +1,5 @@
 """Rebuild paired reflection timings from timing.json and raw process manifests."""
+
 import argparse
 import json
 import math
@@ -29,29 +30,41 @@ def summarize(folder, report, archive):
         if len(rows) != 90:
             raise ValueError(f"Expected 90 frames in {name}")
         # Combine GPU intervals per frame before taking their quantiles.
-        owned_stage = [row["gbuffer_gpu_ms"] + row["deferred_light_gpu_ms"] for row in rows
-                       if r["cell"].startswith("D-") and "gbuffer_gpu_ms" in row and "deferred_light_gpu_ms" in row]
+        owned_stage = [
+            row["gbuffer_gpu_ms"] + row["deferred_light_gpu_ms"]
+            for row in rows
+            if r["cell"].startswith("D-") and "gbuffer_gpu_ms" in row and "deferred_light_gpu_ms" in row
+        ]
         if r["cell"].startswith("F-"):
             owned_stage = [row["forward_opaque_gpu_ms"] for row in rows if "forward_opaque_gpu_ms" in row]
-        r["stats"]["opaque_stages_gpu_ms"] = {"n": len(owned_stage), "p50": percentile(owned_stage,.5),
-                                               "p95": percentile(owned_stage,.95)}
-        capture[name] = {k: r[k] for k in ("routes", "ssr_frames", "probe_faces", "probe_filters",
-                                           "frames_with_probe_capture")}
+        r["stats"]["opaque_stages_gpu_ms"] = {
+            "n": len(owned_stage),
+            "p50": percentile(owned_stage, 0.5),
+            "p95": percentile(owned_stage, 0.95),
+        }
+        capture[name] = {
+            k: r[k] for k in ("routes", "ssr_frames", "probe_faces", "probe_filters", "frames_with_probe_capture")
+        }
         for label, with_work in (("capture_or_filter", True), ("without_capture_and_filter", False)):
-            subset = [row for row in rows if bool(row.get("reflection_faces") or row.get("reflection_filters")) == with_work]
+            subset = [
+                row for row in rows if bool(row.get("reflection_faces") or row.get("reflection_filters")) == with_work
+            ]
             if subset:
                 capture[name][label] = {"frames": len(subset)}
                 for metric in ("frame_gpu_ms", "viewport_gpu_ms", "wall_ms", "draw_submit_ms"):
                     values = [row[metric] for row in subset if metric in row]
                     if values:
-                        capture[name][label][metric] = {"p95": percentile(values, .95), "max": max(values)}
+                        capture[name][label][metric] = {"p95": percentile(values, 0.95), "max": max(values)}
     group = next(iter(report["groups"].values()))
     for cell in cells:
         group[cell]["opaque_stages_gpu_ms"] = {}
         for q in ("p50", "p95"):
             values = [index[cell, i]["stats"]["opaque_stages_gpu_ms"][q] for i in range(1, 5)]
-            group[cell]["opaque_stages_gpu_ms"][q] = None if None in values else {
-                "median": statistics.median(values), "same_path_span": max(values) - min(values)}
+            group[cell]["opaque_stages_gpu_ms"][q] = (
+                None
+                if None in values
+                else {"median": statistics.median(values), "same_path_span": max(values) - min(values)}
+            )
     configs = sorted({cell[2:] for cell in cells})
     pairs = [(f"D-{c}", f"F-{c}") for c in configs]
     pairs += [(f"{m}-{c}", f"{m}-off") for m in "FD" for c in configs if c != "off"]
@@ -81,9 +94,15 @@ def summarize(folder, report, archive):
                 if len(costs) == 2:
                     comparison[f"{metric}_{q}"] = compare(*costs)
     archive.write(folder / "timing.json", f"{folder.name}/timing.json")
-    return {"binary_sha256": report["binary_sha256"], "adapter": runs[0]["adapter"], "groups": report["groups"],
-            "failures": report["failures"], "observed_work": capture, "comparisons": comparisons,
-            "ssr_static_probe": report.get("ssr_static_probe")}
+    return {
+        "binary_sha256": report["binary_sha256"],
+        "adapter": runs[0]["adapter"],
+        "groups": report["groups"],
+        "failures": report["failures"],
+        "observed_work": capture,
+        "comparisons": comparisons,
+        "ssr_static_probe": report.get("ssr_static_probe"),
+    }
 
 
 def main():
@@ -92,10 +111,16 @@ def main():
     p.add_argument("output", type=Path)
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    names = [name for driver in ("d3d12", "vulkan") for name in (
-        *(f"{prefix}probe-timing-{driver}-{n}" for prefix in ("", "optimized-") for n in (1, 64)),
-        *(f"ssr-timing-{driver}-{n}-{res}" for n in (1, 64) for res in ("full", "half")),
-        f"release-probe-timing-{driver}-64", f"ssr-combined-timing-{driver}")]
+    names = [
+        name
+        for driver in ("d3d12", "vulkan")
+        for name in (
+            *(f"{prefix}probe-timing-{driver}-{n}" for prefix in ("", "optimized-") for n in (1, 64)),
+            *(f"ssr-timing-{driver}-{n}-{res}" for n in (1, 64) for res in ("full", "half")),
+            f"release-probe-timing-{driver}-64",
+            f"ssr-combined-timing-{driver}",
+        )
+    ]
     groups = {}
     missing = []
     alerts = []
@@ -119,8 +144,13 @@ def main():
             for pair, comparison in g["comparisons"].items():
                 for metric, change in comparison.items():
                     if change["assessment"] == "slower_beyond_observed_range":
-                        alerts.append([name, pair, metric, change["median_paired_delta_ms"],
-                                       change["max_same_path_span_ms"]])
+                        alerts.append([
+                            name,
+                            pair,
+                            metric,
+                            change["median_paired_delta_ms"],
+                            change["max_same_path_span_ms"],
+                        ])
     temp.replace(zip_path)
     builds = {}
     for name, new in groups.items():
@@ -131,15 +161,36 @@ def main():
         for pair, metrics in new["comparisons"].items():
             if not pair.startswith("("):
                 continue
-            changes[pair] = {m: {"old_ms": old["comparisons"][pair][m]["median_paired_delta_ms"],
-                                  "new_ms": v["median_paired_delta_ms"],
-                                  "difference_ms": round(v["median_paired_delta_ms"] - old["comparisons"][pair][m]["median_paired_delta_ms"], 6)}
-                             for m, v in metrics.items() if m in old["comparisons"][pair]}
-        builds[name] = {"old_sha256": old["binary_sha256"], "new_sha256": new["binary_sha256"],
-                        "incremental_deferred_over_forward": changes}
+            changes[pair] = {
+                m: {
+                    "old_ms": old["comparisons"][pair][m]["median_paired_delta_ms"],
+                    "new_ms": v["median_paired_delta_ms"],
+                    "difference_ms": round(
+                        v["median_paired_delta_ms"] - old["comparisons"][pair][m]["median_paired_delta_ms"], 6
+                    ),
+                }
+                for m, v in metrics.items()
+                if m in old["comparisons"][pair]
+            }
+        builds[name] = {
+            "old_sha256": old["binary_sha256"],
+            "new_sha256": new["binary_sha256"],
+            "incremental_deferred_over_forward": changes,
+        }
     dest = args.output / "performance.json"
-    dest.with_suffix(".tmp").write_text(json.dumps({"missing": missing, "groups": groups, "slower": alerts, "probe_builds_separate_batches": builds,
-        "method": "Per process 90 measured frames after 80 warmup. Four rounds paired by round index. Positive delta means left slower. A change exceeds observed range only when all four differences have the same sign and their median exceeds the larger within-cell four-round range. On/off includes the cost of enabling the effect. GPU stage timestamps are not additive to CPU or wall time."}, indent=2), encoding="utf8")
+    dest.with_suffix(".tmp").write_text(
+        json.dumps(
+            {
+                "missing": missing,
+                "groups": groups,
+                "slower": alerts,
+                "probe_builds_separate_batches": builds,
+                "method": "Per process 90 measured frames after 80 warmup. Four rounds paired by round index. Positive delta means left slower. A change exceeds observed range only when all four differences have the same sign and their median exceeds the larger within-cell four-round range. On/off includes the cost of enabling the effect. GPU stage timestamps are not additive to CPU or wall time.",
+            },
+            indent=2,
+        ),
+        encoding="utf8",
+    )
     dest.with_suffix(".tmp").replace(dest)
     print(f"{len(groups)}/{len(names)} groups; {len(alerts)} slower metrics")
 

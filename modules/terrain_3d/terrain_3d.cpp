@@ -45,6 +45,7 @@
 #include "core/config/project_settings.h"
 #include "core/io/resource_loader.h"
 #include "core/os/os.h"
+#include "scene/3d/camera_3d.h"
 #include "scene/3d/label_3d.h"
 #include "scene/main/viewport.h"
 #include "scene/resources/3d/primitive_meshes.h"
@@ -52,9 +53,6 @@
 #include "scene/resources/environment.h"
 #include "scene/resources/material.h"
 #include "scene/resources/surface_tool.h"
-#include "scene/3d/camera_3d.h"
-#include "scene/main/viewport.h"
-#include "scene/resources/3d/world_3d.h"
 #include "servers/physics_3d/direct_states/physics_direct_space_state_3d.h"
 #include "servers/rendering/rendering_device.h"
 
@@ -374,15 +372,11 @@ void Terrain3D::UpdateQuadtreeMaps() {
 		pGpuDriven->UpdateInstance();
 		// The height texture may have changed in place. The previous surface
 		// can no longer be reconstructed from the current GPU tile list.
-		if (is_inside_tree() && is_visible_in_tree())
-		{
+		if (is_inside_tree() && is_visible_in_tree()) {
 			const Ref<World3D> refWorld = get_world_3d();
-			if (refWorld.is_valid())
-			{
-				for (Camera3D *pCamera : refWorld->get_cameras())
-				{
-					if (pCamera->is_current() && (pCamera->get_cull_mask() & get_render_layers()))
-					{
+			if (refWorld.is_valid()) {
+				for (Camera3D *pCamera : refWorld->get_cameras()) {
+					if (pCamera->is_current() && (pCamera->get_cull_mask() & get_render_layers())) {
 						pCamera->get_viewport()->ResetUpscalingHistory();
 					}
 				}

@@ -71,4 +71,4 @@ D3D12 的 64 点光简单 SSR 场景中，两条路径都保留一个静态探�
 
 基准目录提供探针驱逐、SSR 全／半分辨率、特性组合及交错计时命令。像素比较在内部线性 HDR 上完成。图中颜色经过同一显示曲线，差分图使用单独标注的尺度。正式 GPU 计时关闭读回。[本地运行命令](../samples/deferred-benchmark/README.md) · `final-sources-and-fixtures.zip`（采集原件） · [受控场景效果图](../data-collection/issue2251-deferred-reflections/reflection-readback.png)
 
-基于远端 main 集成后的编辑器另做双后端复验。复杂地形、探针及图集升格、两种分辨率 SSR、SSAO 和 March 原生 TAA 的七组运行均通过。[合入候选的信息及实测回执](../data-collection/issue2251-deferred-reflections/main-integration-retest.json)
+基于远端 main 集成后的编辑器另做双后端复验。复杂地形、探针及图集升格、两种分辨率 SSR、SSAO 和 March 原生 TAA 的七组运行均通过。[合入候选的信息及实测回执](../data-collection/issue2251-deferred-reflections/main-integration-retest.json) 通过格式检查修正后重建编辑器，并复跑相同七组验证。[最终签发候选复验](../data-collection/issue2251-deferred-reflections/main-integration-retest-formatting.json)

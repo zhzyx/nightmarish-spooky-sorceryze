@@ -2363,7 +2363,6 @@ void fragment_shader(in SceneData scene_data) {
 					direct_specular_light *= mix(1.0, shadow, specular_light_interp.a);
 #endif
 
-
 					//process sscs
 					if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS) && directional_lights.data[i].sscs_index != 0xFFFFFFFF) {
 #ifdef USE_MULTIVIEW

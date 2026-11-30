@@ -1339,7 +1339,6 @@ RID SSEffects::generate_ssao(Ref<RenderSceneBuffersRD> p_render_buffers, SSAORen
 		// remember each instance of the uniform set.
 		RID gather_uniform_set;
 		{
-
 			RD::Uniform u_depth_texture_view;
 			u_depth_texture_view.uniform_type = RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE;
 			u_depth_texture_view.binding = 0;
@@ -1577,24 +1576,20 @@ bool SSEffects::ssr_allocate_buffers(Ref<RenderSceneBuffersRD> p_render_buffers,
 	if (p_render_buffers->create_texture(RB_SCOPE_SSR, RB_HIZ, RD::DATA_FORMAT_R32_SFLOAT, usage, RD::TEXTURE_SAMPLES_1, size, view_count, levels).is_null() ||
 			p_render_buffers->create_texture(RB_SCOPE_SSR, RB_SSR, p_color_format, usage, RD::TEXTURE_SAMPLES_1, size, view_count, levels).is_null() ||
 			p_render_buffers->create_texture(RB_SCOPE_SSR, RB_MIP_LEVEL, RD::DATA_FORMAT_R8_UNORM, usage, RD::TEXTURE_SAMPLES_1, size, view_count).is_null() ||
-			(ssr_half_size && (p_render_buffers->create_texture(RB_SCOPE_SSR, RB_NORMAL_ROUGHNESS, RD::DATA_FORMAT_R8G8B8A8_UNORM, usage, RD::TEXTURE_SAMPLES_1, size, view_count).is_null() ||
-					p_render_buffers->create_texture(RB_SCOPE_SSR, RB_FINAL, p_color_format, usage, RD::TEXTURE_SAMPLES_1, internal_size, view_count).is_null()))) {
+			(ssr_half_size && (p_render_buffers->create_texture(RB_SCOPE_SSR, RB_NORMAL_ROUGHNESS, RD::DATA_FORMAT_R8G8B8A8_UNORM, usage, RD::TEXTURE_SAMPLES_1, size, view_count).is_null() || p_render_buffers->create_texture(RB_SCOPE_SSR, RB_FINAL, p_color_format, usage, RD::TEXTURE_SAMPLES_1, internal_size, view_count).is_null()))) {
 		p_render_buffers->clear_context(RB_SCOPE_SSR);
 		return false;
 	}
 	return true;
 }
 
-static bool DispatchSsrPass(RID ridPipeline, RID ridSet, const void *pConstants, uint32_t nConstantSize, const Size2i &vSize)
-{
+static bool DispatchSsrPass(RID ridPipeline, RID ridSet, const void *pConstants, uint32_t nConstantSize, const Size2i &vSize) {
 	RD *pDevice = RD::get_singleton();
-	if (!pDevice->compute_pipeline_is_valid(ridPipeline) || !pDevice->uniform_set_is_valid(ridSet))
-	{
+	if (!pDevice->compute_pipeline_is_valid(ridPipeline) || !pDevice->uniform_set_is_valid(ridSet)) {
 		return false;
 	}
 	const RD::ComputeListID nList = pDevice->compute_list_begin();
-	if (nList == RD::INVALID_ID)
-	{
+	if (nList == RD::INVALID_ID) {
 		return false;
 	}
 	pDevice->compute_list_bind_compute_pipeline(nList, ridPipeline);
@@ -1788,7 +1783,6 @@ bool SSEffects::screen_space_reflection(Ref<RenderSceneBuffersRD> p_render_buffe
 	RID ssr_shader = ssr.ssr_shader.version_get_shader(ssr.ssr_shader_version, 0);
 
 	for (uint32_t v = 0; v < view_count; v++) {
-
 		ScreenSpaceReflectionPushConstant push_constant;
 		push_constant.screen_size[0] = p_ssr_buffers.size.width;
 		push_constant.screen_size[1] = p_ssr_buffers.size.height;
@@ -1860,8 +1854,6 @@ bool SSEffects::screen_space_reflection(Ref<RenderSceneBuffersRD> p_render_buffe
 		RID resolve_shader = ssr.resolve_shader.version_get_shader(ssr.resolve_shader_version, 0);
 
 		for (uint32_t v = 0; v < view_count; v++) {
-
-
 			ScreenSpaceReflectionResolvePushConstant push_constant;
 			push_constant.screen_size[0] = internal_size.x;
 			push_constant.screen_size[1] = internal_size.y;

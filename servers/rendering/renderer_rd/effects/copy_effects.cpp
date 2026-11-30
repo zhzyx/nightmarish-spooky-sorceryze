@@ -397,21 +397,18 @@ CopyEffects::~CopyEffects() {
 	singleton = nullptr;
 }
 
-bool CopyEffects::DispatchTextureCopy(CopyMode eMode, RID ridSource, RID ridDestination, const Size2i &vSize)
-{
+bool CopyEffects::DispatchTextureCopy(CopyMode eMode, RID ridSource, RID ridDestination, const Size2i &vSize) {
 	RD *pDevice = RD::get_singleton();
 	UniformSetCacheRD *pCache = UniformSetCacheRD::get_singleton();
 	MaterialStorage *pMaterials = MaterialStorage::get_singleton();
 	if (!pCache || !pMaterials || vSize.x <= 0 || vSize.y <= 0 ||
-			!pDevice->texture_is_valid(ridSource) || !pDevice->texture_is_valid(ridDestination))
-	{
+			!pDevice->texture_is_valid(ridSource) || !pDevice->texture_is_valid(ridDestination)) {
 		return false;
 	}
 	const RID ridShader = copy.shader.version_get_shader(copy.shader_version, eMode);
 	const RID ridPipeline = copy.pipelines[eMode].get_rid();
 	const RID ridSampler = pMaterials->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_LINEAR, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
-	if (ridShader.is_null() || !pDevice->compute_pipeline_is_valid(ridPipeline) || ridSampler.is_null())
-	{
+	if (ridShader.is_null() || !pDevice->compute_pipeline_is_valid(ridPipeline) || ridSampler.is_null()) {
 		return false;
 	}
 
@@ -419,14 +416,12 @@ bool CopyEffects::DispatchTextureCopy(CopyMode eMode, RID ridSource, RID ridDest
 	RD::Uniform stDestination(RD::UNIFORM_TYPE_IMAGE, 0, ridDestination);
 	const RID ridSourceSet = pCache->get_cache(ridShader, 0, stSource);
 	const RID ridDestinationSet = pCache->get_cache(ridShader, 3, stDestination);
-	if (!pDevice->uniform_set_is_valid(ridSourceSet) || !pDevice->uniform_set_is_valid(ridDestinationSet))
-	{
+	if (!pDevice->uniform_set_is_valid(ridSourceSet) || !pDevice->uniform_set_is_valid(ridDestinationSet)) {
 		return false;
 	}
 
 	const RD::ComputeListID nList = pDevice->compute_list_begin();
-	if (nList == RD::INVALID_ID)
-	{
+	if (nList == RD::INVALID_ID) {
 		return false;
 	}
 	pDevice->compute_list_bind_compute_pipeline(nList, ridPipeline);

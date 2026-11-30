@@ -1,4 +1,5 @@
 """Run the stock project with a real Windows RenderingDevice; Python 3.8+."""
+
 import argparse
 import array
 import collections
@@ -29,29 +30,80 @@ def get_args(argv=None):
     parser.add_argument("--mode", choices=("forward", "deferred", "both"), default="both")
     parser.add_argument("--phase", choices=("timing", "capture", "all"), default="timing")
     parser.add_argument("--lights", type=int, nargs="+", choices=(0, 1, 64, 256))
-    parser.add_argument("--scene", choices=("opaque", "transparent", "fallback", "sun", "sun-shadow", "omni-shadow", "spot-shadow", "terrain", "combined", "environment"), default="opaque")
+    parser.add_argument(
+        "--scene",
+        choices=(
+            "opaque",
+            "transparent",
+            "fallback",
+            "sun",
+            "sun-shadow",
+            "omni-shadow",
+            "spot-shadow",
+            "terrain",
+            "combined",
+            "environment",
+        ),
+        default="opaque",
+    )
     parser.add_argument("--driver", choices=("vulkan", "d3d12"), default="vulkan")
     parser.add_argument("--radiance-layout", choices=("array", "2d"), help="force the sky octahedral texture layout")
     parser.add_argument("--environment-sun", action="store_true", help="add a sun to the environment fixture")
-    parser.add_argument("--combined-reflections", action="store_true", help="enable a static local probe and half-resolution SSR in combined")
-    parser.add_argument("--ssao", action="store_true", help="enable SSAO and verify its marker and linear HDR contribution")
-    parser.add_argument("--ssao-contact-fixture", action="store_true", help="add a recessed contact corner and enable direct-light AO response for quality captures")
+    parser.add_argument(
+        "--combined-reflections",
+        action="store_true",
+        help="enable a static local probe and half-resolution SSR in combined",
+    )
+    parser.add_argument(
+        "--ssao", action="store_true", help="enable SSAO and verify its marker and linear HDR contribution"
+    )
+    parser.add_argument(
+        "--ssao-contact-fixture",
+        action="store_true",
+        help="add a recessed contact corner and enable direct-light AO response for quality captures",
+    )
     parser.add_argument("--ssao-quality", choices=("very-low", "low", "medium", "high", "ultra"), default="medium")
-    parser.add_argument("--ssao-full-size", action="store_true", help="compute the intermediate SSAO buffers at full quality resolution")
+    parser.add_argument(
+        "--ssao-full-size", action="store_true", help="compute the intermediate SSAO buffers at full quality resolution"
+    )
     parser.add_argument("--size", help="internal WIDTHxHEIGHT (default 1920x1080, smoke 320x180)")
     parser.add_argument("--warmup", type=int)
     parser.add_argument("--frames", type=int, help="distinct timed submissions per configuration")
-    parser.add_argument("--batch-size", type=int, default=128, help="static viewport submissions between main-loop yields")
+    parser.add_argument(
+        "--batch-size", type=int, default=128, help="static viewport submissions between main-loop yields"
+    )
     parser.add_argument("--repeat", type=int, default=1, help="alternate the A/B order between repeats")
     parser.add_argument("--timeout", type=float, default=300, help="seconds per engine invocation")
-    parser.add_argument("--with-glass", action="store_true", help="draw two overlapping transparent panes in the directional shadow test")
-    parser.add_argument("--two-suns", action="store_true", help="add a second shadowed directional light with a different direction and color")
+    parser.add_argument(
+        "--with-glass",
+        action="store_true",
+        help="draw two overlapping transparent panes in the directional shadow test",
+    )
+    parser.add_argument(
+        "--two-suns",
+        action="store_true",
+        help="add a second shadowed directional light with a different direction and color",
+    )
     parser.add_argument("--contact-shadows", action="store_true", help="test screen-space directional contact shadows")
-    parser.add_argument("--raw-terrain", action="store_true", help="supply a registered RD indexed indirect terrain instead of a Terrain3D MultiMesh")
-    parser.add_argument("--soft-shadows", action="store_true", help="use a finite angular/physical emitter in a shadow scene")
+    parser.add_argument(
+        "--raw-terrain",
+        action="store_true",
+        help="supply a registered RD indexed indirect terrain instead of a Terrain3D MultiMesh",
+    )
+    parser.add_argument(
+        "--soft-shadows", action="store_true", help="use a finite angular/physical emitter in a shadow scene"
+    )
     parser.add_argument("--omni-dual-paraboloid", action="store_true", help="use a dual-paraboloid omni shadow map")
-    parser.add_argument("--verify-lights", action="store_true", help="capture each single-light response and check its sum against the all-lights ROI")
-    parser.add_argument("--allow-legacy-forward", action="store_true", help="allow the stock Render Opaque Pass marker for a requested Forward run")
+    parser.add_argument(
+        "--verify-lights",
+        action="store_true",
+        help="capture each single-light response and check its sum against the all-lights ROI",
+    )
+    parser.add_argument(
+        "--allow-legacy-forward",
+        action="store_true",
+        help="allow the stock Render Opaque Pass marker for a requested Forward run",
+    )
     parser.add_argument("--smoke", action="store_true", help="use a small viewport and short run")
     args = parser.parse_args(argv)
     args.lights = list(dict.fromkeys(args.lights or ([1] if args.smoke else [1, 64, 256])))
@@ -61,7 +113,15 @@ def get_args(argv=None):
         args.width, args.height = map(int, (args.size or ("320x180" if args.smoke else "1920x1080")).lower().split("x"))
     except ValueError:
         parser.error("--size must be WIDTHxHEIGHT")
-    if args.width < 32 or args.height < 32 or args.warmup < 0 or args.frames < 1 or args.repeat < 1 or args.batch_size < 1 or args.timeout <= 0:
+    if (
+        args.width < 32
+        or args.height < 32
+        or args.warmup < 0
+        or args.frames < 1
+        or args.repeat < 1
+        or args.batch_size < 1
+        or args.timeout <= 0
+    ):
         parser.error("use dimensions >= 32, warmup >= 0, and positive frames/repeat/batch-size/timeout")
     if args.with_glass and args.scene not in ("sun-shadow", "environment"):
         parser.error("--with-glass requires sun-shadow or environment")
@@ -81,7 +141,7 @@ def get_args(argv=None):
         parser.error("--verify-lights requires --phase capture or --phase all")
     args.exe = args.exe.expanduser().resolve()
     if not args.exe.is_file():
-        parser.error("engine executable not found: {}".format(args.exe))
+        parser.error(f"engine executable not found: {args.exe}")
     if sys.platform != "win32":
         parser.error("the accepted benchmark host is Windows")
     return args
@@ -104,7 +164,7 @@ def output_dir(path):
         path = path.expanduser().resolve()
         path.mkdir(parents=True, exist_ok=True)
         if any(path.iterdir()):
-            raise ValueError("output directory must be empty: {}".format(path))
+            raise ValueError(f"output directory must be empty: {path}")
         return path
     base = HERE / "results"
     base.mkdir(exist_ok=True)
@@ -141,8 +201,11 @@ def summarize_timing(rows):
             for segment, value in frame["segments"].items():
                 segments[segment[:-3]].append(value)
         gaps = [frame["cpu_submit_gap_us"] for frame in frames if frame["cpu_submit_gap_us"] >= 0]
-        in_batch_gaps = [frame["cpu_submit_gap_us"] for frame in frames
-                         if frame["cpu_submit_gap_us"] >= 0 and not frame["yield_before_submit"]]
+        in_batch_gaps = [
+            frame["cpu_submit_gap_us"]
+            for frame in frames
+            if frame["cpu_submit_gap_us"] >= 0 and not frame["yield_before_submit"]
+        ]
         result[path] = {
             "gpu_ms": summarize([frame["gpu_ns"] for frame in frames], 1e6),
             "cpu_ms": summarize([frame["cpu_us"] for frame in frames], 1e3),
@@ -170,7 +233,11 @@ def clean_project_copies(projects):
     # deleting project trees and allow transient Windows directory leases to expire.
     pending = {}
     for directory, project in projects:
-        if project.is_symlink() or project.resolve().parent != directory.resolve() or not project.name.startswith("project-"):
+        if (
+            project.is_symlink()
+            or project.resolve().parent != directory.resolve()
+            or not project.name.startswith("project-")
+        ):
             raise ValueError("temporary project resolved outside its run directory")
         pending[project] = None
     deadline = time.monotonic() + 4.0
@@ -190,18 +257,30 @@ def clean_project_copies(projects):
     return [{"project": str(project), "error": error} for project, error in pending.items()]
 
 
-
 def run_engine(args, directory, request, count, phase, project_copies):
     directory.mkdir()
     config = {
-        "width": args.width, "height": args.height, "lights": count,
-        "mode": phase, "scene": args.scene, "frames": args.frames, "driver": args.driver,
-        "environment_sun": args.environment_sun, "ssao": args.ssao, "ssao_contact_fixture": args.ssao_contact_fixture,
-        "ssao_quality": args.ssao_quality, "ssao_half_size": not args.ssao_full_size,
-        "warmup": args.warmup, "timing_batch_size": args.batch_size,
+        "width": args.width,
+        "height": args.height,
+        "lights": count,
+        "mode": phase,
+        "scene": args.scene,
+        "frames": args.frames,
+        "driver": args.driver,
+        "environment_sun": args.environment_sun,
+        "ssao": args.ssao,
+        "ssao_contact_fixture": args.ssao_contact_fixture,
+        "ssao_quality": args.ssao_quality,
+        "ssao_half_size": not args.ssao_full_size,
+        "warmup": args.warmup,
+        "timing_batch_size": args.batch_size,
         "verify_lights": args.verify_lights and phase == "capture",
-        "contact_shadows": args.contact_shadows, "raw_terrain": args.raw_terrain, "two_suns": args.two_suns, "with_glass": args.with_glass,
-        "soft_shadows": args.soft_shadows, "omni_dual_paraboloid": args.omni_dual_paraboloid,
+        "contact_shadows": args.contact_shadows,
+        "raw_terrain": args.raw_terrain,
+        "two_suns": args.two_suns,
+        "with_glass": args.with_glass,
+        "soft_shadows": args.soft_shadows,
+        "omni_dual_paraboloid": args.omni_dual_paraboloid,
     }
     if args.combined_reflections:
         config["combined_reflections"] = True
@@ -228,12 +307,18 @@ def run_engine(args, directory, request, count, phase, project_copies):
     if source.count(PATH_SETTING + "=0") != 1:
         raise ValueError("expected one benchmark path setting in project.godot")
     if args.radiance_layout:
-        layout_setting = "reflections/sky_reflections/texture_array_reflections=" + str(args.radiance_layout == "array").lower()
+        layout_setting = (
+            "reflections/sky_reflections/texture_array_reflections=" + str(args.radiance_layout == "array").lower()
+        )
         source = source.replace("[rendering]\n", "[rendering]\n" + layout_setting + "\n", 1)
     if args.ssao:
         quality = ("very-low", "low", "medium", "high", "ultra").index(args.ssao_quality)
         half_size = str(not args.ssao_full_size).lower()
-        source = source.replace("[rendering]\n", f"[rendering]\nenvironment/ssao/quality={quality}\nenvironment/ssao/half_size={half_size}\n", 1)
+        source = source.replace(
+            "[rendering]\n",
+            f"[rendering]\nenvironment/ssao/quality={quality}\nenvironment/ssao/half_size={half_size}\n",
+            1,
+        )
     if args.contact_shadows:
         source = source.replace("[rendering]\n", "[rendering]\nlights_and_shadows/contact_shadow/enabled=true\n", 1)
     if args.combined_reflections:
@@ -241,20 +326,48 @@ def run_engine(args, directory, request, count, phase, project_copies):
     settings.write_text(source.replace(PATH_SETTING + "=0", configured), encoding="utf-8")
     (directory / "project.godot").write_text(settings.read_text(encoding="utf-8"), encoding="utf-8")
     command = [
-        str(args.exe), "--path", str(project), "--rendering-method", "forward_plus",
-        "--rendering-driver", args.driver, "--audio-driver", "Dummy",
-        "--disable-render-loop", "--gpu-profile", "--max-fps", "0",
-        "--log-file", str(directory / "engine.log"),
+        str(args.exe),
+        "--path",
+        str(project),
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        args.driver,
+        "--audio-driver",
+        "Dummy",
+        "--disable-render-loop",
+        "--gpu-profile",
+        "--max-fps",
+        "0",
+        "--log-file",
+        str(directory / "engine.log"),
     ]
     save_json(directory / "invocation.json", {"command": command, "config": config, "expected_path": expected})
     with (directory / "process.log").open("wb") as log:
-        proc = subprocess.run(command, cwd=directory, env=env, stdout=log, stderr=subprocess.STDOUT,
-                              startupinfo=startup, timeout=args.timeout, check=False)
-    logs = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in
-                     (directory / "process.log", directory / "engine.log") if path.exists())
-    engine_error = next((line for line in logs.splitlines() if line.lstrip().startswith(("ERROR:", "SCRIPT ERROR:"))), None)
+        proc = subprocess.run(
+            command,
+            cwd=directory,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            startupinfo=startup,
+            timeout=args.timeout,
+            check=False,
+        )
+    logs = "\n".join(
+        path.read_text(encoding="utf-8", errors="replace")
+        for path in (directory / "process.log", directory / "engine.log")
+        if path.exists()
+    )
+    engine_error = next(
+        (line for line in logs.splitlines() if line.lstrip().startswith(("ERROR:", "SCRIPT ERROR:"))), None
+    )
     if proc.returncode != 0 or engine_error:
-        raise ValueError("engine exit {}: {}; see {}".format(proc.returncode, engine_error or "abnormal exit", directory / "engine.log"))
+        raise ValueError(
+            "engine exit {}: {}; see {}".format(
+                proc.returncode, engine_error or "abnormal exit", directory / "engine.log"
+            )
+        )
     manifest = json.loads((directory / "run.json").read_text(encoding="utf-8"))
     if manifest.get("failure"):
         raise ValueError(manifest["failure"])
@@ -286,12 +399,21 @@ def run_engine(args, directory, request, count, phase, project_copies):
         capture_markers = manifest["capture_frame"]["marker_start_ns"]
         if args.combined_reflections:
             evidence = manifest.get("combined_probe_evidence", {})
-            evidence["engine_log_filter_step_markers"] = (directory / "engine.log").read_text(
-                encoding="utf-8", errors="replace").count("Post-Process ReflectionProbe, Step ")
-            capture_or_filter = (evidence.get("forward_capture_markers") or evidence.get("filter_steps")
-                                 or evidence["engine_log_filter_step_markers"])
-            if ("SSR Result Ready" not in capture_markers
-                    or not capture_or_filter or not evidence.get("mask_control", {}).get("changed_samples")):
+            evidence["engine_log_filter_step_markers"] = (
+                (directory / "engine.log")
+                .read_text(encoding="utf-8", errors="replace")
+                .count("Post-Process ReflectionProbe, Step ")
+            )
+            capture_or_filter = (
+                evidence.get("forward_capture_markers")
+                or evidence.get("filter_steps")
+                or evidence["engine_log_filter_step_markers"]
+            )
+            if (
+                "SSR Result Ready" not in capture_markers
+                or not capture_or_filter
+                or not evidence.get("mask_control", {}).get("changed_samples")
+            ):
                 raise ValueError(f"combined capture did not observe the required reflection evidence: {evidence}")
             result["combined_probe_evidence"] = evidence
         if ("Process SSAO" in capture_markers) != args.ssao:
@@ -305,8 +427,11 @@ def run_engine(args, directory, request, count, phase, project_copies):
         alpha = hdr[3::4]
         coverage = sum(value > 0.5 for value in alpha) / len(alpha)
         result.update({
-            "path_counts": counts, "hdr_stage": manifest["hdr_stage"], "roi": manifest["roi"],
-            "roi_all_lights": manifest["roi_all_lights"], "roi_dark": manifest.get("roi_dark"),
+            "path_counts": counts,
+            "hdr_stage": manifest["hdr_stage"],
+            "roi": manifest["roi"],
+            "roi_all_lights": manifest["roi_all_lights"],
+            "roi_dark": manifest.get("roi_dark"),
             "roi_verified_lights": manifest.get("roi_verified_lights"),
             "roi_additivity_error": manifest.get("roi_additivity_error"),
             "hdr_alpha_coverage": coverage,
@@ -317,7 +442,7 @@ def run_engine(args, directory, request, count, phase, project_copies):
     if legacy_allowed:
         allowed.add("forward_legacy")
     if set(counts) - allowed:
-        result["failure"] = "expected {}, observed {}".format(expected, counts)
+        result["failure"] = f"expected {expected}, observed {counts}"
     save_json(directory / "summary.json", result)
     return result
 
@@ -327,13 +452,13 @@ def read_rgba(directory, width, height, name="linear-hdr.rgba32f"):
     raw_path = directory / name
     expected_bytes = width * height * 16
     if raw_path.stat().st_size != expected_bytes:
-        raise ValueError("invalid linear HDR size: {}".format(raw_path))
+        raise ValueError(f"invalid linear HDR size: {raw_path}")
     with raw_path.open("rb") as stream:
         values.fromfile(stream, width * height * 4)
     if sys.byteorder != "little":
         values.byteswap()
     if any(not math.isfinite(value) for value in values):
-        raise ValueError("non-finite pixel in {}".format(raw_path))
+        raise ValueError(f"non-finite pixel in {raw_path}")
     return values
 
 
@@ -374,17 +499,24 @@ def compare_feature_controls(before, after, forward, deferred, left, right):
                     intersection += 1
                     if feature == "shadow":
                         shadow_samples.add(i)
-                    elif feature == "terrain" and min(left[i + 3], right[i + 3]) > 0.5 and max(f_off[i + 3], d_off[i + 3]) <= 0.5:
+                    elif (
+                        feature == "terrain"
+                        and min(left[i + 3], right[i + 3]) > 0.5
+                        and max(f_off[i + 3], d_off[i + 3]) <= 0.5
+                    ):
                         exposed_terrain.add(i)
-                scale = max(0.05, *left[i:i + 3], *f_off[i:i + 3])
+                scale = max(0.05, *left[i : i + 3], *f_off[i : i + 3])
                 relative.append(max(abs(a - b) for a, b in zip(f_diff, d_diff)) / scale)
         if not relative:
             raise ValueError("no affected pixels for " + feature)
         overlap = intersection / len(relative)
         difference = summarize(relative)
-        reports[feature] = {"affected_samples_union": len(relative), "mask_iou": overlap,
-                            "effect_relative_rgb": difference,
-                            "pass": overlap >= 0.95 and difference["p95"] <= HDR_P95_LIMIT}
+        reports[feature] = {
+            "affected_samples_union": len(relative),
+            "mask_iou": overlap,
+            "effect_relative_rgb": difference,
+            "pass": overlap >= 0.95 and difference["p95"] <= HDR_P95_LIMIT,
+        }
     if "shadow" in reports and "terrain" in reports:
         # At these pixels the receiver disappears when the actual terrain is hidden.
         count = len(shadow_samples & exposed_terrain)
@@ -419,19 +551,26 @@ def compare_hdr(forward, deferred):
             if in_roi:
                 roi_errors.append(relative)
             if sampled:
-                gradient = max(abs(left[index + c] - left[index + offset + c])
-                               for offset in (-4, 4, -row_channels, row_channels) for c in range(3))
+                gradient = max(
+                    abs(left[index + c] - left[index + offset + c])
+                    for offset in (-4, 4, -row_channels, row_channels)
+                    for c in range(3)
+                )
                 (edges if gradient > max(0.025, 0.10 * forward_peak) else interior).append(relative)
     report = {
-        "sample_stride": step, "interior_relative_rgb": summarize(interior),
+        "sample_stride": step,
+        "interior_relative_rgb": summarize(interior),
         "alpha_coverage_mismatch_pixels": sum((a > 0.5) != (b > 0.5) for a, b in zip(left[3::4], right[3::4])),
         "edge_relative_rgb": summarize(edges) if edges else None,
-        "roi_relative_rgb": summarize(roi_errors), "alpha_max_absolute": alpha_error_max,
+        "roi_relative_rgb": summarize(roi_errors),
+        "alpha_max_absolute": alpha_error_max,
         "goal_p95": HDR_P95_LIMIT,
     }
-    report["pass"] = (report["alpha_coverage_mismatch_pixels"] == 0
-                      and report["interior_relative_rgb"]["p95"] <= HDR_P95_LIMIT
-                      and report["roi_relative_rgb"]["p95"] <= HDR_P95_LIMIT)
+    report["pass"] = (
+        report["alpha_coverage_mismatch_pixels"] == 0
+        and report["interior_relative_rgb"]["p95"] <= HDR_P95_LIMIT
+        and report["roi_relative_rgb"]["p95"] <= HDR_P95_LIMIT
+    )
     if before.get("environment_regions"):
         if before["environment_regions"] != after.get("environment_regions"):
             raise ValueError("environment control regions changed between paths")
@@ -442,7 +581,7 @@ def compare_hdr(forward, deferred):
             for y in range(y0, y0 + h):
                 for x in range(x0, x0 + w):
                     index = 4 * (width * y + x)
-                    peak = max(0.05, *left[index:index + 3])
+                    peak = max(0.05, *left[index : index + 3])
                     errors.append(max(abs(left[index + c] - right[index + c]) for c in range(3)) / peak)
             report["environment_regions"][name] = summarize(errors)
             report["pass"] = report["pass"] and report["environment_regions"][name]["p95"] <= HDR_P95_LIMIT
@@ -469,7 +608,8 @@ def repeat_comparison(runs, count):
     spread = max(max(forward) - min(forward), max(deferred) - min(deferred))
     separated = min(forward) > max(deferred)
     return {
-        "pairs": len(pairs), "gpu_p50_forward_minus_deferred_ms": delta,
+        "pairs": len(pairs),
+        "gpu_p50_forward_minus_deferred_ms": delta,
         "max_same_path_p50_span_ms": spread,
         "gpu_p50_beyond_repeat_noise": (separated and delta > spread) if len(pairs) >= 2 else None,
     }
@@ -478,15 +618,21 @@ def repeat_comparison(runs, count):
 def main():
     args = get_args()
     output = output_dir(args.output)
-    print("Output: {}".format(output), flush=True)
+    print(f"Output: {output}", flush=True)
     modes = ["forward", "deferred"] if args.mode == "both" else [args.mode]
     phases = ["timing", "capture"] if args.phase == "all" else [args.phase]
     metadata = {
-        "engine_exe": str(args.exe), "engine_sha256": digest(args.exe),
-        "scene": args.scene, "size": [args.width, args.height],
-        "frames": args.frames, "warmup": args.warmup, "smoke": args.smoke,
+        "engine_exe": str(args.exe),
+        "engine_sha256": digest(args.exe),
+        "scene": args.scene,
+        "size": [args.width, args.height],
+        "frames": args.frames,
+        "warmup": args.warmup,
+        "smoke": args.smoke,
         "timing_batch_size": args.batch_size,
-        "runs": [], "hdr_comparisons": [], "repeat_comparisons": {},
+        "runs": [],
+        "hdr_comparisons": [],
+        "repeat_comparisons": {},
     }
     failures = 0
     project_copies = []
@@ -496,8 +642,14 @@ def main():
             for phase in phases:
                 captured = {}
                 for mode in order:
-                    directory = output / "r{}-{}-{:03}-{}".format(repeat, mode, count, phase)
-                    entry = {"repeat": repeat, "request": mode, "lights": count, "phase": phase, "directory": directory.name}
+                    directory = output / f"r{repeat}-{mode}-{count:03}-{phase}"
+                    entry = {
+                        "repeat": repeat,
+                        "request": mode,
+                        "lights": count,
+                        "phase": phase,
+                        "directory": directory.name,
+                    }
                     print(directory.name, flush=True)
                     try:
                         result = run_engine(args, directory, mode, count, phase, project_copies)
@@ -509,7 +661,7 @@ def main():
                     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
                         entry["failure"] = str(error)
                         failures += 1
-                        print("  FAILED: {}".format(error), file=sys.stderr, flush=True)
+                        print(f"  FAILED: {error}", file=sys.stderr, flush=True)
                     metadata["runs"].append(entry)
                     save_json(output / "summary.json", metadata)
                 if len(captured) == 2:

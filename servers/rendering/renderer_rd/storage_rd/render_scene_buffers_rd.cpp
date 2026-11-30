@@ -336,8 +336,7 @@ RID RenderSceneBuffersRD::create_texture_from_format(const StringName &p_context
 	}
 
 	const RID ridTexture = RD::get_singleton()->texture_create(p_texture_format, p_view);
-	if (ridTexture.is_null())
-	{
+	if (ridTexture.is_null()) {
 		return RID();
 	}
 	NamedTexture &named_texture = named_textures[key];
@@ -461,8 +460,7 @@ RID RenderSceneBuffersRD::get_texture_slice_view(const StringName &p_context, co
 
 	// create our slice
 	const RID slice = RD::get_singleton()->texture_create_shared_from_slice(p_view, named_texture.texture, p_layer, p_mipmap, p_mipmaps, slice_type, p_layers);
-	if (slice.is_null())
-	{
+	if (slice.is_null()) {
 		return RID();
 	}
 	named_texture.slices.insert(slice_key, slice);

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run each opaque ownership case in both paths, including equal-depth draw order."""
+
 import argparse
 import json
 import os
@@ -29,10 +30,28 @@ def run_case(executable, driver, output, mode, case, ssao):
         env["DEFERRED_BENCHMARK_OUTPUT"] = str(result)
         env["MIXED_FORWARD_REFERENCE"] = str(output / (driver + "-forward"))
         env["MIXED_SSAO"] = str(int(ssao))
-        args = [str(executable), "--path", str(project), "--rendering-method", "forward_plus",
-                "--rendering-driver", driver, "--verbose", "--disable-render-loop", "--gpu-profile", "--max-fps", "0",
-                "--disable-vsync", "--audio-driver", "Dummy", "--resolution", "320x180",
-                "--log-file", str(result / "engine.log"), f"res://{case}_fixture.tscn"]
+        args = [
+            str(executable),
+            "--path",
+            str(project),
+            "--rendering-method",
+            "forward_plus",
+            "--rendering-driver",
+            driver,
+            "--verbose",
+            "--disable-render-loop",
+            "--gpu-profile",
+            "--max-fps",
+            "0",
+            "--disable-vsync",
+            "--audio-driver",
+            "Dummy",
+            "--resolution",
+            "320x180",
+            "--log-file",
+            str(result / "engine.log"),
+            f"res://{case}_fixture.tscn",
+        ]
         startup = None
         if os.name == "nt":
             startup = subprocess.STARTUPINFO()
@@ -62,9 +81,12 @@ def main():
     executable = args.exe.resolve(strict=True)
     output = output_dir(args.output)
     reports = {}
-    for driver in (("vulkan", "d3d12") if args.driver == "both" else (args.driver,)):
+    for driver in ("vulkan", "d3d12") if args.driver == "both" else (args.driver,):
         reports[driver] = [run_case(executable, driver, output, mode, args.case, args.ssao) for mode in (0, 1)]
-    save_json(output / "summary.json", {"binary": str(executable), "sha256": digest(executable), "ssao": args.ssao, "drivers": reports})
+    save_json(
+        output / "summary.json",
+        {"binary": str(executable), "sha256": digest(executable), "ssao": args.ssao, "drivers": reports},
+    )
     print(output)
 
 

@@ -278,8 +278,7 @@ private:
 
 		Vector<Reflection> reflections;
 
-		bool OwnsSlot(int nIndex, RID ridInstance) const
-		{
+		bool OwnsSlot(int nIndex, RID ridInstance) const {
 			return nIndex >= 0 && nIndex < reflections.size() && reflections[nIndex].owner == ridInstance;
 		}
 

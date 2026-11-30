@@ -260,22 +260,19 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	bDeferredPrelitSurface = !uses_alpha_pass() && depth_draw == DEPTH_DRAW_OPAQUE && !stencil_enabled &&
 			!wireframe && !uses_point_size && !uses_sss && !uses_particle_trails && !uses_z_clip_scale &&
 			!writes_modelview_or_projection && !uses_position && !gen_code.defines.has("#define DEPTH_USED\n");
-	for (const String &strDefine : gen_code.defines)
-	{
+	for (const String &strDefine : gen_code.defines) {
 		if (strDefine != "#define DIFFUSE_BURLEY\n" && strDefine != "#define SPECULAR_SCHLICK_GGX\n" &&
 				strDefine != "#define UV_USED\n" && strDefine != "#define UV2_USED\n" &&
 				strDefine != "#define NORMAL_USED\n" && strDefine != "#define TANGENT_USED\n" &&
 				strDefine != "#define NORMAL_MAP_USED\n" && strDefine != "#define AO_USED\n" &&
 				strDefine != "#define COLOR_USED\n" && strDefine != "#define DO_SIDE_CHECK\n" &&
-				strDefine != "#define MODEL_MATRIX_USED\n")
-		{
+				strDefine != "#define MODEL_MATRIX_USED\n") {
 			bDeferredSurface = false;
 			// Registered terrain can displace its vertices in view space and use
 			// native per-tile attributes. Depth still uses the scene projection.
 			if (strDefine != "#define SKIP_TRANSFORM_USED\n" && strDefine != "#define ENABLE_INSTANCE_CUSTOM\n" &&
 					strDefine != "#define CUSTOM0_USED\n" && strDefine != "#define CUSTOM1_USED\n" &&
-					strDefine != "#define CUSTOM2_USED\n" && strDefine != "#define CUSTOM3_USED\n")
-			{
+					strDefine != "#define CUSTOM2_USED\n" && strDefine != "#define CUSTOM3_USED\n") {
 				bDeferredTerrainSurface = false;
 				break;
 			}
@@ -507,8 +504,7 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 			case PIPELINE_VERSION_GBUFFER_PRELIT:
 			case PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION:
 				blend_state = RD::PipelineColorBlendState::create_disabled((p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS) ? 6 : 5);
-				if (depth_pre_pass_enabled)
-				{
+				if (depth_pre_pass_enabled) {
 					depth_stencil_state.depth_compare_operator = RD::COMPARE_OP_EQUAL;
 					depth_stencil_state.enable_depth_write = false;
 				}
@@ -755,8 +751,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		dynamic_buffers.push_back(ShaderRD::DynamicBuffer::encode(RenderForwardClustered::RENDER_PASS_UNIFORM_SET, 2));
 		shader.initialize(shader_versions, p_defines, Vector<RD::PipelineImmutableSampler>(), dynamic_buffers);
 
-		if (int(GLOBAL_GET("rendering/renderer/forward_plus/opaque_shading")) == 1)
-		{
+		if (int(GLOBAL_GET("rendering/renderer/forward_plus/opaque_shading")) == 1) {
 			shader.enable_group(SHADER_GROUP_DEFERRED);
 		}
 		if (RendererCompositorRD::get_singleton()->is_xr_enabled()) {
