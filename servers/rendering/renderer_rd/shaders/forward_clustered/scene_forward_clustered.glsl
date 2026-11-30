@@ -111,7 +111,7 @@ layout(location = 5) out vec3 tangent_interp;
 layout(location = 6) out vec3 binormal_interp;
 #endif
 
-#ifdef MOTION_VECTORS
+#if defined(MOTION_VECTORS) || defined(GBUFFER_CAMERA_MOTION)
 layout(location = 7) out vec4 screen_position;
 layout(location = 8) out vec4 prev_screen_position;
 #endif
@@ -529,7 +529,7 @@ void vertex_shader(vec3 vertex_input,
 	combined_projected = combined_projection * vec4(vertex_interp, 1.0);
 #endif
 
-#ifdef MOTION_VECTORS
+#if defined(MOTION_VECTORS) || defined(GBUFFER_CAMERA_MOTION)
 	screen_pos = gl_Position;
 #endif
 
@@ -767,7 +767,8 @@ void _unpack_vertex_attributes(vec4 p_vertex_in, vec3 p_compressed_aabb_position
 
 void main() {
 	uint instance_index = draw_call.instance_index;
-	if (!sc_multimesh()) {
+	// All GPU-selected tiles of a raw terrain share its single scene record. The material still sees its real hardware INSTANCE_ID.
+	if (!sc_multimesh() && draw_call.multimesh_motion_vectors_previous_offset != 0xffffffffu) {
 		instance_index += INSTANCE_INDEX;
 	}
 
@@ -813,7 +814,7 @@ void main() {
 			instances.data[instance_index].prev_model_precision.xyz,
 #endif
 			prev_screen_position);
-#else
+#elif !defined(GBUFFER_CAMERA_MOTION)
 	// Unused output.
 	vec4 screen_position;
 #endif
@@ -857,6 +858,14 @@ void main() {
 #endif
 
 			screen_position);
+#ifdef GBUFFER_CAMERA_MOTION
+	// GPU terrain compaction may assign this tile a different slot next frame.
+	// Reproject the actual displaced surface instead of indexing an old slot.
+	vec4 view_pos = scene_data_block.data.inv_projection_matrix * screen_position;
+	vec3 world_pos = view_pos * scene_data_block.data.inv_view_matrix;
+	vec3 prev_view_pos = vec4(world_pos, view_pos.w) * scene_data_block.prev_data.view_matrix;
+	prev_screen_position = scene_data_block.prev_data.projection_matrix * vec4(prev_view_pos, view_pos.w);
+#endif
 }
 
 #[fragment]
@@ -928,7 +937,7 @@ layout(location = 5) in vec3 tangent_interp;
 layout(location = 6) in vec3 binormal_interp;
 #endif
 
-#ifdef MOTION_VECTORS
+#if defined(MOTION_VECTORS) || defined(GBUFFER_CAMERA_MOTION)
 layout(location = 7) in vec4 screen_position;
 layout(location = 8) in vec4 prev_screen_position;
 #endif
@@ -1000,7 +1009,16 @@ layout(set = MATERIAL_UNIFORM_SET, binding = 0, std140) uniform MaterialUniforms
 
 #GLOBALS
 
-#ifdef MODE_RENDER_DEPTH
+#if defined(MODE_RENDER_GBUFFER) || defined(MODE_RENDER_GBUFFER_PRELIT)
+layout(location = 0) out vec4 deferred_base;
+layout(location = 1) out vec2 deferred_normal;
+layout(location = 2) out vec4 deferred_surface;
+layout(location = 3) out vec4 deferred_emission;
+layout(location = 4) out uvec2 deferred_identity;
+#ifdef MODE_RENDER_GBUFFER_PRELIT
+#define frag_color deferred_base
+#endif
+#elif defined(MODE_RENDER_DEPTH)
 
 #ifdef MODE_RENDER_MATERIAL
 
@@ -1033,8 +1051,12 @@ layout(location = 0) out vec4 frag_color;
 
 #endif // RENDER DEPTH
 
-#ifdef MOTION_VECTORS
+#if defined(MOTION_VECTORS) || defined(GBUFFER_CAMERA_MOTION)
+#if defined(MODE_RENDER_GBUFFER) || defined(MODE_RENDER_GBUFFER_PRELIT)
+layout(location = 5) out vec2 motion_vector;
+#else
 layout(location = 2) out vec2 motion_vector;
+#endif
 #endif
 
 #include "../scene_forward_aa_inc.glsl"
@@ -1048,6 +1070,7 @@ layout(location = 2) out vec2 motion_vector;
 
 #include "../scene_forward_gi_inc.glsl"
 #include "../scene_forward_lights_inc.glsl"
+#include "scene_ssr_inc.glsl"
 
 #endif //!defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
@@ -1064,69 +1087,7 @@ vec4 volumetric_fog_process(vec2 screen_uv, float z) {
 	return texture(sampler3D(volumetric_fog_texture, SAMPLER_LINEAR_CLAMP), fog_pos);
 }
 
-vec4 fog_process(vec3 vertex) {
-	vec3 fog_color = scene_data_block.data.fog_light_color;
-
-	if (scene_data_block.data.fog_aerial_perspective > 0.0) {
-		vec3 sky_fog_color = vec3(0.0);
-		vec3 cube_view = scene_data_block.data.radiance_inverse_xform * vertex;
-		// mip_level always reads from the second mipmap and higher so the fog is always slightly blurred
-		float mip_level = mix(1.0 / MAX_ROUGHNESS_LOD, 1.0, 1.0 - (abs(vertex.z) - scene_data_block.data.z_near) / (scene_data_block.data.z_far - scene_data_block.data.z_near));
-#ifdef USE_RADIANCE_OCTMAP_ARRAY
-		float roughness_lod, blend;
-		blend = modf(mip_level * MAX_ROUGHNESS_LOD, roughness_lod);
-		float cube_lod = vec3_to_oct_lod(dFdx(cube_view), dFdy(cube_view), scene_data_block.data.radiance_pixel_size);
-		vec2 cube_uv = vec3_to_oct_with_border(cube_view, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-		vec3 sky_sample_a = textureLod(sampler2DArray(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(cube_uv, roughness_lod), cube_lod).rgb;
-		vec3 sky_sample_b = textureLod(sampler2DArray(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(cube_uv, roughness_lod + 1), cube_lod).rgb;
-		sky_fog_color = mix(sky_sample_a, sky_sample_b, blend);
-#else
-		float roughness_lod = mip_level * MAX_ROUGHNESS_LOD;
-		vec2 cube_uv = vec3_to_oct_with_border(cube_view, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-		sky_fog_color = textureLod(sampler2D(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), cube_uv, roughness_lod).rgb;
-#endif //USE_RADIANCE_OCTMAP_ARRAY
-		fog_color = mix(fog_color, sky_fog_color, scene_data_block.data.fog_aerial_perspective);
-	}
-
-	if (scene_data_block.data.fog_sun_scatter > 0.001) {
-		vec4 sun_scatter = vec4(0.0);
-		float sun_total = 0.0;
-		vec3 view = normalize(vertex);
-
-		for (uint i = 0; i < scene_data_block.data.directional_light_count; i++) {
-			vec3 light_color = directional_lights.data[i].color * directional_lights.data[i].energy;
-			float light_amount = pow(max(dot(view, directional_lights.data[i].direction), 0.0), 8.0);
-			fog_color += light_color * light_amount * scene_data_block.data.fog_sun_scatter;
-		}
-	}
-
-	float fog_amount = 0.0;
-
-	if (sc_use_depth_fog()) {
-		float fog_z = smoothstep(scene_data_block.data.fog_depth_begin, scene_data_block.data.fog_depth_end, length(vertex));
-		float fog_quad_amount = pow(fog_z, scene_data_block.data.fog_depth_curve) * scene_data_block.data.fog_density;
-		fog_amount = fog_quad_amount;
-	} else {
-		fog_amount = 1 - exp(min(0.0, -length(vertex) * scene_data_block.data.fog_density));
-	}
-
-	if (abs(scene_data_block.data.fog_height_density) >= 0.0001) {
-		mat4 inv_view_matrix = transpose(mat4(scene_data_block.data.inv_view_matrix[0],
-				scene_data_block.data.inv_view_matrix[1],
-				scene_data_block.data.inv_view_matrix[2],
-				vec4(0.0, 0.0, 0.0, 1.0)));
-
-		float y = (inv_view_matrix * vec4(vertex, 1.0)).y;
-
-		float y_dist = y - scene_data_block.data.fog_height;
-
-		float vfog_amount = 1.0 - exp(min(0.0, y_dist * scene_data_block.data.fog_height_density));
-
-		fog_amount = max(vfog_amount, fog_amount);
-	}
-
-	return vec4(fog_color, fog_amount);
-}
+#include "scene_environment_inc.glsl"
 
 void cluster_get_item_range(uint p_offset, out uint item_min, out uint item_max, out uint item_from, out uint item_to) {
 	uint item_min_max = cluster_buffer.data[p_offset];
@@ -1494,7 +1455,7 @@ void fragment_shader(in SceneData scene_data) {
 	// Draw "fixed" fog before volumetric fog to ensure volumetric fog can appear in front of the sky.
 
 	if (bool(scene_data.flags & SCENE_DATA_FLAGS_USE_FOG)) {
-		fog = fog_process(vertex);
+		fog = scene_environment_fog(vertex, scene_sky_lod(scene_data_block.data.radiance_inverse_xform * vertex));
 		// Premultiply by opacity and convert opacity to transmittance to match volumetric fog.
 		fog.rgb *= fog.a;
 		fog.a = 1.0 - fog.a;
@@ -1538,7 +1499,7 @@ void fragment_shader(in SceneData scene_data) {
 
 	/////////////////////// DECALS ////////////////////////////////
 
-#ifndef MODE_RENDER_DEPTH
+#if !defined(MODE_RENDER_DEPTH) && !defined(MODE_RENDER_GBUFFER)
 
 #ifdef USE_MULTIVIEW
 	uvec2 cluster_pos = uvec2(combined_uv.xy / scene_data.screen_pixel_size) >> implementation_data.cluster_shift;
@@ -1655,7 +1616,7 @@ void fragment_shader(in SceneData scene_data) {
 
 	//pack albedo until needed again, saves 2 VGPRs in the meantime
 
-#endif //not render depth
+#endif // Forward color pass
 	/////////////////////// LIGHTING //////////////////////////////
 
 #ifdef NORMAL_USED
@@ -1675,6 +1636,19 @@ void fragment_shader(in SceneData scene_data) {
 		}
 	}
 #endif
+#ifdef MODE_RENDER_GBUFFER
+	// The low word is an exact UNORM16 code. Bias the upper word so that even
+	// zero roughness produces a normal, exactly representable half in emission.a.
+	uint roughness_bits = floatBitsToUint(roughness);
+	float roughness_low = float(roughness_bits & 0xffffu) / 65535.0;
+	float roughness_high = unpackHalf2x16((roughness_bits >> 16u) + 0x0400u).x;
+	deferred_base = vec4(albedo, specular);
+	deferred_normal = vec3_to_oct(normal) * 2.0 - 1.0;
+	deferred_surface = vec4(roughness_low, metallic, ao, ao_light_affect);
+	deferred_emission = vec4(emission * scene_data.emissive_exposure_normalization, roughness_high);
+	uvec2 packed_normal = uvec2(round(clamp(vec3_to_oct(geo_normal), vec2(0.0), vec2(1.0)) * 4095.0));
+	deferred_identity = uvec2(instances.data[instance_index].layer_mask, 1u | (packed_normal.x << 8u) | (packed_normal.y << 20u));
+#else
 	//apply energy conservation
 
 	vec3 direct_specular_light = vec3(0.0, 0.0, 0.0);
@@ -1713,24 +1687,7 @@ void fragment_shader(in SceneData scene_data) {
 		float horizon = min(1.0 + dot(ref_vec, normal), 1.0);
 		ref_vec = scene_data.radiance_inverse_xform * ref_vec;
 
-#ifdef USE_RADIANCE_OCTMAP_ARRAY
-
-		float roughness_lod, blend;
-
-		blend = modf(sqrt(roughness) * MAX_ROUGHNESS_LOD, roughness_lod);
-
-		float ref_lod = vec3_to_oct_lod(dFdx(ref_vec), dFdy(ref_vec), scene_data_block.data.radiance_pixel_size);
-		vec2 ref_uv = vec3_to_oct_with_border(ref_vec, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-		vec3 indirect_sample_a = textureLod(sampler2DArray(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(ref_uv, roughness_lod), ref_lod).rgb;
-		vec3 indirect_sample_b = textureLod(sampler2DArray(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(ref_uv, roughness_lod + 1), ref_lod).rgb;
-		indirect_specular_light = mix(indirect_sample_a, indirect_sample_b, blend);
-
-#else
-		float roughness_lod = sqrt(roughness) * MAX_ROUGHNESS_LOD;
-		vec2 ref_uv = vec3_to_oct_with_border(ref_vec, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-		indirect_specular_light = textureLod(sampler2D(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), ref_uv, roughness_lod).rgb;
-
-#endif //USE_RADIANCE_OCTMAP_ARRAY
+		indirect_specular_light = sample_scene_sky(ref_vec, sqrt(roughness) * MAX_ROUGHNESS_LOD, scene_sky_lod(ref_vec), true);
 		indirect_specular_light *= scene_data.IBL_exposure_normalization;
 		indirect_specular_light *= horizon * horizon;
 		indirect_specular_light *= scene_data.ambient_light_color_energy.a;
@@ -1749,15 +1706,7 @@ void fragment_shader(in SceneData scene_data) {
 
 		if (bool(scene_data.flags & SCENE_DATA_FLAGS_USE_AMBIENT_CUBEMAP)) {
 			vec3 ambient_dir = scene_data.radiance_inverse_xform * indirect_normal;
-#ifdef USE_RADIANCE_OCTMAP_ARRAY
-			float ambient_lod = vec3_to_oct_lod(dFdx(ambient_dir), dFdy(ambient_dir), scene_data_block.data.radiance_pixel_size);
-			vec2 ambient_uv = vec3_to_oct_with_border(ambient_dir, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-			vec3 cubemap_ambient = textureLod(sampler2DArray(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(ambient_uv, MAX_ROUGHNESS_LOD), ambient_lod).rgb;
-#else
-			float roughness_lod = MAX_ROUGHNESS_LOD;
-			vec2 ambient_uv = vec3_to_oct_with_border(ambient_dir, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
-			vec3 cubemap_ambient = textureLod(sampler2D(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), ambient_uv, roughness_lod).rgb;
-#endif //USE_RADIANCE_OCTMAP_ARRAY
+			vec3 cubemap_ambient = sample_scene_sky(ambient_dir, MAX_ROUGHNESS_LOD, scene_sky_lod(ambient_dir), false);
 			cubemap_ambient *= scene_data.IBL_exposure_normalization;
 			ambient_light = mix(ambient_light, cubemap_ambient * scene_data.ambient_light_color_energy.a, scene_data.ambient_color_sky_mix);
 		}
@@ -2099,8 +2048,7 @@ void fragment_shader(in SceneData scene_data) {
 #else
 		float ssao = texture(sampler2D(ao_buffer, SAMPLER_LINEAR_CLAMP), screen_uv).r;
 #endif
-		ao = min(ao, ssao);
-		ao_light_affect = mix(ao_light_affect, max(ao_light_affect, implementation_data.ssao_light_affect), implementation_data.ssao_ao_affect);
+		apply_screen_space_ao(ssao, implementation_data.ssao_light_affect, implementation_data.ssao_ao_affect, ao, ao_light_affect);
 	}
 
 	{ // process reflections
@@ -2275,38 +2223,7 @@ void fragment_shader(in SceneData scene_data) {
 			ambient_light += ssil.rgb * albedo.rgb;
 		}
 
-		//process ssr
-		if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_SSR)) {
-			bool resolve_ssr = bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR);
-
-			float ssr_mip_level = 0.0;
-			if (resolve_ssr) {
-#ifdef USE_MULTIVIEW
-				ssr_mip_level = textureLod(sampler2DArray(ssr_mip_level_buffer, SAMPLER_NEAREST_CLAMP), vec3(screen_uv, ViewIndex), 0.0).x;
-#else
-				ssr_mip_level = textureLod(sampler2D(ssr_mip_level_buffer, SAMPLER_NEAREST_CLAMP), screen_uv, 0.0).x;
-#endif // USE_MULTIVIEW
-
-				ssr_mip_level *= 14.0;
-			}
-
-#ifdef USE_MULTIVIEW
-			vec4 ssr = textureLod(sampler2DArray(ssr_buffer, SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), vec3(screen_uv, ViewIndex), ssr_mip_level);
-#else
-			vec4 ssr = textureLod(sampler2D(ssr_buffer, SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), screen_uv, ssr_mip_level);
-#endif // USE_MULTIVIEW
-
-			if (resolve_ssr) {
-				const vec3 rec709_luminance_weights = vec3(0.2126, 0.7152, 0.0722);
-				ssr.rgb /= 1.0 - dot(ssr.rgb, rec709_luminance_weights);
-			}
-
-			// Apply fade when approaching 0.7 roughness to smoothen the harsh cutoff in the main SSR trace pass.
-			ssr *= smoothstep(0.0, 1.0, 1.0 - clamp((roughness - 0.6) / (0.7 - 0.6), 0.0, 1.0));
-
-			// Alpha is premultiplied.
-			indirect_specular_light = indirect_specular_light * (1.0 - ssr.a) + ssr.rgb;
-		}
+		indirect_specular_light = apply_screen_space_reflections(screen_uv, roughness, implementation_data.ss_effects_flags, indirect_specular_light);
 	}
 #endif // AMBIENT_LIGHT_DISABLED
 
@@ -2423,188 +2340,11 @@ void fragment_shader(in SceneData scene_data) {
 				float shadow = 1.0;
 
 				if (directional_lights.data[i].shadow_opacity > 0.001) {
-					float depth_z = -vertex.z;
-					vec3 light_dir = directional_lights.data[i].direction;
-					vec3 base_normal_bias = geo_normal * (1.0 - max(0.0, dot(light_dir, -geo_normal)));
-
-#define BIAS_FUNC(m_var, m_idx) \
-	m_var.xyz += light_dir * directional_lights.data[i].shadow_bias[m_idx]; \
-	vec3 normal_bias = base_normal_bias * directional_lights.data[i].shadow_normal_bias[m_idx]; \
-	normal_bias -= light_dir * dot(light_dir, normal_bias); \
-	m_var.xyz += normal_bias;
-
-					//version with soft shadows, more expensive
-					if (sc_use_directional_soft_shadows() && directional_lights.data[i].softshadow_angle > 0) {
-						uint blend_count = 0;
-						const uint blend_max = directional_lights.data[i].blend_splits ? 2 : 1;
-
-						if (depth_z < directional_lights.data[i].shadow_split_offsets.x) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 0)
-
-							vec4 pssm_coord = (directional_lights.data[i].shadow_matrix1 * v);
-							pssm_coord /= pssm_coord.w;
-
-							float range_pos = dot(directional_lights.data[i].direction, v.xyz);
-							float range_begin = directional_lights.data[i].shadow_range_begin.x;
-							float test_radius = (range_pos - range_begin) * directional_lights.data[i].softshadow_angle;
-							vec2 tex_scale = directional_lights.data[i].uv_scale1 * test_radius;
-							shadow = sample_directional_soft_shadow(directional_shadow_atlas, pssm_coord.xyz, tex_scale * directional_lights.data[i].soft_shadow_scale, scene_data.taa_frame_count);
-							blend_count++;
-						}
-
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.y) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 1)
-
-							vec4 pssm_coord = (directional_lights.data[i].shadow_matrix2 * v);
-							pssm_coord /= pssm_coord.w;
-
-							float range_pos = dot(directional_lights.data[i].direction, v.xyz);
-							float range_begin = directional_lights.data[i].shadow_range_begin.y;
-							float test_radius = (range_pos - range_begin) * directional_lights.data[i].softshadow_angle;
-							vec2 tex_scale = directional_lights.data[i].uv_scale2 * test_radius;
-							float s = sample_directional_soft_shadow(directional_shadow_atlas, pssm_coord.xyz, tex_scale * directional_lights.data[i].soft_shadow_scale, scene_data.taa_frame_count);
-
-							if (blend_count == 0) {
-								shadow = s;
-							} else {
-								//blend
-								float blend = smoothstep(0.0, directional_lights.data[i].shadow_split_offsets.x, depth_z);
-								shadow = mix(shadow, s, blend);
-							}
-
-							blend_count++;
-						}
-
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.z) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 2)
-
-							vec4 pssm_coord = (directional_lights.data[i].shadow_matrix3 * v);
-							pssm_coord /= pssm_coord.w;
-
-							float range_pos = dot(directional_lights.data[i].direction, v.xyz);
-							float range_begin = directional_lights.data[i].shadow_range_begin.z;
-							float test_radius = (range_pos - range_begin) * directional_lights.data[i].softshadow_angle;
-							vec2 tex_scale = directional_lights.data[i].uv_scale3 * test_radius;
-							float s = sample_directional_soft_shadow(directional_shadow_atlas, pssm_coord.xyz, tex_scale * directional_lights.data[i].soft_shadow_scale, scene_data.taa_frame_count);
-
-							if (blend_count == 0) {
-								shadow = s;
-							} else {
-								//blend
-								float blend = smoothstep(directional_lights.data[i].shadow_split_offsets.x, directional_lights.data[i].shadow_split_offsets.y, depth_z);
-								shadow = mix(shadow, s, blend);
-							}
-
-							blend_count++;
-						}
-
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.w) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 3)
-
-							vec4 pssm_coord = (directional_lights.data[i].shadow_matrix4 * v);
-							pssm_coord /= pssm_coord.w;
-
-							float range_pos = dot(directional_lights.data[i].direction, v.xyz);
-							float range_begin = directional_lights.data[i].shadow_range_begin.w;
-							float test_radius = (range_pos - range_begin) * directional_lights.data[i].softshadow_angle;
-							vec2 tex_scale = directional_lights.data[i].uv_scale4 * test_radius;
-							float s = sample_directional_soft_shadow(directional_shadow_atlas, pssm_coord.xyz, tex_scale * directional_lights.data[i].soft_shadow_scale, scene_data.taa_frame_count);
-
-							if (blend_count == 0) {
-								shadow = s;
-							} else {
-								//blend
-								float blend = smoothstep(directional_lights.data[i].shadow_split_offsets.y, directional_lights.data[i].shadow_split_offsets.z, depth_z);
-								shadow = mix(shadow, s, blend);
-							}
-						}
-
-					} else { //no soft shadows
-
-						vec4 pssm_coord;
-						float blur_factor;
-
-						if (depth_z < directional_lights.data[i].shadow_split_offsets.x) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 0)
-
-							pssm_coord = (directional_lights.data[i].shadow_matrix1 * v);
-							blur_factor = 1.0;
-						} else if (depth_z < directional_lights.data[i].shadow_split_offsets.y) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 1)
-
-							pssm_coord = (directional_lights.data[i].shadow_matrix2 * v);
-							// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-							blur_factor = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.y;
-						} else if (depth_z < directional_lights.data[i].shadow_split_offsets.z) {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 2)
-
-							pssm_coord = (directional_lights.data[i].shadow_matrix3 * v);
-							// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-							blur_factor = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.z;
-						} else {
-							vec4 v = vec4(vertex, 1.0);
-
-							BIAS_FUNC(v, 3)
-
-							pssm_coord = (directional_lights.data[i].shadow_matrix4 * v);
-							// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-							blur_factor = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.w;
-						}
-
-						pssm_coord /= pssm_coord.w;
-
-						shadow = sample_directional_pcf_shadow(directional_shadow_atlas, scene_data.directional_shadow_pixel_size * directional_lights.data[i].soft_shadow_scale * (blur_factor + (1.0 - blur_factor) * float(directional_lights.data[i].blend_splits)), pssm_coord, scene_data.taa_frame_count);
-
-						if (directional_lights.data[i].blend_splits) {
-							float pssm_blend;
-							float blur_factor2;
-
-							if (depth_z < directional_lights.data[i].shadow_split_offsets.x) {
-								vec4 v = vec4(vertex, 1.0);
-								BIAS_FUNC(v, 1)
-								pssm_coord = (directional_lights.data[i].shadow_matrix2 * v);
-								pssm_blend = smoothstep(directional_lights.data[i].shadow_split_offsets.x - directional_lights.data[i].shadow_split_offsets.x * 0.1, directional_lights.data[i].shadow_split_offsets.x, depth_z);
-								// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-								blur_factor2 = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.y;
-							} else if (depth_z < directional_lights.data[i].shadow_split_offsets.y) {
-								vec4 v = vec4(vertex, 1.0);
-								BIAS_FUNC(v, 2)
-								pssm_coord = (directional_lights.data[i].shadow_matrix3 * v);
-								pssm_blend = smoothstep(directional_lights.data[i].shadow_split_offsets.y - directional_lights.data[i].shadow_split_offsets.y * 0.1, directional_lights.data[i].shadow_split_offsets.y, depth_z);
-								// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-								blur_factor2 = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.z;
-							} else if (depth_z < directional_lights.data[i].shadow_split_offsets.z) {
-								vec4 v = vec4(vertex, 1.0);
-								BIAS_FUNC(v, 3)
-								pssm_coord = (directional_lights.data[i].shadow_matrix4 * v);
-								pssm_blend = smoothstep(directional_lights.data[i].shadow_split_offsets.z - directional_lights.data[i].shadow_split_offsets.z * 0.1, directional_lights.data[i].shadow_split_offsets.z, depth_z);
-								// Adjust shadow blur with reference to the first split to reduce discrepancy between shadow splits.
-								blur_factor2 = directional_lights.data[i].shadow_split_offsets.x / directional_lights.data[i].shadow_split_offsets.w;
-							} else {
-								pssm_blend = 0.0; //if no blend, same coord will be used (divide by z will result in same value, and already cached)
-								blur_factor2 = 1.0;
-							}
-
-							pssm_coord /= pssm_coord.w;
-
-							float shadow2 = sample_directional_pcf_shadow(directional_shadow_atlas, scene_data.directional_shadow_pixel_size * directional_lights.data[i].soft_shadow_scale * (blur_factor2 + (1.0 - blur_factor2) * float(directional_lights.data[i].blend_splits)), pssm_coord, scene_data.taa_frame_count);
-							shadow = mix(shadow, shadow2, pssm_blend);
-						}
-					}
+#define CASCADE_LIGHT directional_lights.data[i]
+#define CASCADE_SCENE scene_data
+#include "../directional_shadow_cascades_inc.glsl"
+#undef CASCADE_SCENE
+#undef CASCADE_LIGHT
 
 #ifdef USE_LIGHTMAP
 					if (shadowmask_mode == LIGHTMAP_SHADOWMASK_MODE_REPLACE) {
@@ -2623,7 +2363,6 @@ void fragment_shader(in SceneData scene_data) {
 					direct_specular_light *= mix(1.0, shadow, specular_light_interp.a);
 #endif
 
-#undef BIAS_FUNC
 
 					//process sscs
 					if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS) && directional_lights.data[i].sscs_index != 0xFFFFFFFF) {
@@ -3192,10 +2931,20 @@ void fragment_shader(in SceneData scene_data) {
 	frag_color.rgb *= premul_alpha;
 #endif //PREMUL_ALPHA_USED
 
+#ifdef MODE_RENDER_GBUFFER_PRELIT
+	// The normal forward color above is already lit and fogged. The shared MRT depth
+	// test resolves the owner in the original order, including coplanar surfaces.
+	deferred_normal = vec2(0.0);
+	deferred_surface = vec4(0.0);
+	deferred_emission = vec4(0.0);
+	deferred_identity = uvec2(instances.data[instance_index].layer_mask, 2u);
+#endif
+
 #endif //MODE_SEPARATE_SPECULAR
 
 #endif //MODE_RENDER_DEPTH
-#ifdef MOTION_VECTORS
+#endif // MODE_RENDER_GBUFFER
+#if defined(MOTION_VECTORS) || defined(GBUFFER_CAMERA_MOTION)
 	vec2 position_clip = (screen_position.xy / screen_position.w) - scene_data.taa_jitter;
 	vec2 prev_position_clip = (prev_screen_position.xy / prev_screen_position.w) - scene_data_block.prev_data.taa_jitter;
 

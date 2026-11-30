@@ -48,6 +48,7 @@ public:
 		SHADER_GROUP_ADVANCED,
 		SHADER_GROUP_MULTIVIEW,
 		SHADER_GROUP_ADVANCED_MULTIVIEW,
+		SHADER_GROUP_DEFERRED,
 	};
 
 	// Not an enum because these values are constants that are processed as numbers
@@ -85,6 +86,10 @@ public:
 		PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW,
 		PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_AND_VOXEL_GI_MULTIVIEW,
 		PIPELINE_VERSION_COLOR_PASS,
+		PIPELINE_VERSION_GBUFFER,
+		PIPELINE_VERSION_GBUFFER_PRELIT,
+		PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION,
+		PIPELINE_VERSION_COLOR_TERRAIN_MOTION,
 		PIPELINE_VERSION_MAX
 	};
 
@@ -201,6 +206,15 @@ public:
 			uint32_t wireframe = false;
 			uint32_t ubershader = false;
 
+			bool operator==(const PipelineKey &p_other) const {
+				return vertex_format_id == p_other.vertex_format_id && framebuffer_format_id == p_other.framebuffer_format_id &&
+						cull_mode == p_other.cull_mode && primitive_type == p_other.primitive_type && version == p_other.version &&
+						color_pass_flags == p_other.color_pass_flags && wireframe == p_other.wireframe && ubershader == p_other.ubershader &&
+						shader_specialization.packed_0 == p_other.shader_specialization.packed_0 &&
+						shader_specialization.packed_1 == p_other.shader_specialization.packed_1 &&
+						shader_specialization.packed_2 == p_other.shader_specialization.packed_2;
+			}
+
 			uint32_t hash() const {
 				uint32_t h = hash_murmur3_one_64(vertex_format_id);
 				h = hash_murmur3_one_32(framebuffer_format_id, h);
@@ -222,7 +236,13 @@ public:
 
 		RID version;
 
-		static const uint32_t VERTEX_INPUT_MASKS_SIZE = ShaderVersion::SHADER_VERSION_COLOR_PASS * 2 + SHADER_COLOR_PASS_FLAG_COUNT;
+		static constexpr uint16_t GBUFFER_VERSION = ShaderVersion::SHADER_VERSION_COLOR_PASS * 2 + SHADER_COLOR_PASS_FLAG_COUNT;
+		static constexpr uint16_t GBUFFER_PRELIT_VERSION = GBUFFER_VERSION + 1;
+		static constexpr uint16_t GBUFFER_MOTION_VERSION = GBUFFER_PRELIT_VERSION + 1;
+		static constexpr uint16_t GBUFFER_PRELIT_MOTION_VERSION = GBUFFER_MOTION_VERSION + 1;
+		static constexpr uint16_t GBUFFER_TERRAIN_MOTION_VERSION = GBUFFER_PRELIT_MOTION_VERSION + 1;
+		static constexpr uint16_t COLOR_TERRAIN_MOTION_VERSION = GBUFFER_TERRAIN_MOTION_VERSION + 1;
+		static const uint32_t VERTEX_INPUT_MASKS_SIZE = COLOR_TERRAIN_MOTION_VERSION + 1;
 		std::atomic<uint64_t> vertex_input_masks[VERTEX_INPUT_MASKS_SIZE] = {};
 
 		Vector<ShaderCompiler::GeneratedCode::Texture> texture_uniforms;
@@ -240,6 +260,9 @@ public:
 		int depth_test_invertedi = 0;
 		int alpha_antialiasing_mode = ALPHA_ANTIALIASING_OFF;
 
+		bool bDeferredSurface = false;
+		bool bDeferredTerrainSurface = false;
+		bool bDeferredPrelitSurface = false;
 		bool uses_point_size = false;
 		bool uses_alpha = false;
 		bool uses_blend_alpha = false;

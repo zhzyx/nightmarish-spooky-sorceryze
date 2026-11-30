@@ -1,0 +1,786 @@
+{
+  "d3d12": {
+    "timing": {
+      "south": {
+        "wall": {
+          "forward": [
+            7.1055,
+            7.9696
+          ],
+          "deferred": [
+            6.7495,
+            7.6774
+          ],
+          "paired_delta_ms": [
+            [
+              -0.35599999999999987,
+              -0.29220000000000024
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.798,
+            0.9701
+          ],
+          "deferred": [
+            0.7795,
+            1.2489
+          ],
+          "paired_delta_ms": [
+            [
+              -0.018500000000000072,
+              0.27879999999999994
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            6.5115,
+            7.3773
+          ],
+          "deferred": [
+            6.254,
+            7.0905
+          ],
+          "paired_delta_ms": [
+            [
+              -0.2575000000000003,
+              -0.2868000000000004
+            ]
+          ]
+        }
+      },
+      "overview": {
+        "wall": {
+          "forward": [
+            3.9635,
+            4.8034
+          ],
+          "deferred": [
+            3.384,
+            4.2248
+          ],
+          "paired_delta_ms": [
+            [
+              -0.5794999999999999,
+              -0.5785999999999998
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.7835,
+            1.2649
+          ],
+          "deferred": [
+            0.8085,
+            1.0334
+          ],
+          "paired_delta_ms": [
+            [
+              0.025000000000000022,
+              -0.23149999999999982
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            3.543,
+            3.962
+          ],
+          "deferred": [
+            2.999,
+            3.3648
+          ],
+          "paired_delta_ms": [
+            [
+              -0.544,
+              -0.5972000000000004
+            ]
+          ]
+        }
+      },
+      "crossing": {
+        "wall": {
+          "forward": [
+            6.7085,
+            7.5226
+          ],
+          "deferred": [
+            6.2615,
+            7.1954
+          ],
+          "paired_delta_ms": [
+            [
+              -0.44700000000000006,
+              -0.3271999999999995
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.77,
+            1.0007
+          ],
+          "deferred": [
+            0.7215,
+            1.1613
+          ],
+          "paired_delta_ms": [
+            [
+              -0.04849999999999999,
+              0.16060000000000008
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            5.9665,
+            6.524
+          ],
+          "deferred": [
+            5.6505,
+            6.2059
+          ],
+          "paired_delta_ms": [
+            [
+              -0.31599999999999984,
+              -0.31810000000000027
+            ]
+          ]
+        }
+      },
+      "keep": {
+        "wall": {
+          "forward": [
+            5.9805,
+            6.8415
+          ],
+          "deferred": [
+            5.8425,
+            6.7343
+          ],
+          "paired_delta_ms": [
+            [
+              -0.1379999999999999,
+              -0.10719999999999974
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.6635,
+            0.7609
+          ],
+          "deferred": [
+            0.6715,
+            0.8338
+          ],
+          "paired_delta_ms": [
+            [
+              0.008000000000000007,
+              0.07289999999999996
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            5.5035,
+            6.1421
+          ],
+          "deferred": [
+            5.419,
+            6.2855
+          ],
+          "paired_delta_ms": [
+            [
+              -0.08450000000000024,
+              0.14339999999999975
+            ]
+          ]
+        }
+      },
+      "walk": {
+        "wall": {
+          "forward": [
+            7.793,
+            254.6283
+          ],
+          "deferred": [
+            7.685,
+            246.1447
+          ],
+          "paired_delta_ms": [
+            [
+              -0.10800000000000054,
+              -8.483599999999996
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.883,
+            1.1411
+          ],
+          "deferred": [
+            0.843,
+            1.2282
+          ],
+          "paired_delta_ms": [
+            [
+              -0.040000000000000036,
+              0.08709999999999996
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            7.2865,
+            8.015
+          ],
+          "deferred": [
+            7.141,
+            7.6506
+          ],
+          "paired_delta_ms": [
+            [
+              -0.14550000000000018,
+              -0.3644000000000007
+            ]
+          ]
+        }
+      }
+    },
+    "captures": {
+      "crossing-23": {
+        "hdr_rel_p95": 0.0016792610986158252,
+        "hdr_rel_p95_all": 0.0018382353009656072,
+        "hdr_abs_p95": 0.0001220703125,
+        "hdr_abs_max": 0.0032958984375,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 225883,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0006794717628508806,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          9933,
+          22467,
+          0,
+          0
+        ]
+      },
+      "keep-23": {
+        "hdr_rel_p95": 0.0007017544121481478,
+        "hdr_rel_p95_all": 0.0008561643771827221,
+        "hdr_abs_p95": 0.0001220703125,
+        "hdr_abs_max": 0.003173828125,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 390317,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0005370279541239142,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          19784,
+          12616,
+          0,
+          0
+        ]
+      },
+      "overview-23": {
+        "hdr_rel_p95": 0.0009514747653156519,
+        "hdr_rel_p95_all": 0.0012944983318448067,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.00634765625,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 276966,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0007167318253777921,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          6155,
+          26245,
+          0,
+          0
+        ]
+      },
+      "south-23": {
+        "hdr_rel_p95": 0.000725163146853447,
+        "hdr_rel_p95_all": 0.001166180707514286,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.007080078125,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 273224,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.000747626821976155,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          17113,
+          15287,
+          0,
+          0
+        ]
+      },
+      "walk-23": {
+        "hdr_rel_p95": 0.0007776049897074699,
+        "hdr_rel_p95_all": 0.0012026458280161023,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.006103515625,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 182456,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0011391378939151764,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          17932,
+          14468,
+          0,
+          0
+        ]
+      }
+    },
+    "walk_temporal_delta_rms": 0.0016971933655440807
+  },
+  "vulkan": {
+    "timing": {
+      "south": {
+        "wall": {
+          "forward": [
+            11.32,
+            11.9857
+          ],
+          "deferred": [
+            10.2515,
+            11.3476
+          ],
+          "paired_delta_ms": [
+            [
+              -1.0685000000000002,
+              -0.6380999999999997
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.78,
+            1.2373
+          ],
+          "deferred": [
+            0.795,
+            1.0034
+          ],
+          "paired_delta_ms": [
+            [
+              0.015000000000000013,
+              -0.2339
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            7.5855,
+            8.2445
+          ],
+          "deferred": [
+            6.75,
+            7.3861
+          ],
+          "paired_delta_ms": [
+            [
+              -0.8354999999999997,
+              -0.8584000000000005
+            ]
+          ]
+        }
+      },
+      "overview": {
+        "wall": {
+          "forward": [
+            6.903,
+            7.2983
+          ],
+          "deferred": [
+            6.434,
+            7.006
+          ],
+          "paired_delta_ms": [
+            [
+              -0.4689999999999994,
+              -0.2923
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.7665,
+            0.9804
+          ],
+          "deferred": [
+            0.767,
+            1.0172
+          ],
+          "paired_delta_ms": [
+            [
+              0.000500000000000056,
+              0.036800000000000055
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            3.644,
+            3.8977
+          ],
+          "deferred": [
+            3.169,
+            3.6328
+          ],
+          "paired_delta_ms": [
+            [
+              -0.4750000000000001,
+              -0.2648999999999999
+            ]
+          ]
+        }
+      },
+      "crossing": {
+        "wall": {
+          "forward": [
+            8.8995,
+            9.6151
+          ],
+          "deferred": [
+            8.627,
+            9.2372
+          ],
+          "paired_delta_ms": [
+            [
+              -0.2724999999999991,
+              -0.37790000000000035
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.7045,
+            0.7949
+          ],
+          "deferred": [
+            0.7205,
+            0.8333
+          ],
+          "paired_delta_ms": [
+            [
+              0.016000000000000014,
+              0.03839999999999999
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            5.7485,
+            6.4389
+          ],
+          "deferred": [
+            5.4745,
+            5.8572
+          ],
+          "paired_delta_ms": [
+            [
+              -0.274,
+              -0.5817000000000005
+            ]
+          ]
+        }
+      },
+      "keep": {
+        "wall": {
+          "forward": [
+            9.529,
+            10.5062
+          ],
+          "deferred": [
+            9.262,
+            10.1646
+          ],
+          "paired_delta_ms": [
+            [
+              -0.26699999999999946,
+              -0.3415999999999997
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.7505,
+            0.9504
+          ],
+          "deferred": [
+            0.567,
+            0.8726
+          ],
+          "paired_delta_ms": [
+            [
+              -0.1835,
+              -0.07779999999999998
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            6.069,
+            6.6557
+          ],
+          "deferred": [
+            6.037,
+            6.7417
+          ],
+          "paired_delta_ms": [
+            [
+              -0.03200000000000003,
+              0.08599999999999941
+            ]
+          ]
+        }
+      },
+      "walk": {
+        "wall": {
+          "forward": [
+            11.4425,
+            254.899
+          ],
+          "deferred": [
+            11.3235,
+            246.8532
+          ],
+          "paired_delta_ms": [
+            [
+              -0.11900000000000155,
+              -8.045800000000014
+            ]
+          ]
+        },
+        "cpu": {
+          "forward": [
+            0.842,
+            1.1181
+          ],
+          "deferred": [
+            0.848,
+            1.1876
+          ],
+          "paired_delta_ms": [
+            [
+              0.006000000000000005,
+              0.0694999999999999
+            ]
+          ]
+        },
+        "gpu": {
+          "forward": [
+            7.9525,
+            8.8167
+          ],
+          "deferred": [
+            7.746,
+            8.314
+          ],
+          "paired_delta_ms": [
+            [
+              -0.20649999999999924,
+              -0.5027000000000008
+            ]
+          ]
+        }
+      }
+    },
+    "captures": {
+      "crossing-23": {
+        "hdr_rel_p95": 0.0016987542621791363,
+        "hdr_rel_p95_all": 0.0018382353009656072,
+        "hdr_abs_p95": 0.0001220703125,
+        "hdr_abs_max": 0.001953125,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 229739,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.000660194898955524,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          9933,
+          22467,
+          0,
+          0
+        ]
+      },
+      "keep-23": {
+        "hdr_rel_p95": 0.0007067137630656362,
+        "hdr_rel_p95_all": 0.0008568980265408754,
+        "hdr_abs_p95": 0.0001220703125,
+        "hdr_abs_max": 0.0030517578125,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 391613,
+        "display_abs_p95": 0.0,
+        "display_rgb_rmse": 0.0004890516865998507,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          19784,
+          12616,
+          0,
+          0
+        ]
+      },
+      "overview-23": {
+        "hdr_rel_p95": 0.0009442870505154133,
+        "hdr_rel_p95_all": 0.0012650220887735486,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.00634765625,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 292116,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0007184375426732004,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          6155,
+          26245,
+          0,
+          0
+        ]
+      },
+      "south-23": {
+        "hdr_rel_p95": 0.0007429420365951955,
+        "hdr_rel_p95_all": 0.0011587485205382109,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.0068359375,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 277351,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0007743121823295951,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          17111,
+          15289,
+          0,
+          0
+        ]
+      },
+      "walk-23": {
+        "hdr_rel_p95": 0.0007830853573977947,
+        "hdr_rel_p95_all": 0.0011876485077664256,
+        "hdr_abs_p95": 0.000244140625,
+        "hdr_abs_max": 0.007568359375,
+        "hdr_alpha_different": 0,
+        "nonedge_pixels": 185084,
+        "display_abs_p95": 0.003921568393707275,
+        "display_rgb_rmse": 0.0011396374320611358,
+        "markers": [
+          "Render Opaque Pass",
+          "Deferred Opaque Prepare",
+          "Deferred GBuffer",
+          "Deferred Terrain Indirect",
+          "Deferred Lighting",
+          "Deferred Opaque End",
+          "Render Motion Pass",
+          "Process Post Opaque Compositor Effects",
+          "Temporal Upscaling"
+        ],
+        "mask_counts": [
+          17933,
+          14467,
+          0,
+          0
+        ]
+      }
+    },
+    "walk_temporal_delta_rms": 0.0017253519035875797
+  }
+}

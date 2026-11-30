@@ -1,0 +1,463 @@
+{
+  "ok": true,
+  "binary": "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+  "sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "commands": [
+    [
+      "<local>/python.exe",
+      "test-output/samples/deferred-benchmark/run_mixed_trial.py",
+      "--exe",
+      "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+      "--output",
+      "test-output/.planning/2026-11-29-deferred-march-integration/m2-release31-mixed",
+      "--case",
+      "mixed",
+      "--driver",
+      "both"
+    ],
+    [
+      "<local>/python.exe",
+      "test-output/samples/deferred-benchmark/run_mixed_trial.py",
+      "--exe",
+      "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+      "--output",
+      "test-output/.planning/2026-11-29-deferred-march-integration/m2-release31-repeat",
+      "--case",
+      "repeat",
+      "--driver",
+      "both"
+    ],
+    [
+      "<local>/python.exe",
+      "test-output/samples/deferred-benchmark/run_benchmark.py",
+      "--exe",
+      "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+      "--output",
+      "test-output/.planning/2026-11-29-deferred-march-integration/m2-release31-fallback-d3d12",
+      "--driver",
+      "d3d12",
+      "--scene",
+      "fallback",
+      "--mode",
+      "both",
+      "--phase",
+      "capture",
+      "--lights",
+      "1",
+      "--smoke",
+      "--warmup",
+      "200"
+    ],
+    [
+      "<local>/python.exe",
+      "test-output/samples/deferred-benchmark/run_benchmark.py",
+      "--exe",
+      "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+      "--output",
+      "test-output/.planning/2026-11-29-deferred-march-integration/m2-release31-fallback-vulkan",
+      "--driver",
+      "vulkan",
+      "--scene",
+      "fallback",
+      "--mode",
+      "both",
+      "--phase",
+      "capture",
+      "--lights",
+      "1",
+      "--smoke",
+      "--warmup",
+      "200"
+    ]
+  ],
+  "drivers": {
+    "vulkan": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "mixed": {
+        "all_prelit": {
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.0,
+          "ok": true,
+          "path": "forward",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "coplanar_prelit_last": {
+          "center_model": 2,
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "coplanar_standard_last": {
+          "center_model": 1,
+          "expected": 1,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 1
+        },
+        "prelit_front": {
+          "center_model": 2,
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "standard_front": {
+          "center_model": 1,
+          "expected": 1,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 1
+        }
+      },
+      "repeat_motion_bits": {
+        "0": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "velocity_xy": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ]
+          ]
+        },
+        "10": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "velocity_xy": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ]
+          ]
+        },
+        "15": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "velocity_xy": [
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ]
+          ]
+        },
+        "5": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "velocity_xy": [
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ]
+          ]
+        }
+      },
+      "max_abs_rgb": 0.00048828125,
+      "max_abs_alpha": 0.0,
+      "fragment_depth": {
+        "path_counts_by_request": {
+          "forward": {
+            "forward": 1
+          },
+          "deferred": {
+            "forward": 1
+          }
+        },
+        "interior_max_relative_rgb": 0.0,
+        "edge_max_relative_rgb": 0.0,
+        "max_abs_alpha": 0.0
+      },
+      "mixed_transitions": [
+        "Deferred opaque viewport 5037996638209: Forward: geometry PSO pending or failed (shader 15, key 2990460544)",
+        "Deferred opaque viewport 5037996638209: Forward: geometry PSO pending or failed (shader 16, key 3869583552)",
+        "Deferred opaque viewport 5037996638209: Deferred",
+        "Deferred opaque viewport 5037996638209: Forward: all opaque draws use forward materials"
+      ],
+      "repeat_transitions": [
+        "Deferred opaque viewport 5037996638209: Deferred",
+        "Deferred opaque viewport 5037996638209: Forward: geometry PSO pending or failed (shader 15, key 3713496600)",
+        "Deferred opaque viewport 5037996638209: Deferred"
+      ]
+    },
+    "d3d12": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "mixed": {
+        "all_prelit": {
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.0,
+          "ok": true,
+          "path": "forward",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "coplanar_prelit_last": {
+          "center_model": 2,
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "coplanar_standard_last": {
+          "center_model": 1,
+          "expected": 1,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 1
+        },
+        "prelit_front": {
+          "center_model": 2,
+          "expected": 2,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 2
+        },
+        "standard_front": {
+          "center_model": 1,
+          "expected": 1,
+          "max_abs_alpha": 0.0,
+          "max_abs_rgb": 0.00048828125,
+          "ok": true,
+          "path": "deferred",
+          "warm_submissions": 24,
+          "winner": 1
+        }
+      },
+      "repeat_motion_bits": {
+        "0": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "velocity_xy": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ]
+          ]
+        },
+        "10": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "velocity_xy": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ]
+          ]
+        },
+        "15": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "velocity_xy": [
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ]
+          ]
+        },
+        "5": {
+          "deferred": "deferred",
+          "forward": "forward",
+          "owners": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "velocity_xy": [
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.04498291015625,
+              0.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ]
+          ]
+        }
+      },
+      "max_abs_rgb": 0.00048828125,
+      "max_abs_alpha": 0.0,
+      "fragment_depth": {
+        "path_counts_by_request": {
+          "forward": {
+            "forward": 1
+          },
+          "deferred": {
+            "forward": 1
+          }
+        },
+        "interior_max_relative_rgb": 0.0,
+        "edge_max_relative_rgb": 0.0,
+        "max_abs_alpha": 0.0
+      },
+      "mixed_transitions": [
+        "Deferred opaque viewport 5093831213057: Forward: geometry PSO pending or failed (shader 15, key 3713496600)",
+        "Deferred opaque viewport 5093831213057: Forward: geometry PSO pending or failed (shader 16, key 917209784)",
+        "Deferred opaque viewport 5093831213057: Deferred",
+        "Deferred opaque viewport 5093831213057: Forward: all opaque draws use forward materials"
+      ],
+      "repeat_transitions": [
+        "Deferred opaque viewport 5093831213057: Deferred",
+        "Deferred opaque viewport 5093831213057: Forward: geometry PSO pending or failed (shader 15, key 3182414653)",
+        "Deferred opaque viewport 5093831213057: Deferred"
+      ]
+    }
+  }
+}

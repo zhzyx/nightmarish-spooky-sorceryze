@@ -1,0 +1,66 @@
+{
+  "meadow": {
+    "crossing-23": {
+      "affected_union": 622,
+      "affected_both": 622,
+      "iou": 1.0,
+      "relative_effect_p95": 0.0031397175043821335
+    },
+    "keep-23": {
+      "affected_union": 16450,
+      "affected_both": 16438,
+      "iou": 0.9992705167173253,
+      "relative_effect_p95": 0.003759398590773344
+    },
+    "overview-23": {
+      "affected_union": 0,
+      "affected_both": 0,
+      "iou": null,
+      "relative_effect_p95": null
+    },
+    "south-23": {
+      "affected_union": 37389,
+      "affected_both": 37375,
+      "iou": 0.9996255583192918,
+      "relative_effect_p95": 0.00401606410741806
+    },
+    "walk-23": {
+      "affected_union": 173734,
+      "affected_both": 173594,
+      "iou": 0.9991941703984252,
+      "relative_effect_p95": 0.00401606410741806
+    }
+  },
+  "terrain": {
+    "crossing-23": {
+      "affected_union": 298658,
+      "affected_both": 298494,
+      "iou": 0.9994508769227678,
+      "relative_effect_p95": 0.0034722222480922937
+    },
+    "keep-23": {
+      "affected_union": 61050,
+      "affected_both": 61045,
+      "iou": 0.9999180999180999,
+      "relative_effect_p95": 0.007087446749210358
+    },
+    "overview-23": {
+      "affected_union": 273058,
+      "affected_both": 273004,
+      "iou": 0.9998022398171817,
+      "relative_effect_p95": 0.003244119929149747
+    },
+    "south-23": {
+      "affected_union": 191514,
+      "affected_both": 191430,
+      "iou": 0.9995613897678499,
+      "relative_effect_p95": 0.005042016971856356
+    },
+    "walk-23": {
+      "affected_union": 182583,
+      "affected_both": 182489,
+      "iou": 0.9994851656506903,
+      "relative_effect_p95": 0.006550825200974941
+    }
+  }
+}

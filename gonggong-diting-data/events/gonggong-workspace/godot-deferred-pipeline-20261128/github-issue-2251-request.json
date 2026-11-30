@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "event_id": "github-issue-2251-request",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "godot-deferred-pipeline-20261128",
+  "kind": "request",
+  "occurred_at": "2026-11-28T14:06:34Z",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2251",
+  "agent": {
+    "id": "codex-current-operator-host",
+    "version": "gpt-6.2-sol",
+    "definition_sha256": "1888a9fefe06bae9e3840e2cdbcc6e9967cbdae117e9a9b4b1cb18ba60c4099f",
+    "origin": "github-issue-readback"
+  },
+  "payload": {
+    "issue_number": 2251,
+    "title": "Godot 桌面 Deferred 渲染管线实现与多光源性能验收",
+    "issue_author": "1401213887",
+    "issue_updated_at": "2026-11-30T16:23:33Z",
+    "issue_body_sha256": "8be4462a6de700e07244b5539efebece2ebe3ff84d9894c6c911e9adf7142ee8",
+    "readback_operator": "1401213887"
+  },
+  "evidence_refs": [],
+  "sha256": "bc43bbba57db26f8976d2585de1508a05afe7b05bcdbbfffea27628dd575eeb0"
+}

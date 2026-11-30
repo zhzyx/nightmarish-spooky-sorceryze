@@ -1,0 +1,3532 @@
+{
+  "hashes": {
+    "old": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+    "new": "327d862badad0984ae75ae7da49b1707fb93f5cabc276544e8dd661ca386d702",
+    "project": "0238021ada3fe8488146daac74ab2327d74d23113c00117b5828188437a46451",
+    "scene": "cbef5c3927a1cdd6b9e5c07e8a3ea81693633636b994f458d36de5287cae6be6"
+  },
+  "runtime": {
+    "d3d12": {
+      "device": "NVIDIA GeForce RTX 2070 SUPER",
+      "scale": 0.666666686534882,
+      "size": [
+        1440,
+        810
+      ],
+      "regions": 16,
+      "upscaling": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      }
+    },
+    "vulkan": {
+      "device": "NVIDIA GeForce RTX 2070 SUPER",
+      "scale": 0.666666686534882,
+      "size": [
+        1440,
+        810
+      ],
+      "regions": 16,
+      "upscaling": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      }
+    }
+  },
+  "runs_in_order": [
+    {
+      "path": "r1-d3d12-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r1-d3d12-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "81891bbaef464c142aeeaa3ea2fdc600ad6dd2d8bd44093d91519e51e154ce91"
+    },
+    {
+      "path": "r1-d3d12-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r1-d3d12-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "001a23073f8ece1b22d58862f560142b251cc43552ded84e85ee04a73206d9d1"
+    },
+    {
+      "path": "r1-vulkan-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r1-vulkan-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "0542b4be9e5602e5b981ae744403a3a2b44de6c9b8af84f751f356d8f179d5a2"
+    },
+    {
+      "path": "r1-vulkan-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r1-vulkan-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "96e33f285db900c9a455f3b8212165e4b501ee871ef23767fd1b1095a95f27b3"
+    },
+    {
+      "path": "r2-vulkan-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r2-vulkan-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "a70e2c561eb454423135a89c16f4eea31b814c8f078b471e00d585c4c9098fd1"
+    },
+    {
+      "path": "r2-vulkan-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r2-vulkan-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "509ab2b98e81cc0d689c21ca160c72658aab84c2ff4f4da5c8bf3c0bfdcb78c0"
+    },
+    {
+      "path": "r2-d3d12-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r2-d3d12-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "c839141b3e6b59653c5a30391a307402695e0dc3d334733ca027979d37fe0fbd"
+    },
+    {
+      "path": "r2-d3d12-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r2-d3d12-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "daeb968a7260a157b6c987e2825dad751d1aa64bff3a0596f4bd440630b55293"
+    },
+    {
+      "path": "r3-d3d12-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r3-d3d12-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "b14a673e35db04019d0c825318fde3e559667ed5b64c130b87cff52b16a9f8f7"
+    },
+    {
+      "path": "r3-d3d12-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r3-d3d12-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "920bb184d4cdb35c76a35f6a495da0d89aa7e7c555d2c07bc7859a01692d38ad"
+    },
+    {
+      "path": "r3-vulkan-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r3-vulkan-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "0157c2a3371061c42929212ec1858565ee95cc620d4bff48c324ef302bc291b2"
+    },
+    {
+      "path": "r3-vulkan-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r3-vulkan-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "745f5935420ebecbcdb6df4817e403b74fac5fcb2142a0aef3260a153958ada5"
+    },
+    {
+      "path": "r4-vulkan-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r4-vulkan-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "833c5db5c55450ec11ed67f6929fe89f0c352fda223535738bfc99b162b9fbd3"
+    },
+    {
+      "path": "r4-vulkan-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r4-vulkan-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "vulkan",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "c5e27918e4767efe63be799beec62f20dacc347a2712c6ec138d6e2181b83097"
+    },
+    {
+      "path": "r4-d3d12-deferred-new",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r4-d3d12-deferred-new",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "81497b67b79b75b30241d8a5c4b25d95db07c2ab52ca74621cc685e80f65f981"
+    },
+    {
+      "path": "r4-d3d12-deferred-old",
+      "command": [
+        "<local>/python.exe",
+        "samples/deferred-benchmark/run_march_trial.py",
+        "--exe",
+        "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+        "--project",
+        "test-output/march-source",
+        "--output",
+        "test-output/march-d0-interleaved/r4-d3d12-deferred-old",
+        "--profile",
+        "original",
+        "--rounds",
+        "1",
+        "--warmup",
+        "90",
+        "--frames",
+        "120",
+        "--require-upscaler",
+        "NVIDIA DLSS SR",
+        "--drivers",
+        "d3d12",
+        "--modes",
+        "deferred"
+      ],
+      "path_transitions": [
+        "Forward: geometry PSO pending or failed (shader 20, key 1648112383)",
+        "Deferred",
+        "Forward: geometry PSO pending or failed (shader 15, key 2399344277)",
+        "Forward: geometry PSO pending or failed (shader 20, key 3016586773)",
+        "Deferred"
+      ],
+      "trial_sha256": "4eefea8a5e8f4855266ff8e578a8152afd997a9270d12e8b37971c3b366c02fe"
+    }
+  ],
+  "groups": {
+    "d3d12_deferred": {
+      "all_five": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.1,
+            -0.043,
+            -0.0375,
+            0.036
+          ],
+          "median_paired_delta_ms": -0.00075,
+          "delta_of_medians_ms": 0.013,
+          "max_same_path_span_ms": 0.098,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.0405,
+              6.0855,
+              6.1129999999999995,
+              6.077500000000001
+            ],
+            "median_ms": 6.0815,
+            "span_ms": 0.07249999999999979
+          },
+          "new": {
+            "rounds_ms": [
+              6.140499999999999,
+              6.0425,
+              6.0755,
+              6.1135
+            ],
+            "median_ms": 6.0945,
+            "span_ms": 0.09799999999999898
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            -0.061,
+            -0.01395,
+            0.30865,
+            -0.0669
+          ],
+          "median_paired_delta_ms": -0.037475,
+          "delta_of_medians_ms": 0.04505,
+          "max_same_path_span_ms": 0.28575,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.954199999999999,
+              7.8942499999999995,
+              7.699349999999999,
+              7.789149999999999
+            ],
+            "median_ms": 7.8416999999999994,
+            "span_ms": 0.25485000000000024
+          },
+          "new": {
+            "rounds_ms": [
+              7.893199999999999,
+              7.880299999999999,
+              8.008,
+              7.72225
+            ],
+            "median_ms": 7.886749999999999,
+            "span_ms": 0.2857499999999993
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.0395,
+            -0.073,
+            0.0585,
+            -0.036
+          ],
+          "median_paired_delta_ms": 0.00175,
+          "delta_of_medians_ms": 0.001,
+          "max_same_path_span_ms": 0.096,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.798000008583069,
+              0.8490000100135805,
+              0.7529999706745145,
+              0.787500002622604
+            ],
+            "median_ms": 0.7927500056028365,
+            "span_ms": 0.09600003933906598
+          },
+          "new": {
+            "rounds_ms": [
+              0.8374999885559085,
+              0.7760000026226045,
+              0.8114999907016756,
+              0.7514999878406525
+            ],
+            "median_ms": 0.79374999666214,
+            "span_ms": 0.08600000071525593
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.16655,
+            -0.0049,
+            0.11325,
+            0.03445
+          ],
+          "median_paired_delta_ms": 0.07385,
+          "delta_of_medians_ms": 0.0983,
+          "max_same_path_span_ms": 0.1569,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.1718000087737999,
+              1.2600500227928195,
+              1.1792499572277109,
+              1.146999991798404
+            ],
+            "median_ms": 1.1755249830007553,
+            "span_ms": 0.11305003099441557
+          },
+          "new": {
+            "rounds_ms": [
+              1.338349988937379,
+              1.2551500465869874,
+              1.2925000195503265,
+              1.181450024557111
+            ],
+            "median_ms": 1.273825033068657,
+            "span_ms": 0.1568999643802682
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.0195,
+            0.0385,
+            -0.02,
+            0.028
+          ],
+          "median_paired_delta_ms": 0.02375,
+          "delta_of_medians_ms": 0.02375,
+          "max_same_path_span_ms": 0.033,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.51700019836426,
+              5.5019998550415,
+              5.53500008583069,
+              5.5034999847412145
+            ],
+            "median_ms": 5.510250091552737,
+            "span_ms": 0.0330002307891899
+          },
+          "new": {
+            "rounds_ms": [
+              5.536499977111815,
+              5.540499925613405,
+              5.5149998664856,
+              5.531500101089475
+            ],
+            "median_ms": 5.534000039100645,
+            "span_ms": 0.025500059127804953
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.02695,
+            -0.04825,
+            0.24585,
+            -0.1267
+          ],
+          "median_paired_delta_ms": -0.0376,
+          "delta_of_medians_ms": 0.020225,
+          "max_same_path_span_ms": 0.2944,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.344199872016908,
+              7.387800073623657,
+              7.093400001525874,
+              7.271849918365482
+            ],
+            "median_ms": 7.3080248951911955,
+            "span_ms": 0.2944000720977833
+          },
+          "new": {
+            "rounds_ms": [
+              7.317249917984006,
+              7.33955020904541,
+              7.3392502069473275,
+              7.145149970054623
+            ],
+            "median_ms": 7.328250062465667,
+            "span_ms": 0.19440023899078707
+          }
+        }
+      },
+      "south": {
+        "wall_p50": {
+          "round_delta_ms": [
+            -0.317,
+            -0.316,
+            0.6475,
+            0.0135
+          ],
+          "median_paired_delta_ms": -0.15125,
+          "delta_of_medians_ms": -0.042,
+          "max_same_path_span_ms": 0.613,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.08,
+              7.079,
+              6.4670000000000005,
+              6.531
+            ],
+            "median_ms": 6.805,
+            "span_ms": 0.6129999999999995
+          },
+          "new": {
+            "rounds_ms": [
+              6.763,
+              6.763,
+              7.1145,
+              6.5445
+            ],
+            "median_ms": 6.763,
+            "span_ms": 0.5699999999999994
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            -0.1927,
+            -0.16935,
+            0.6987,
+            -0.0747
+          ],
+          "median_paired_delta_ms": -0.122025,
+          "delta_of_medians_ms": 0.18855,
+          "max_same_path_span_ms": 0.8466,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.15155,
+              8.1045,
+              7.4124,
+              7.3392
+            ],
+            "median_ms": 7.75845,
+            "span_ms": 0.8123500000000003
+          },
+          "new": {
+            "rounds_ms": [
+              7.95885,
+              7.93515,
+              8.1111,
+              7.2645
+            ],
+            "median_ms": 7.947,
+            "span_ms": 0.8466000000000005
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.0955,
+            -0.062,
+            0.028,
+            -0.118
+          ],
+          "median_paired_delta_ms": -0.017,
+          "delta_of_medians_ms": -0.01625,
+          "max_same_path_span_ms": 0.1775,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.8510000052452085,
+              0.953999996423721,
+              0.78550000333786,
+              0.88700000166893
+            ],
+            "median_ms": 0.8690000034570693,
+            "span_ms": 0.16849999308586106
+          },
+          "new": {
+            "rounds_ms": [
+              0.9464999940395356,
+              0.8920000131130219,
+              0.8135000026226045,
+              0.7690000112056735
+            ],
+            "median_ms": 0.8527500078678132,
+            "span_ms": 0.17749998283386204
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.3431,
+            0.0148,
+            0.1996,
+            -0.0541
+          ],
+          "median_paired_delta_ms": 0.1072,
+          "delta_of_medians_ms": 0.13785,
+          "max_same_path_span_ms": 0.28525,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.0528000309944114,
+              1.338050055503846,
+              1.1624000190257988,
+              1.2767500107288343
+            ],
+            "median_ms": 1.2195750148773166,
+            "span_ms": 0.2852500245094345
+          },
+          "new": {
+            "rounds_ms": [
+              1.395900047588351,
+              1.352850006151195,
+              1.3619999502182025,
+              1.222649979400634
+            ],
+            "median_ms": 1.3574249781846988,
+            "span_ms": 0.17325006818771693
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            -0.4815,
+            -0.2425,
+            0.5545,
+            0.0375
+          ],
+          "median_paired_delta_ms": -0.1025,
+          "delta_of_medians_ms": -0.09975,
+          "max_same_path_span_ms": 0.5385,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.59750008583069,
+              6.47599983215332,
+              6.07299995422363,
+              6.05900001525879
+            ],
+            "median_ms": 6.274499893188475,
+            "span_ms": 0.5385000705719003
+          },
+          "new": {
+            "rounds_ms": [
+              6.116000175476074,
+              6.2335000038146955,
+              6.62750005722046,
+              6.096500158309935
+            ],
+            "median_ms": 6.174750089645385,
+            "span_ms": 0.5309998989105251
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.1373,
+            -0.1059,
+            0.66495,
+            0.0335
+          ],
+          "median_paired_delta_ms": -0.0362,
+          "delta_of_medians_ms": 0.23035,
+          "max_same_path_span_ms": 0.8564,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.403399944305424,
+              7.387800073623657,
+              6.699500036239622,
+              6.54699993133545
+            ],
+            "median_ms": 7.043650054931639,
+            "span_ms": 0.8564000129699743
+          },
+          "new": {
+            "rounds_ms": [
+              7.266099810600283,
+              7.281899881362918,
+              7.3644498586654645,
+              6.580499935150142
+            ],
+            "median_ms": 7.273999845981601,
+            "span_ms": 0.7839499235153227
+          }
+        }
+      },
+      "overview": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.38,
+            0.4045,
+            -0.39,
+            0.434
+          ],
+          "median_paired_delta_ms": 0.39225,
+          "delta_of_medians_ms": 0.34825,
+          "max_same_path_span_ms": 0.465,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              3.1334999999999997,
+              3.1310000000000002,
+              3.5780000000000003,
+              3.219
+            ],
+            "median_ms": 3.1762499999999996,
+            "span_ms": 0.44700000000000006
+          },
+          "new": {
+            "rounds_ms": [
+              3.5135,
+              3.5355,
+              3.188,
+              3.653
+            ],
+            "median_ms": 3.5244999999999997,
+            "span_ms": 0.46499999999999986
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.4701,
+            0.1847,
+            -0.40265,
+            0.26655
+          ],
+          "median_paired_delta_ms": 0.225625,
+          "delta_of_medians_ms": 0.225625,
+          "max_same_path_span_ms": 0.4845,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              3.75415,
+              4.01875,
+              4.238650000000001,
+              3.9248499999999997
+            ],
+            "median_ms": 3.9718,
+            "span_ms": 0.4845000000000006
+          },
+          "new": {
+            "rounds_ms": [
+              4.22425,
+              4.20345,
+              3.8359999999999994,
+              4.191400000000001
+            ],
+            "median_ms": 4.197425000000001,
+            "span_ms": 0.3882500000000002
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.033,
+            -0.0375,
+            -0.0165,
+            -0.053
+          ],
+          "median_paired_delta_ms": -0.027,
+          "delta_of_medians_ms": -0.02625,
+          "max_same_path_span_ms": 0.087,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.791500015735626,
+              0.775000023603439,
+              0.7734999897480015,
+              0.80999999499321
+            ],
+            "median_ms": 0.7832500196695324,
+            "span_ms": 0.03650000524520847
+          },
+          "new": {
+            "rounds_ms": [
+              0.824500006437302,
+              0.73750000500679,
+              0.7569999766349791,
+              0.7570000092983244
+            ],
+            "median_ms": 0.7569999929666518,
+            "span_ms": 0.08700000143051201
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.09995,
+            0.3192,
+            -0.0132,
+            -0.0028
+          ],
+          "median_paired_delta_ms": -0.008,
+          "delta_of_medians_ms": 0.08755,
+          "max_same_path_span_ms": 0.316,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.2272500087737994,
+              0.91124997651577,
+              0.9494000170469282,
+              1.1287499795913745
+            ],
+            "median_ms": 1.0390749983191514,
+            "span_ms": 0.3160000322580294
+          },
+          "new": {
+            "rounds_ms": [
+              1.127299967908863,
+              1.230450004720685,
+              0.9362000105857851,
+              1.1259499629020648
+            ],
+            "median_ms": 1.126624965405464,
+            "span_ms": 0.29424999413489994
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.0385,
+            0.055,
+            -0.0095,
+            0.018
+          ],
+          "median_paired_delta_ms": 0.02825,
+          "delta_of_medians_ms": 0.025,
+          "max_same_path_span_ms": 0.054,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              2.80800008773804,
+              2.78500008583069,
+              2.83899998664856,
+              2.824999928474425
+            ],
+            "median_ms": 2.8165000081062326,
+            "span_ms": 0.053999900817870206
+          },
+          "new": {
+            "rounds_ms": [
+              2.8464999198913548,
+              2.83999991416931,
+              2.829499959945675,
+              2.84299993515015
+            ],
+            "median_ms": 2.84149992465973,
+            "span_ms": 0.0169999599456796
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            0.17945,
+            0.1566,
+            -0.143,
+            0.146
+          ],
+          "median_paired_delta_ms": 0.1513,
+          "delta_of_medians_ms": 0.145775,
+          "max_same_path_span_ms": 0.1691,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              3.2596500635147048,
+              3.26575009822845,
+              3.4240500211715674,
+              3.304149901866912
+            ],
+            "median_ms": 3.2849500000476812,
+            "span_ms": 0.16439995765686266
+          },
+          "new": {
+            "rounds_ms": [
+              3.439099895954134,
+              3.422349929809571,
+              3.2810499072074863,
+              3.450150048732761
+            ],
+            "median_ms": 3.4307249128818524,
+            "span_ms": 0.16910014152527486
+          }
+        }
+      },
+      "crossing": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.075,
+            -0.016,
+            0.0205,
+            0.0
+          ],
+          "median_paired_delta_ms": 0.01025,
+          "delta_of_medians_ms": -0.00275,
+          "max_same_path_span_ms": 0.085,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.2185,
+              5.3035,
+              5.2989999999999995,
+              5.2995
+            ],
+            "median_ms": 5.29925,
+            "span_ms": 0.08499999999999996
+          },
+          "new": {
+            "rounds_ms": [
+              5.2935,
+              5.2875,
+              5.3195,
+              5.2995
+            ],
+            "median_ms": 5.2965,
+            "span_ms": 0.03200000000000003
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.1089,
+            -0.0295,
+            -0.11095,
+            -0.01055
+          ],
+          "median_paired_delta_ms": -0.020025,
+          "delta_of_medians_ms": -0.01875,
+          "max_same_path_span_ms": 0.11685,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.092149999999999,
+              6.125,
+              6.2090000000000005,
+              6.178
+            ],
+            "median_ms": 6.1515,
+            "span_ms": 0.11685000000000123
+          },
+          "new": {
+            "rounds_ms": [
+              6.2010499999999995,
+              6.0954999999999995,
+              6.09805,
+              6.16745
+            ],
+            "median_ms": 6.13275,
+            "span_ms": 0.10555000000000003
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            -0.0225,
+            -0.158,
+            0.063,
+            -0.017
+          ],
+          "median_paired_delta_ms": -0.01975,
+          "delta_of_medians_ms": -0.01975,
+          "max_same_path_span_ms": 0.1495,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.777999991416931,
+              0.868500007867813,
+              0.7189999854564665,
+              0.757000019311905
+            ],
+            "median_ms": 0.767500005364418,
+            "span_ms": 0.14950002241134652
+          },
+          "new": {
+            "rounds_ms": [
+              0.755500021696091,
+              0.71050000500679,
+              0.7820000171661374,
+              0.7400000123977659
+            ],
+            "median_ms": 0.7477500170469285,
+            "span_ms": 0.07150001215934743
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.18155,
+            0.0438,
+            -0.1101,
+            0.2012
+          ],
+          "median_paired_delta_ms": -0.03315,
+          "delta_of_medians_ms": 0.0118,
+          "max_same_path_span_ms": 0.2425,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.1364000217914536,
+              1.0953999625682844,
+              1.2262999617099735,
+              0.9961500091314314
+            ],
+            "median_ms": 1.1158999921798691,
+            "span_ms": 0.2301499525785421
+          },
+          "new": {
+            "rounds_ms": [
+              0.9548499921798709,
+              1.1391999926567096,
+              1.116200020504,
+              1.1973500230789151
+            ],
+            "median_ms": 1.1277000065803549,
+            "span_ms": 0.24250003089904426
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.016,
+            0.0095,
+            0.0075,
+            0.009
+          ],
+          "median_paired_delta_ms": 0.00925,
+          "delta_of_medians_ms": 0.01,
+          "max_same_path_span_ms": 0.023,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              4.86100006103516,
+              4.8644998073577845,
+              4.873500108718875,
+              4.88399982452393
+            ],
+            "median_ms": 4.86899995803833,
+            "span_ms": 0.02299976348877042
+          },
+          "new": {
+            "rounds_ms": [
+              4.8769998550415,
+              4.87400007247925,
+              4.88100004196167,
+              4.89300012588501
+            ],
+            "median_ms": 4.878999948501585,
+            "span_ms": 0.019000053405759942
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            0.05075,
+            0.01245,
+            0.0397,
+            0.01095
+          ],
+          "median_paired_delta_ms": 0.026075,
+          "delta_of_medians_ms": 0.01965,
+          "max_same_path_span_ms": 0.0518,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.525150084495543,
+              5.547550010681155,
+              5.572100019454955,
+              5.571250104904176
+            ],
+            "median_ms": 5.559400057792665,
+            "span_ms": 0.0469499349594118
+          },
+          "new": {
+            "rounds_ms": [
+              5.575900030136108,
+              5.55999994277954,
+              5.611800050735477,
+              5.582199788093568
+            ],
+            "median_ms": 5.579049909114838,
+            "span_ms": 0.0518001079559367
+          }
+        }
+      },
+      "keep": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.067,
+            -0.0535,
+            0.0445,
+            0.06
+          ],
+          "median_paired_delta_ms": 0.05225,
+          "delta_of_medians_ms": 0.044,
+          "max_same_path_span_ms": 0.095,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.901,
+              5.996,
+              5.9399999999999995,
+              5.9135
+            ],
+            "median_ms": 5.92675,
+            "span_ms": 0.09500000000000064
+          },
+          "new": {
+            "rounds_ms": [
+              5.968,
+              5.942500000000001,
+              5.984500000000001,
+              5.9735
+            ],
+            "median_ms": 5.97075,
+            "span_ms": 0.041999999999999815
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.06005,
+            -0.07235,
+            -0.14635,
+            -0.0209
+          ],
+          "median_paired_delta_ms": -0.046625,
+          "delta_of_medians_ms": -0.046625,
+          "max_same_path_span_ms": 0.1166,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.76105,
+              6.837199999999999,
+              6.87765,
+              6.7863999999999995
+            ],
+            "median_ms": 6.8118,
+            "span_ms": 0.11660000000000004
+          },
+          "new": {
+            "rounds_ms": [
+              6.8210999999999995,
+              6.76485,
+              6.7313,
+              6.765499999999999
+            ],
+            "median_ms": 6.765174999999999,
+            "span_ms": 0.08979999999999944
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.0305,
+            -0.1435,
+            0.071,
+            -0.014
+          ],
+          "median_paired_delta_ms": 0.00825,
+          "delta_of_medians_ms": 0.01725,
+          "max_same_path_span_ms": 0.153,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.6789999973773959,
+              0.8274999742507936,
+              0.6745000026226045,
+              0.6800000002384186
+            ],
+            "median_ms": 0.6794999988079072,
+            "span_ms": 0.15299997162818912
+          },
+          "new": {
+            "rounds_ms": [
+              0.7094999823570255,
+              0.6840000183582304,
+              0.745499989271164,
+              0.6660000092983245
+            ],
+            "median_ms": 0.6967500003576279,
+            "span_ms": 0.07949997997283953
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.14225,
+            -0.12095,
+            0.0223,
+            0.0693
+          ],
+          "median_paired_delta_ms": -0.049325,
+          "delta_of_medians_ms": -0.11615,
+          "max_same_path_span_ms": 0.26655,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.1462500347137423,
+              1.1442499937057509,
+              1.1153500010967226,
+              0.8796999945640566
+            ],
+            "median_ms": 1.1297999974012367,
+            "span_ms": 0.26655004014968575
+          },
+          "new": {
+            "rounds_ms": [
+              1.0039999963045079,
+              1.0232999897003205,
+              1.1376499990463271,
+              0.9490000101804729
+            ],
+            "median_ms": 1.013649993002414,
+            "span_ms": 0.18864998886585427
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.018,
+            0.013,
+            0.0065,
+            0.0225
+          ],
+          "median_paired_delta_ms": 0.0155,
+          "delta_of_medians_ms": 0.015,
+          "max_same_path_span_ms": 0.022,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.49150013923645,
+              5.4965000152587855,
+              5.5019998550415,
+              5.48000001907349
+            ],
+            "median_ms": 5.494000077247618,
+            "span_ms": 0.021999835968010473
+          },
+          "new": {
+            "rounds_ms": [
+              5.509500026702885,
+              5.50950002670288,
+              5.50849986076355,
+              5.50249981880188
+            ],
+            "median_ms": 5.508999943733215,
+            "span_ms": 0.0070002079010054175
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.01205,
+            0.0196,
+            -0.19755,
+            -0.00575
+          ],
+          "median_paired_delta_ms": -0.0089,
+          "delta_of_medians_ms": -0.003725,
+          "max_same_path_span_ms": 0.21455,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.414050030708317,
+              6.401100015640256,
+              6.403699946403507,
+              6.402099943161015
+            ],
+            "median_ms": 6.402899944782261,
+            "span_ms": 0.012950015068061482
+          },
+          "new": {
+            "rounds_ms": [
+              6.40199995040894,
+              6.420700073242192,
+              6.206149864196781,
+              6.396349906921391
+            ],
+            "median_ms": 6.399174928665166,
+            "span_ms": 0.21455020904541122
+          }
+        }
+      },
+      "walk": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.0695,
+            -0.0275,
+            -0.058,
+            -0.011
+          ],
+          "median_paired_delta_ms": -0.01925,
+          "delta_of_medians_ms": -0.01925,
+          "max_same_path_span_ms": 0.0705,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.3445,
+              7.38,
+              7.4015,
+              7.3865
+            ],
+            "median_ms": 7.38325,
+            "span_ms": 0.057000000000000384
+          },
+          "new": {
+            "rounds_ms": [
+              7.414,
+              7.3525,
+              7.343500000000001,
+              7.375500000000001
+            ],
+            "median_ms": 7.364000000000001,
+            "span_ms": 0.07049999999999912
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            -0.03755,
+            0.0532,
+            0.205,
+            -0.03735
+          ],
+          "median_paired_delta_ms": 0.007925,
+          "delta_of_medians_ms": 0.0466,
+          "max_same_path_span_ms": 0.2166,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.191450000000001,
+              8.268799999999999,
+              8.1655,
+              8.24465
+            ],
+            "median_ms": 8.218050000000002,
+            "span_ms": 0.10329999999999906
+          },
+          "new": {
+            "rounds_ms": [
+              8.1539,
+              8.322,
+              8.3705,
+              8.2073
+            ],
+            "median_ms": 8.26465,
+            "span_ms": 0.21659999999999968
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.313,
+            -0.063,
+            0.2715,
+            0.034
+          ],
+          "median_paired_delta_ms": 0.15275,
+          "delta_of_medians_ms": 0.122,
+          "max_same_path_span_ms": 0.321,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.835499994277954,
+              0.890499998807907,
+              0.774000005483627,
+              0.82650000166893
+            ],
+            "median_ms": 0.8309999979734419,
+            "span_ms": 0.11649999332427996
+          },
+          "new": {
+            "rounds_ms": [
+              1.14850002861023,
+              0.8274999976158139,
+              1.0454999811649301,
+              0.8605000040531154
+            ],
+            "median_ms": 0.9529999926090228,
+            "span_ms": 0.3210000309944161
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.20475,
+            -0.00705,
+            0.15485,
+            0.1411
+          ],
+          "median_paired_delta_ms": 0.147975,
+          "delta_of_medians_ms": 0.085725,
+          "max_same_path_span_ms": 0.29405,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.310450034856798,
+              1.3340999540328993,
+              1.3184999681472798,
+              1.080050008249285
+            ],
+            "median_ms": 1.3144750015020388,
+            "span_ms": 0.2540499457836143
+          },
+          "new": {
+            "rounds_ms": [
+              1.5152000525951408,
+              1.3270499802112559,
+              1.4733499691486354,
+              1.2211500571727776
+            ],
+            "median_ms": 1.4001999746799456,
+            "span_ms": 0.2940499954223632
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.0145,
+            0.029,
+            -0.0095,
+            0.0015
+          ],
+          "median_paired_delta_ms": 0.008,
+          "delta_of_medians_ms": 0.00625,
+          "max_same_path_span_ms": 0.0455,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.952000141143801,
+              6.951500177383425,
+              6.944499969482425,
+              6.940500020980835
+            ],
+            "median_ms": 6.948000073432925,
+            "span_ms": 0.011500120162965644
+          },
+          "new": {
+            "rounds_ms": [
+              6.96650004386902,
+              6.980499982833865,
+              6.93500018119812,
+              6.94199991226196
+            ],
+            "median_ms": 6.954249978065491,
+            "span_ms": 0.04549980163574485
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            0.02195,
+            -0.05815,
+            -0.0896,
+            0.0471
+          ],
+          "median_paired_delta_ms": -0.0181,
+          "delta_of_medians_ms": -0.0137,
+          "max_same_path_span_ms": 0.1157,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.605850028991703,
+              7.681250214576718,
+              7.649650120735168,
+              7.628649783134465
+            ],
+            "median_ms": 7.639149951934817,
+            "span_ms": 0.07540018558501504
+          },
+          "new": {
+            "rounds_ms": [
+              7.627799868583676,
+              7.62310020923614,
+              7.5600499391555775,
+              7.675749993324282
+            ],
+            "median_ms": 7.625450038909908,
+            "span_ms": 0.11570005416870455
+          }
+        }
+      }
+    },
+    "vulkan_deferred": {
+      "all_five": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.0615,
+            -0.1,
+            0.103,
+            0.1565
+          ],
+          "median_paired_delta_ms": 0.08225,
+          "delta_of_medians_ms": 0.02825,
+          "max_same_path_span_ms": 0.349,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              9.400500000000001,
+              9.5625,
+              9.708,
+              9.606
+            ],
+            "median_ms": 9.58425,
+            "span_ms": 0.3074999999999992
+          },
+          "new": {
+            "rounds_ms": [
+              9.462,
+              9.4625,
+              9.811,
+              9.7625
+            ],
+            "median_ms": 9.6125,
+            "span_ms": 0.3490000000000002
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            -0.0036,
+            -0.3008,
+            -0.0276,
+            -0.0505
+          ],
+          "median_paired_delta_ms": -0.03905,
+          "delta_of_medians_ms": -0.096025,
+          "max_same_path_span_ms": 0.257,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.581,
+              11.655899999999999,
+              11.495049999999999,
+              11.6626
+            ],
+            "median_ms": 11.61845,
+            "span_ms": 0.1675500000000003
+          },
+          "new": {
+            "rounds_ms": [
+              11.577399999999999,
+              11.355099999999998,
+              11.46745,
+              11.6121
+            ],
+            "median_ms": 11.522424999999998,
+            "span_ms": 0.25700000000000145
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.025,
+            -0.074,
+            0.0405,
+            -0.009
+          ],
+          "median_paired_delta_ms": 0.008,
+          "delta_of_medians_ms": -0.01775,
+          "max_same_path_span_ms": 0.1075,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.7340000045299531,
+              0.7999999821186066,
+              0.7930000007152556,
+              0.8075000057220455
+            ],
+            "median_ms": 0.7964999914169311,
+            "span_ms": 0.07350000119209243
+          },
+          "new": {
+            "rounds_ms": [
+              0.75899999499321,
+              0.7259999969005585,
+              0.8334999732971196,
+              0.7985000107288365
+            ],
+            "median_ms": 0.7787500028610232,
+            "span_ms": 0.10749997639656106
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.0504,
+            0.0761,
+            0.0346,
+            -0.01995
+          ],
+          "median_paired_delta_ms": 0.0425,
+          "delta_of_medians_ms": 0.04695,
+          "max_same_path_span_ms": 0.09515,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.152999963569638,
+              1.125999970149991,
+              1.1563999870300337,
+              1.2211500529289228
+            ],
+            "median_ms": 1.154699975299836,
+            "span_ms": 0.09515008277893178
+          },
+          "new": {
+            "rounds_ms": [
+              1.203400054931641,
+              1.2021000452041626,
+              1.191000005674365,
+              1.201200022268292
+            ],
+            "median_ms": 1.2016500337362273,
+            "span_ms": 0.012400049257276002
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.046,
+            0.016,
+            0.0095,
+            0.0035
+          ],
+          "median_paired_delta_ms": 0.01275,
+          "delta_of_medians_ms": 0.022,
+          "max_same_path_span_ms": 0.0325,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.2335000038146955,
+              6.235000133514404,
+              6.24900007247925,
+              6.266000032424925
+            ],
+            "median_ms": 6.242000102996827,
+            "span_ms": 0.03250002861022949
+          },
+          "new": {
+            "rounds_ms": [
+              6.2795000076293945,
+              6.25099992752075,
+              6.258500099182131,
+              6.2695000171661395
+            ],
+            "median_ms": 6.264000058174135,
+            "span_ms": 0.028500080108644354
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.1382,
+            0.016199,
+            0.31625,
+            0.3705
+          ],
+          "median_paired_delta_ms": 0.166225,
+          "delta_of_medians_ms": 0.166225,
+          "max_same_path_span_ms": 0.3256,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.241150188446042,
+              8.211900424957271,
+              7.94799995422363,
+              7.915549969673159
+            ],
+            "median_ms": 8.07995018959045,
+            "span_ms": 0.32560021877288303
+          },
+          "new": {
+            "rounds_ms": [
+              8.10294985771179,
+              8.228099679946896,
+              8.264249944686886,
+              8.2860502243042
+            ],
+            "median_ms": 8.246174812316891,
+            "span_ms": 0.18310036659240936
+          }
+        }
+      },
+      "south": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.2325,
+            -0.0905,
+            0.1125,
+            0.1765
+          ],
+          "median_paired_delta_ms": 0.1445,
+          "delta_of_medians_ms": 0.0855,
+          "max_same_path_span_ms": 0.248,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              10.135,
+              10.265,
+              10.052,
+              10.236
+            ],
+            "median_ms": 10.185500000000001,
+            "span_ms": 0.21300000000000097
+          },
+          "new": {
+            "rounds_ms": [
+              10.3675,
+              10.1745,
+              10.1645,
+              10.4125
+            ],
+            "median_ms": 10.271,
+            "span_ms": 0.24799999999999933
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            -0.17675,
+            -1.03565,
+            0.1237,
+            0.4214
+          ],
+          "median_paired_delta_ms": -0.026525,
+          "delta_of_medians_ms": -0.1234,
+          "max_same_path_span_ms": 1.24855,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.5183,
+              12.05215,
+              10.8036,
+              11.08655
+            ],
+            "median_ms": 11.302425,
+            "span_ms": 1.2485499999999998
+          },
+          "new": {
+            "rounds_ms": [
+              11.34155,
+              11.016499999999999,
+              10.9273,
+              11.50795
+            ],
+            "median_ms": 11.179025,
+            "span_ms": 0.5806499999999986
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.151,
+            -0.0515,
+            0.043,
+            0.0755
+          ],
+          "median_paired_delta_ms": 0.05925,
+          "delta_of_medians_ms": 0.05075,
+          "max_same_path_span_ms": 0.183,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.75000000667572,
+              0.842499979019165,
+              0.7989999940395355,
+              0.8985000076293945
+            ],
+            "median_ms": 0.8207499865293502,
+            "span_ms": 0.14850000095367455
+          },
+          "new": {
+            "rounds_ms": [
+              0.9010000152587889,
+              0.7910000011920926,
+              0.8419999916553496,
+              0.97399997138977
+            ],
+            "median_ms": 0.8715000034570692,
+            "span_ms": 0.18299997019767744
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.13945,
+            -0.08795,
+            0.07885,
+            0.11135
+          ],
+          "median_paired_delta_ms": 0.0951,
+          "delta_of_medians_ms": 0.074725,
+          "max_same_path_span_ms": 0.22685,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.2130500406742053,
+              1.3390999485015915,
+              1.112250011587144,
+              1.2263500368595148
+            ],
+            "median_ms": 1.21970003876686,
+            "span_ms": 0.22684993691444744
+          },
+          "new": {
+            "rounds_ms": [
+              1.352500044202803,
+              1.251149954509731,
+              1.1911000416278879,
+              1.337700001716614
+            ],
+            "median_ms": 1.2944249781131725,
+            "span_ms": 0.16140000257491516
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.0035,
+            -0.0635,
+            -0.0115,
+            0.012
+          ],
+          "median_paired_delta_ms": -0.004,
+          "delta_of_medians_ms": 0.0075,
+          "max_same_path_span_ms": 0.0815,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.743000030517575,
+              6.8104999065399205,
+              6.72950005531311,
+              6.729000091552734
+            ],
+            "median_ms": 6.7362500429153425,
+            "span_ms": 0.08149981498718617
+          },
+          "new": {
+            "rounds_ms": [
+              6.7465000152587855,
+              6.74700021743774,
+              6.717999935150145,
+              6.740999937057495
+            ],
+            "median_ms": 6.74374997615814,
+            "span_ms": 0.02900028228759499
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.1851,
+            -0.4855,
+            -0.03065,
+            0.0211
+          ],
+          "median_paired_delta_ms": -0.107875,
+          "delta_of_medians_ms": -0.09165,
+          "max_same_path_span_ms": 0.50325,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.841700077056882,
+              8.14830045700073,
+              7.66099977493286,
+              7.645049977302548
+            ],
+            "median_ms": 7.751349925994871,
+            "span_ms": 0.5032504796981812
+          },
+          "new": {
+            "rounds_ms": [
+              7.656600141525267,
+              7.662800168991087,
+              7.630350112915041,
+              7.666149902343751
+            ],
+            "median_ms": 7.659700155258177,
+            "span_ms": 0.03579978942870987
+          }
+        }
+      },
+      "overview": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.1455,
+            -0.046,
+            -0.1985,
+            -0.1175
+          ],
+          "median_paired_delta_ms": -0.08175,
+          "delta_of_medians_ms": -0.08175,
+          "max_same_path_span_ms": 0.2535,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.112500000000001,
+              6.244,
+              6.366,
+              6.3235
+            ],
+            "median_ms": 6.2837499999999995,
+            "span_ms": 0.25349999999999895
+          },
+          "new": {
+            "rounds_ms": [
+              6.258,
+              6.198,
+              6.1675,
+              6.2059999999999995
+            ],
+            "median_ms": 6.202,
+            "span_ms": 0.09049999999999958
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.13245,
+            0.1353,
+            -0.18155,
+            -0.1507
+          ],
+          "median_paired_delta_ms": -0.009125,
+          "delta_of_medians_ms": -0.06445,
+          "max_same_path_span_ms": 0.36905,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.71355,
+              6.87925,
+              7.0826,
+              7.07785
+            ],
+            "median_ms": 6.97855,
+            "span_ms": 0.36905000000000054
+          },
+          "new": {
+            "rounds_ms": [
+              6.846,
+              7.01455,
+              6.90105,
+              6.92715
+            ],
+            "median_ms": 6.9140999999999995,
+            "span_ms": 0.16854999999999976
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.0375,
+            -0.0555,
+            -0.0675,
+            -0.036
+          ],
+          "median_paired_delta_ms": -0.04575,
+          "delta_of_medians_ms": -0.02275,
+          "max_same_path_span_ms": 0.0905,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.7300000159740445,
+              0.7625000104904175,
+              0.820500000953674,
+              0.793999988079071
+            ],
+            "median_ms": 0.7782499992847443,
+            "span_ms": 0.09049998497962952
+          },
+          "new": {
+            "rounds_ms": [
+              0.7674999837875365,
+              0.706999982357025,
+              0.7530000116825104,
+              0.7580000088214875
+            ],
+            "median_ms": 0.755500010251999,
+            "span_ms": 0.060500001430511485
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            0.17365,
+            0.1809,
+            -0.27395,
+            0.0133
+          ],
+          "median_paired_delta_ms": 0.093475,
+          "delta_of_medians_ms": 0.007625,
+          "max_same_path_span_ms": 0.35455,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.8846499783039093,
+              1.0563500539779629,
+              1.1566499836921733,
+              1.09519998760223
+            ],
+            "median_ms": 1.0757750207900965,
+            "span_ms": 0.27200000538826397
+          },
+          "new": {
+            "rounds_ms": [
+              1.0582999973058698,
+              1.2372499675273918,
+              0.8827000216484067,
+              1.1085000202178974
+            ],
+            "median_ms": 1.0834000087618836,
+            "span_ms": 0.35454994587898514
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.016,
+            0.0145,
+            0.0105,
+            0.011
+          ],
+          "median_paired_delta_ms": 0.01275,
+          "delta_of_medians_ms": 0.01275,
+          "max_same_path_span_ms": 0.01,
+          "assessment": "slower_beyond_observed_range",
+          "old": {
+            "rounds_ms": [
+              3.1340000629425,
+              3.13100004196167,
+              3.129500031471255,
+              3.13100004196167
+            ],
+            "median_ms": 3.13100004196167,
+            "span_ms": 0.004500031471244892
+          },
+          "new": {
+            "rounds_ms": [
+              3.15000009536743,
+              3.14549994468689,
+              3.14000010490417,
+              3.14199995994568
+            ],
+            "median_ms": 3.143749952316285,
+            "span_ms": 0.009999990463259945
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            0.01085,
+            0.0153,
+            0.00165,
+            0.00605
+          ],
+          "median_paired_delta_ms": 0.00845,
+          "delta_of_medians_ms": 0.0114,
+          "max_same_path_span_ms": 0.01835,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              3.59575002193451,
+              3.5991499781608614,
+              3.594450092315676,
+              3.6050500154495273
+            ],
+            "median_ms": 3.5974500000476857,
+            "span_ms": 0.010599923133851163
+          },
+          "new": {
+            "rounds_ms": [
+              3.606599950790407,
+              3.6144500732421863,
+              3.596099960803984,
+              3.6111000537872346
+            ],
+            "median_ms": 3.608850002288821,
+            "span_ms": 0.01835011243820217
+          }
+        }
+      },
+      "crossing": {
+        "wall_p50": {
+          "round_delta_ms": [
+            -0.029,
+            0.1155,
+            0.674,
+            -0.275
+          ],
+          "median_paired_delta_ms": 0.04325,
+          "delta_of_medians_ms": 0.04025,
+          "max_same_path_span_ms": 0.713,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.4535,
+              8.566500000000001,
+              8.4635,
+              8.7035
+            ],
+            "median_ms": 8.515,
+            "span_ms": 0.25
+          },
+          "new": {
+            "rounds_ms": [
+              8.4245,
+              8.681999999999999,
+              9.1375,
+              8.4285
+            ],
+            "median_ms": 8.55525,
+            "span_ms": 0.7129999999999992
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.0806,
+            0.029,
+            0.6752,
+            -0.29565
+          ],
+          "median_paired_delta_ms": 0.0548,
+          "delta_of_medians_ms": 0.0548,
+          "max_same_path_span_ms": 0.6772,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              9.24455,
+              9.284,
+              9.23515,
+              9.5288
+            ],
+            "median_ms": 9.264275000000001,
+            "span_ms": 0.2936499999999995
+          },
+          "new": {
+            "rounds_ms": [
+              9.325149999999999,
+              9.313,
+              9.91035,
+              9.23315
+            ],
+            "median_ms": 9.319075,
+            "span_ms": 0.6771999999999991
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            -0.0075,
+            -0.0255,
+            0.2745,
+            -0.1345
+          ],
+          "median_paired_delta_ms": -0.0165,
+          "delta_of_medians_ms": -0.0165,
+          "max_same_path_span_ms": 0.298,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.7190000145435336,
+              0.7415000042915345,
+              0.707000021696091,
+              0.8179999825954435
+            ],
+            "median_ms": 0.730250009417534,
+            "span_ms": 0.11099996089935249
+          },
+          "new": {
+            "rounds_ms": [
+              0.7115000047683719,
+              0.7160000023841855,
+              0.9814999988079075,
+              0.683500007390976
+            ],
+            "median_ms": 0.7137500035762787,
+            "span_ms": 0.29799999141693145
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.16865,
+            0.07385,
+            0.21325,
+            -0.07285
+          ],
+          "median_paired_delta_ms": 0.0005,
+          "delta_of_medians_ms": 0.0179,
+          "max_same_path_span_ms": 0.33275,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.070349988365171,
+              1.0781000187873806,
+              1.0211999774694465,
+              1.105150005531312
+            ],
+            "median_ms": 1.074225003576276,
+            "span_ms": 0.08395002806186547
+          },
+          "new": {
+            "rounds_ms": [
+              0.9017000021457672,
+              1.151950044536588,
+              1.234450050497059,
+              1.0323000040054335
+            ],
+            "median_ms": 1.0921250242710108,
+            "span_ms": 0.33275004835129185
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.006,
+            0.0155,
+            0.0205,
+            0.0045
+          ],
+          "median_paired_delta_ms": 0.01075,
+          "delta_of_medians_ms": 0.00975,
+          "max_same_path_span_ms": 0.0235,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              5.39699983596802,
+              5.396499872207645,
+              5.4060001373291,
+              5.40399980545044
+            ],
+            "median_ms": 5.40049982070923,
+            "span_ms": 0.009500265121454632
+          },
+          "new": {
+            "rounds_ms": [
+              5.40299987792969,
+              5.41200017929077,
+              5.426500082015995,
+              5.408499956130985
+            ],
+            "median_ms": 5.410250067710877,
+            "span_ms": 0.0235002040863046
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.38265,
+            0.21015,
+            0.0438,
+            -0.04205
+          ],
+          "median_paired_delta_ms": 0.000875,
+          "delta_of_medians_ms": -0.02175,
+          "max_same_path_span_ms": 0.39245,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.278849887847903,
+              5.886399793624882,
+              6.09800004959106,
+              6.129050207138056
+            ],
+            "median_ms": 6.113525128364558,
+            "span_ms": 0.3924500942230207
+          },
+          "new": {
+            "rounds_ms": [
+              5.896199917793278,
+              6.096549797058105,
+              6.141799831390385,
+              6.08699989318848
+            ],
+            "median_ms": 6.091774845123293,
+            "span_ms": 0.24559991359710676
+          }
+        }
+      },
+      "keep": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.066,
+            -0.1605,
+            0.1725,
+            0.3025
+          ],
+          "median_paired_delta_ms": 0.11925,
+          "delta_of_medians_ms": 0.0965,
+          "max_same_path_span_ms": 0.5795,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              9.3855,
+              9.561,
+              9.807500000000001,
+              9.595500000000001
+            ],
+            "median_ms": 9.57825,
+            "span_ms": 0.4220000000000006
+          },
+          "new": {
+            "rounds_ms": [
+              9.4515,
+              9.400500000000001,
+              9.98,
+              9.898
+            ],
+            "median_ms": 9.67475,
+            "span_ms": 0.5794999999999995
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.5161,
+            0.15525,
+            0.34945,
+            0.7562
+          ],
+          "median_paired_delta_ms": 0.432775,
+          "delta_of_medians_ms": 0.395675,
+          "max_same_path_span_ms": 0.5571,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              10.247300000000001,
+              10.7023,
+              10.8044,
+              10.51775
+            ],
+            "median_ms": 10.610025,
+            "span_ms": 0.5570999999999984
+          },
+          "new": {
+            "rounds_ms": [
+              10.7634,
+              10.85755,
+              11.15385,
+              11.273950000000001
+            ],
+            "median_ms": 11.005700000000001,
+            "span_ms": 0.5105500000000003
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.048,
+            -0.081,
+            0.141,
+            0.1685
+          ],
+          "median_paired_delta_ms": 0.0945,
+          "delta_of_medians_ms": 0.0665,
+          "max_same_path_span_ms": 0.3075,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.5840000162124634,
+              0.667500007867813,
+              0.7530000095367431,
+              0.653000008821487
+            ],
+            "median_ms": 0.6602500083446501,
+            "span_ms": 0.16899999332427962
+          },
+          "new": {
+            "rounds_ms": [
+              0.63199999833107,
+              0.5864999957084656,
+              0.8939999923706055,
+              0.821499995470047
+            ],
+            "median_ms": 0.7267499969005585,
+            "span_ms": 0.3074999966621399
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.0974,
+            -0.14455,
+            0.10945,
+            0.1936
+          ],
+          "median_paired_delta_ms": 0.006025,
+          "delta_of_medians_ms": 0.010675,
+          "max_same_path_span_ms": 0.28105,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.984050013899803,
+              1.062100001573564,
+              1.058250015902523,
+              0.952499978470802
+            ],
+            "median_ms": 1.021150014901163,
+            "span_ms": 0.10960002310276196
+          },
+          "new": {
+            "rounds_ms": [
+              0.88665001103878,
+              0.9175499860763553,
+              1.167700028133393,
+              1.146100044536593
+            ],
+            "median_ms": 1.031825015306474,
+            "span_ms": 0.28105001709461286
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.025,
+            0.0125,
+            0.01,
+            0.0095
+          ],
+          "median_paired_delta_ms": 0.01125,
+          "delta_of_medians_ms": 0.017,
+          "max_same_path_span_ms": 0.017,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              6.23000001907349,
+              6.23099994659424,
+              6.24049997329712,
+              6.246999979019165
+            ],
+            "median_ms": 6.2357499599456805,
+            "span_ms": 0.016999959945675158
+          },
+          "new": {
+            "rounds_ms": [
+              6.254999876022341,
+              6.243499994277955,
+              6.250499963760375,
+              6.256500005722045
+            ],
+            "median_ms": 6.252749919891357,
+            "span_ms": 0.01300001144409002
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            0.23195,
+            0.2177,
+            -0.0747,
+            0.01295
+          ],
+          "median_paired_delta_ms": 0.115325,
+          "delta_of_medians_ms": 0.1072,
+          "max_same_path_span_ms": 0.36795,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.119299960136414,
+              7.276700019836422,
+              7.201150035858153,
+              7.328050065040587
+            ],
+            "median_ms": 7.238925027847287,
+            "span_ms": 0.20875010490417356
+          },
+          "new": {
+            "rounds_ms": [
+              7.351249909400941,
+              7.494400024414064,
+              7.126449942588804,
+              7.34100008010864
+            ],
+            "median_ms": 7.34612499475479,
+            "span_ms": 0.3679500818252599
+          }
+        }
+      },
+      "walk": {
+        "wall_p50": {
+          "round_delta_ms": [
+            0.058,
+            -0.069,
+            0.008,
+            -0.2065
+          ],
+          "median_paired_delta_ms": -0.0305,
+          "delta_of_medians_ms": 0.0105,
+          "max_same_path_span_ms": 0.284,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.1265,
+              11.062000000000001,
+              11.14,
+              11.346
+            ],
+            "median_ms": 11.13325,
+            "span_ms": 0.2839999999999989
+          },
+          "new": {
+            "rounds_ms": [
+              11.1845,
+              10.992999999999999,
+              11.148,
+              11.1395
+            ],
+            "median_ms": 11.14375,
+            "span_ms": 0.19150000000000134
+          }
+        },
+        "wall_p95": {
+          "round_delta_ms": [
+            0.25755,
+            -0.20785,
+            -0.17095,
+            -0.342
+          ],
+          "median_paired_delta_ms": -0.1894,
+          "delta_of_medians_ms": -0.115175,
+          "max_same_path_span_ms": 0.46495,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.912099999999999,
+              11.91255,
+              12.1419,
+              12.19515
+            ],
+            "median_ms": 12.027225,
+            "span_ms": 0.28305000000000113
+          },
+          "new": {
+            "rounds_ms": [
+              12.169649999999999,
+              11.704699999999999,
+              11.97095,
+              11.85315
+            ],
+            "median_ms": 11.91205,
+            "span_ms": 0.46495
+          }
+        },
+        "cpu_p50": {
+          "round_delta_ms": [
+            0.019,
+            -0.1135,
+            -0.071,
+            -0.113
+          ],
+          "median_paired_delta_ms": -0.092,
+          "delta_of_medians_ms": -0.06275,
+          "max_same_path_span_ms": 0.14,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              0.8875000033378605,
+              0.8800000205039975,
+              0.9135000207424164,
+              0.9460000162124635
+            ],
+            "median_ms": 0.9005000120401385,
+            "span_ms": 0.06599999570846604
+          },
+          "new": {
+            "rounds_ms": [
+              0.9065000042915345,
+              0.7665000181198125,
+              0.8424999988079075,
+              0.8330000181198121
+            ],
+            "median_ms": 0.8377500084638598,
+            "span_ms": 0.13999998617172205
+          }
+        },
+        "cpu_p95": {
+          "round_delta_ms": [
+            -0.01385,
+            0.0661,
+            -0.2088,
+            -0.21345
+          ],
+          "median_paired_delta_ms": -0.111325,
+          "delta_of_medians_ms": -0.08695,
+          "max_same_path_span_ms": 0.26355,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.2374999940395315,
+              1.1362500494956977,
+              1.325099959325793,
+              1.3997999652862505
+            ],
+            "median_ms": 1.2812999766826623,
+            "span_ms": 0.26354991579055276
+          },
+          "new": {
+            "rounds_ms": [
+              1.2236500079154926,
+              1.202350045824051,
+              1.1163000342369096,
+              1.186349953746796
+            ],
+            "median_ms": 1.1943499997854237,
+            "span_ms": 0.10734997367858301
+          }
+        },
+        "gpu_p50": {
+          "round_delta_ms": [
+            0.002,
+            0.025,
+            0.041,
+            0.0395
+          ],
+          "median_paired_delta_ms": 0.03225,
+          "delta_of_medians_ms": 0.0275,
+          "max_same_path_span_ms": 0.0305,
+          "assessment": "slower_beyond_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.807500123977665,
+              7.805999994277955,
+              7.78949999809265,
+              7.800500154495239
+            ],
+            "median_ms": 7.803250074386597,
+            "span_ms": 0.018000125885015095
+          },
+          "new": {
+            "rounds_ms": [
+              7.809500217437745,
+              7.831000089645385,
+              7.83050012588501,
+              7.84000015258789
+            ],
+            "median_ms": 7.830750107765198,
+            "span_ms": 0.030499935150144708
+          }
+        },
+        "gpu_p95": {
+          "round_delta_ms": [
+            -0.013399,
+            0.0403,
+            0.08305,
+            0.1776
+          ],
+          "median_paired_delta_ms": 0.061675,
+          "delta_of_medians_ms": 0.061775,
+          "max_same_path_span_ms": 0.15565,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.484499692916867,
+              8.535950374603274,
+              8.380300092697146,
+              8.439300107955937
+            ],
+            "median_ms": 8.461899900436402,
+            "span_ms": 0.15565028190612828
+          },
+          "new": {
+            "rounds_ms": [
+              8.471100234985354,
+              8.576250076293947,
+              8.463350296020511,
+              8.616900157928464
+            ],
+            "median_ms": 8.523675155639651,
+            "span_ms": 0.15354986190795294
+          }
+        }
+      }
+    }
+  },
+  "focus_p95": {
+    "d3d12_deferred": {
+      "all_five": {
+        "wall": {
+          "round_delta_ms": [
+            -0.061,
+            -0.01395,
+            0.30865,
+            -0.0669
+          ],
+          "median_paired_delta_ms": -0.037475,
+          "delta_of_medians_ms": 0.04505,
+          "max_same_path_span_ms": 0.28575,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.954199999999999,
+              7.8942499999999995,
+              7.699349999999999,
+              7.789149999999999
+            ],
+            "median_ms": 7.8416999999999994,
+            "span_ms": 0.25485000000000024
+          },
+          "new": {
+            "rounds_ms": [
+              7.893199999999999,
+              7.880299999999999,
+              8.008,
+              7.72225
+            ],
+            "median_ms": 7.886749999999999,
+            "span_ms": 0.2857499999999993
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            0.16655,
+            -0.0049,
+            0.11325,
+            0.03445
+          ],
+          "median_paired_delta_ms": 0.07385,
+          "delta_of_medians_ms": 0.0983,
+          "max_same_path_span_ms": 0.1569,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.1718000087737999,
+              1.2600500227928195,
+              1.1792499572277109,
+              1.146999991798404
+            ],
+            "median_ms": 1.1755249830007553,
+            "span_ms": 0.11305003099441557
+          },
+          "new": {
+            "rounds_ms": [
+              1.338349988937379,
+              1.2551500465869874,
+              1.2925000195503265,
+              1.181450024557111
+            ],
+            "median_ms": 1.273825033068657,
+            "span_ms": 0.1568999643802682
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            -0.02695,
+            -0.04825,
+            0.24585,
+            -0.1267
+          ],
+          "median_paired_delta_ms": -0.0376,
+          "delta_of_medians_ms": 0.020225,
+          "max_same_path_span_ms": 0.2944,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.344199872016908,
+              7.387800073623657,
+              7.093400001525874,
+              7.271849918365482
+            ],
+            "median_ms": 7.3080248951911955,
+            "span_ms": 0.2944000720977833
+          },
+          "new": {
+            "rounds_ms": [
+              7.317249917984006,
+              7.33955020904541,
+              7.3392502069473275,
+              7.145149970054623
+            ],
+            "median_ms": 7.328250062465667,
+            "span_ms": 0.19440023899078707
+          }
+        }
+      },
+      "walk": {
+        "wall": {
+          "round_delta_ms": [
+            -0.03755,
+            0.0532,
+            0.205,
+            -0.03735
+          ],
+          "median_paired_delta_ms": 0.007925,
+          "delta_of_medians_ms": 0.0466,
+          "max_same_path_span_ms": 0.2166,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.191450000000001,
+              8.268799999999999,
+              8.1655,
+              8.24465
+            ],
+            "median_ms": 8.218050000000002,
+            "span_ms": 0.10329999999999906
+          },
+          "new": {
+            "rounds_ms": [
+              8.1539,
+              8.322,
+              8.3705,
+              8.2073
+            ],
+            "median_ms": 8.26465,
+            "span_ms": 0.21659999999999968
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            0.20475,
+            -0.00705,
+            0.15485,
+            0.1411
+          ],
+          "median_paired_delta_ms": 0.147975,
+          "delta_of_medians_ms": 0.085725,
+          "max_same_path_span_ms": 0.29405,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.310450034856798,
+              1.3340999540328993,
+              1.3184999681472798,
+              1.080050008249285
+            ],
+            "median_ms": 1.3144750015020388,
+            "span_ms": 0.2540499457836143
+          },
+          "new": {
+            "rounds_ms": [
+              1.5152000525951408,
+              1.3270499802112559,
+              1.4733499691486354,
+              1.2211500571727776
+            ],
+            "median_ms": 1.4001999746799456,
+            "span_ms": 0.2940499954223632
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            0.02195,
+            -0.05815,
+            -0.0896,
+            0.0471
+          ],
+          "median_paired_delta_ms": -0.0181,
+          "delta_of_medians_ms": -0.0137,
+          "max_same_path_span_ms": 0.1157,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.605850028991703,
+              7.681250214576718,
+              7.649650120735168,
+              7.628649783134465
+            ],
+            "median_ms": 7.639149951934817,
+            "span_ms": 0.07540018558501504
+          },
+          "new": {
+            "rounds_ms": [
+              7.627799868583676,
+              7.62310020923614,
+              7.5600499391555775,
+              7.675749993324282
+            ],
+            "median_ms": 7.625450038909908,
+            "span_ms": 0.11570005416870455
+          }
+        }
+      },
+      "south": {
+        "wall": {
+          "round_delta_ms": [
+            -0.1927,
+            -0.16935,
+            0.6987,
+            -0.0747
+          ],
+          "median_paired_delta_ms": -0.122025,
+          "delta_of_medians_ms": 0.18855,
+          "max_same_path_span_ms": 0.8466,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.15155,
+              8.1045,
+              7.4124,
+              7.3392
+            ],
+            "median_ms": 7.75845,
+            "span_ms": 0.8123500000000003
+          },
+          "new": {
+            "rounds_ms": [
+              7.95885,
+              7.93515,
+              8.1111,
+              7.2645
+            ],
+            "median_ms": 7.947,
+            "span_ms": 0.8466000000000005
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            0.3431,
+            0.0148,
+            0.1996,
+            -0.0541
+          ],
+          "median_paired_delta_ms": 0.1072,
+          "delta_of_medians_ms": 0.13785,
+          "max_same_path_span_ms": 0.28525,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.0528000309944114,
+              1.338050055503846,
+              1.1624000190257988,
+              1.2767500107288343
+            ],
+            "median_ms": 1.2195750148773166,
+            "span_ms": 0.2852500245094345
+          },
+          "new": {
+            "rounds_ms": [
+              1.395900047588351,
+              1.352850006151195,
+              1.3619999502182025,
+              1.222649979400634
+            ],
+            "median_ms": 1.3574249781846988,
+            "span_ms": 0.17325006818771693
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            -0.1373,
+            -0.1059,
+            0.66495,
+            0.0335
+          ],
+          "median_paired_delta_ms": -0.0362,
+          "delta_of_medians_ms": 0.23035,
+          "max_same_path_span_ms": 0.8564,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.403399944305424,
+              7.387800073623657,
+              6.699500036239622,
+              6.54699993133545
+            ],
+            "median_ms": 7.043650054931639,
+            "span_ms": 0.8564000129699743
+          },
+          "new": {
+            "rounds_ms": [
+              7.266099810600283,
+              7.281899881362918,
+              7.3644498586654645,
+              6.580499935150142
+            ],
+            "median_ms": 7.273999845981601,
+            "span_ms": 0.7839499235153227
+          }
+        }
+      }
+    },
+    "vulkan_deferred": {
+      "all_five": {
+        "wall": {
+          "round_delta_ms": [
+            -0.0036,
+            -0.3008,
+            -0.0276,
+            -0.0505
+          ],
+          "median_paired_delta_ms": -0.03905,
+          "delta_of_medians_ms": -0.096025,
+          "max_same_path_span_ms": 0.257,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.581,
+              11.655899999999999,
+              11.495049999999999,
+              11.6626
+            ],
+            "median_ms": 11.61845,
+            "span_ms": 0.1675500000000003
+          },
+          "new": {
+            "rounds_ms": [
+              11.577399999999999,
+              11.355099999999998,
+              11.46745,
+              11.6121
+            ],
+            "median_ms": 11.522424999999998,
+            "span_ms": 0.25700000000000145
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            0.0504,
+            0.0761,
+            0.0346,
+            -0.01995
+          ],
+          "median_paired_delta_ms": 0.0425,
+          "delta_of_medians_ms": 0.04695,
+          "max_same_path_span_ms": 0.09515,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.152999963569638,
+              1.125999970149991,
+              1.1563999870300337,
+              1.2211500529289228
+            ],
+            "median_ms": 1.154699975299836,
+            "span_ms": 0.09515008277893178
+          },
+          "new": {
+            "rounds_ms": [
+              1.203400054931641,
+              1.2021000452041626,
+              1.191000005674365,
+              1.201200022268292
+            ],
+            "median_ms": 1.2016500337362273,
+            "span_ms": 0.012400049257276002
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            -0.1382,
+            0.016199,
+            0.31625,
+            0.3705
+          ],
+          "median_paired_delta_ms": 0.166225,
+          "delta_of_medians_ms": 0.166225,
+          "max_same_path_span_ms": 0.3256,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.241150188446042,
+              8.211900424957271,
+              7.94799995422363,
+              7.915549969673159
+            ],
+            "median_ms": 8.07995018959045,
+            "span_ms": 0.32560021877288303
+          },
+          "new": {
+            "rounds_ms": [
+              8.10294985771179,
+              8.228099679946896,
+              8.264249944686886,
+              8.2860502243042
+            ],
+            "median_ms": 8.246174812316891,
+            "span_ms": 0.18310036659240936
+          }
+        }
+      },
+      "walk": {
+        "wall": {
+          "round_delta_ms": [
+            0.25755,
+            -0.20785,
+            -0.17095,
+            -0.342
+          ],
+          "median_paired_delta_ms": -0.1894,
+          "delta_of_medians_ms": -0.115175,
+          "max_same_path_span_ms": 0.46495,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.912099999999999,
+              11.91255,
+              12.1419,
+              12.19515
+            ],
+            "median_ms": 12.027225,
+            "span_ms": 0.28305000000000113
+          },
+          "new": {
+            "rounds_ms": [
+              12.169649999999999,
+              11.704699999999999,
+              11.97095,
+              11.85315
+            ],
+            "median_ms": 11.91205,
+            "span_ms": 0.46495
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            -0.01385,
+            0.0661,
+            -0.2088,
+            -0.21345
+          ],
+          "median_paired_delta_ms": -0.111325,
+          "delta_of_medians_ms": -0.08695,
+          "max_same_path_span_ms": 0.26355,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.2374999940395315,
+              1.1362500494956977,
+              1.325099959325793,
+              1.3997999652862505
+            ],
+            "median_ms": 1.2812999766826623,
+            "span_ms": 0.26354991579055276
+          },
+          "new": {
+            "rounds_ms": [
+              1.2236500079154926,
+              1.202350045824051,
+              1.1163000342369096,
+              1.186349953746796
+            ],
+            "median_ms": 1.1943499997854237,
+            "span_ms": 0.10734997367858301
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            -0.013399,
+            0.0403,
+            0.08305,
+            0.1776
+          ],
+          "median_paired_delta_ms": 0.061675,
+          "delta_of_medians_ms": 0.061775,
+          "max_same_path_span_ms": 0.15565,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              8.484499692916867,
+              8.535950374603274,
+              8.380300092697146,
+              8.439300107955937
+            ],
+            "median_ms": 8.461899900436402,
+            "span_ms": 0.15565028190612828
+          },
+          "new": {
+            "rounds_ms": [
+              8.471100234985354,
+              8.576250076293947,
+              8.463350296020511,
+              8.616900157928464
+            ],
+            "median_ms": 8.523675155639651,
+            "span_ms": 0.15354986190795294
+          }
+        }
+      },
+      "south": {
+        "wall": {
+          "round_delta_ms": [
+            -0.17675,
+            -1.03565,
+            0.1237,
+            0.4214
+          ],
+          "median_paired_delta_ms": -0.026525,
+          "delta_of_medians_ms": -0.1234,
+          "max_same_path_span_ms": 1.24855,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              11.5183,
+              12.05215,
+              10.8036,
+              11.08655
+            ],
+            "median_ms": 11.302425,
+            "span_ms": 1.2485499999999998
+          },
+          "new": {
+            "rounds_ms": [
+              11.34155,
+              11.016499999999999,
+              10.9273,
+              11.50795
+            ],
+            "median_ms": 11.179025,
+            "span_ms": 0.5806499999999986
+          }
+        },
+        "cpu": {
+          "round_delta_ms": [
+            0.13945,
+            -0.08795,
+            0.07885,
+            0.11135
+          ],
+          "median_paired_delta_ms": 0.0951,
+          "delta_of_medians_ms": 0.074725,
+          "max_same_path_span_ms": 0.22685,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              1.2130500406742053,
+              1.3390999485015915,
+              1.112250011587144,
+              1.2263500368595148
+            ],
+            "median_ms": 1.21970003876686,
+            "span_ms": 0.22684993691444744
+          },
+          "new": {
+            "rounds_ms": [
+              1.352500044202803,
+              1.251149954509731,
+              1.1911000416278879,
+              1.337700001716614
+            ],
+            "median_ms": 1.2944249781131725,
+            "span_ms": 0.16140000257491516
+          }
+        },
+        "gpu": {
+          "round_delta_ms": [
+            -0.1851,
+            -0.4855,
+            -0.03065,
+            0.0211
+          ],
+          "median_paired_delta_ms": -0.107875,
+          "delta_of_medians_ms": -0.09165,
+          "max_same_path_span_ms": 0.50325,
+          "assessment": "within_observed_range",
+          "old": {
+            "rounds_ms": [
+              7.841700077056882,
+              8.14830045700073,
+              7.66099977493286,
+              7.645049977302548
+            ],
+            "median_ms": 7.751349925994871,
+            "span_ms": 0.5032504796981812
+          },
+          "new": {
+            "rounds_ms": [
+              7.656600141525267,
+              7.662800168991087,
+              7.630350112915041,
+              7.666149902343751
+            ],
+            "median_ms": 7.659700155258177,
+            "span_ms": 0.03579978942870987
+          }
+        }
+      }
+    }
+  }
+}

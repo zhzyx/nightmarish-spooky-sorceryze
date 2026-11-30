@@ -1,0 +1,61 @@
+{
+  "binary_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "fixture_sha256": "a507e08733e193e9b045d6db5d1266695d0f174509d83fe4a85bab3f5e142137",
+  "driver": "vulkan",
+  "pipeline": "Forward+",
+  "temporal": "native TAA",
+  "concurrent_cases": 1,
+  "fresh_caches": true,
+  "first_attempt_crash_evidence": "m3-release31-evidence.zip",
+  "runs": [
+    {
+      "case": "serial31-1-vulkan-0-taa",
+      "pid": 91756,
+      "start_utc": "2026-11-29T14:46:29.6672607Z",
+      "end_utc": "2026-11-29T14:46:40.3118836Z",
+      "exit_code": 0,
+      "isolated_cache": "M3 serial31-1 vulkan 0 taa 20261129-224629-641",
+      "report_exists": true,
+      "log_exists": true,
+      "passed": true,
+      "driver_crash": false,
+      "max_roi_p95_internal_px": 0.0715539082884789,
+      "cut_history_changed": true,
+      "raw_first_p95_internal_px": 0.001953125,
+      "raw_first_hdr_delta": 0.0205535888671875
+    },
+    {
+      "case": "serial31-2-vulkan-0-taa",
+      "pid": 64112,
+      "start_utc": "2026-11-29T14:46:40.3275999Z",
+      "end_utc": "2026-11-29T14:46:50.7288330Z",
+      "exit_code": 0,
+      "isolated_cache": "M3 serial31-2 vulkan 0 taa 20261129-224640-320",
+      "report_exists": true,
+      "log_exists": true,
+      "passed": true,
+      "driver_crash": false,
+      "max_roi_p95_internal_px": 0.0715539082884789,
+      "cut_history_changed": true,
+      "raw_first_p95_internal_px": 0.001953125,
+      "raw_first_hdr_delta": 0.0205535888671875
+    },
+    {
+      "case": "serial31-3-vulkan-0-taa",
+      "pid": 47192,
+      "start_utc": "2026-11-29T14:46:50.7341543Z",
+      "end_utc": "2026-11-29T14:47:03.3631038Z",
+      "exit_code": 0,
+      "isolated_cache": "M3 serial31-3 vulkan 0 taa 20261129-224650-731",
+      "report_exists": true,
+      "log_exists": true,
+      "passed": true,
+      "driver_crash": false,
+      "max_roi_p95_internal_px": 0.0715539082884789,
+      "cut_history_changed": true,
+      "raw_first_p95_internal_px": 0.001953125,
+      "raw_first_hdr_delta": 0.0205535888671875
+    }
+  ],
+  "passed": 3
+}

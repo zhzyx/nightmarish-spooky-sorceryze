@@ -1,0 +1,191 @@
+{
+  "editor_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "editor": "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+  "engine_build_base": "aab89dc65247612104c8e2ee951410968a91b57a",
+  "project_sha256": "0238021ada3fe8488146daac74ab2327d74d23113c00117b5828188437a46451",
+  "scene_sha256": "f1295a5a07fe9392fedf7ae2df95e41ccf62c43abf1020e37c47dcfe76fa9c99",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "driver_windows": "32.0.15.9159",
+  "os": "Windows-10-10.0.19045-SP0",
+  "issue": 2251,
+  "renderer": "forward_plus",
+  "default_opaque_shading": 0,
+  "date_local": "2026-11-29",
+  "data": {
+    "analysis-scripts.zip": {
+      "bytes": 2707,
+      "sha256": "33df5bc7289e78dde71df8668ee9219c879d5ca7897271ce810b2ade101a4558"
+    },
+    "combined-capture.json": {
+      "bytes": 4812,
+      "sha256": "cbe440ee0e0f3378587a0eb3769256f33ccda4d0a93f430386474f0980c945ec"
+    },
+    "combined-light-evidence.zip": {
+      "bytes": 2948891,
+      "sha256": "66f67976c48914c17330492a93341ed723338388423804378147ce516ff206a9"
+    },
+    "combined-timing.json": {
+      "bytes": 27360,
+      "sha256": "878a65e436524585f9def4c859c0ed236e6e0cc055658351b19e6122d393aa9e"
+    },
+    "disocclusion-clips.zip": {
+      "bytes": 22555287,
+      "sha256": "9da005016593ee901565b3e2c0a30815d427fc53af802e3af2e5194e353b1c83"
+    },
+    "environment-evidence.zip": {
+      "bytes": 17205478,
+      "sha256": "29d5eecda2a1d6a21205714b2e31e99616c8ffd75bf12f3adba96d3a04f4be4f"
+    },
+    "environment-results.json": {
+      "bytes": 12748,
+      "sha256": "585a36974dc613463e0d0e6903ea9067066e9e512722ad5796128e35f8483ba6"
+    },
+    "forward-noise.json": {
+      "bytes": 5841,
+      "sha256": "6c17214ae1a5e882f775a4efc11fa98531e30a5f4fb4f6e8adf9bec98c543550"
+    },
+    "hide-meadow-hdr.zip": {
+      "bytes": 31532890,
+      "sha256": "1df6151cca7866d9a109e8d3fb6b624055963e31899ff7173cb5a12ea17e2db6"
+    },
+    "hide-terrain-hdr.zip": {
+      "bytes": 27387535,
+      "sha256": "3c3168a86aacf3e8be90f49cbf9d3c5f80b2c787df738f00e829309e82be171a"
+    },
+    "march-walk.png": {
+      "bytes": 1632561,
+      "sha256": "b5fec78437a85e9a6eee6449ce07111a78c28c4ca3801a00e59c955fa3c47ee9"
+    },
+    "mixed-evidence.zip": {
+      "bytes": 927972,
+      "sha256": "fec73dbbcedcd70d8938782f3cc134c95a1bb9821fd425f9480f8f61e7b45da1"
+    },
+    "mixed-results.json": {
+      "bytes": 12425,
+      "sha256": "7faa09a08b11801c37ae1a49ecb1c9aba5d56335b73166bfa7092bbc1545f707"
+    },
+    "omnis-capture.json": {
+      "bytes": 3685,
+      "sha256": "452b761086cd6cd4ca753c214cc735074082acd8341f2f7bcc763f7dcbd766c4"
+    },
+    "omnis-light-evidence.zip": {
+      "bytes": 798152,
+      "sha256": "c0de1dfd6017b6f68e0716f3fc7330065a713d612908837f81c743751500628d"
+    },
+    "omnis-timing.json": {
+      "bytes": 13932,
+      "sha256": "d8abdbaf8ec8af88e509a0694c78c60e4723e5cdc2982370efc07ac6f9d79e67"
+    },
+    "original-d3d12-frames.zip": {
+      "bytes": 54880915,
+      "sha256": "ca48120791980b385c25840b1a92a780dd2fcea933483f188e48d7c0b5674c93"
+    },
+    "original-history.json": {
+      "bytes": 8406,
+      "sha256": "08d1b2ad40a5e279ca0c618151e3a5d5f74ab9c7d2a25bb114b8351d9a80eeb2"
+    },
+    "original-performance.json": {
+      "bytes": 15455,
+      "sha256": "be4bf9d0f9e653f3ae3dbf5707ef29f2177ed9a59bdebcb566ec77b6c161af87"
+    },
+    "original-quality.json": {
+      "bytes": 18921,
+      "sha256": "dfe9cad0c46d28b6933d805ceefc3c12df97c1111f50d94e86cde0f4d16db81b"
+    },
+    "original-vulkan-frames.zip": {
+      "bytes": 54683589,
+      "sha256": "1925cc0ea1556f5fa0d3c5c3e1a15405979a7f1b1632c33499c227aa7c9636f9"
+    },
+    "phases-timing.json": {
+      "bytes": 35790,
+      "sha256": "ef3b717a38157f5035342c893b567616b272366069cde1a049ea26372475bf8c"
+    },
+    "preoptimization-stage-times.json": {
+      "bytes": 11306,
+      "sha256": "78a4a085704e47e8810a23a77b8e4cb78b7de3c6780f76a1478fe4152bb9678e"
+    },
+    "solar-optimization.zip": {
+      "bytes": 17921,
+      "sha256": "7928a1702ef4d2092796723d17debe588e1de5bb8bc805eaedc7642bcaea1061"
+    },
+    "sun-timing.json": {
+      "bytes": 13830,
+      "sha256": "86aa7f36a2ef1422bddcda7878485dde1598d07a754d64187bb58e5fc5192397"
+    },
+    "taa-d3d12-frames.zip": {
+      "bytes": 92185068,
+      "sha256": "c84dc0e1c78002180a97b662cd136a765488a55af3dadafe747fbaad14252717"
+    },
+    "taa-history.json": {
+      "bytes": 8412,
+      "sha256": "e3af211a66819e60e0082a8e7f9523573c2ed606808b8f3388a6755aa342f256"
+    },
+    "taa-quality.json": {
+      "bytes": 18828,
+      "sha256": "cc8e8d8aba47ad8d26be5cc247f03ac1f835aa0fe7f0599ec10753d6a57d2937"
+    },
+    "taa-vulkan-frames.zip": {
+      "bytes": 91978065,
+      "sha256": "c80637cda77011db1894377a80ac7230e4a81c875d09a782598fe3aa57cdbab5"
+    },
+    "temporal-evidence.zip": {
+      "bytes": 98221,
+      "sha256": "bdd2a01b4a628573fd66b88c627f4fd75c3f6058c806e1f6987ee6825a2d2ac0"
+    },
+    "temporal-results.json": {
+      "bytes": 7919,
+      "sha256": "080ba9ade6c63253f58e5dbfc20fc4ea731ab6f1e25b8e03e425a4ae5a66574d"
+    },
+    "temporal-serial-check.json": {
+      "bytes": 2138,
+      "sha256": "06f1e0e9d3ef6f23dabc62f62e1a5186b724fbb91b0646a42561958d34a254fd"
+    },
+    "temporal-serial-evidence.zip": {
+      "bytes": 28599,
+      "sha256": "5483d32f355c6626a62f657f3c3cbff0cef2209d2c3700fb6d4f63b5506af615"
+    },
+    "terrain-meadow-visibility.json": {
+      "bytes": 1755,
+      "sha256": "0938e2421ca1c8b972f229ed5d8f63ddcf3ec05501a302b08e11fb8ce081802e"
+    },
+    "timing-and-route-logs.zip": {
+      "bytes": 1047373,
+      "sha256": "d07d9f112c7174140d4fb090fabc3dee4bd7825bf214891a5d18bc910be16130"
+    },
+    "vulkan-walk-repeat.json": {
+      "bytes": 7779,
+      "sha256": "a7f8b371ea8ff80a61c0d804115506521efe3500e93c72c62ca7842e09d65aa3"
+    }
+  },
+  "sources": {
+    "modules/terrain_3d/terrain_3d.cpp": "358efaefa2729338f7ee7558115e5673fb763237c4f13954f2b8364c3a29f8ea",
+    "samples/deferred-benchmark/benchmark.gd": "d81259788b2e730fa83453f1d1ee5ed205da4232bf89a14a270ea9a767068196",
+    "samples/deferred-benchmark/compare_march_history.py": "3619613f0cd7e7bd23f6dbce0e1032d024457ccb17494fbbafc2d3e06171d767",
+    "samples/deferred-benchmark/compare_march_trials.py": "34dcf5aba4ad04978d39ce5d24a24c337b58364ff751e103e283f75070dad8cd",
+    "samples/deferred-benchmark/environment_fixture.gd": "55d0b9b337fc05c44619e892ddf7025fcce350c1e75bfb254b76805690b2dd00",
+    "samples/deferred-benchmark/march_trial.gd": "bfa370559af61b4320c78319e05c01ec06ce69a49cf102b90615281598a4e30b",
+    "samples/deferred-benchmark/mixed_fixture.gd": "42ca05c9ef3b75f7671e184505a8ab6f84510fb558ab3007f72fa9aec524ef51",
+    "samples/deferred-benchmark/mixed_fixture.tscn": "e712c76a2374798dcbe3ce03a628d2abd7c25f446a15eaa75e6c2bd97778ab62",
+    "samples/deferred-benchmark/README.md": "0605e8b3dc0b82da5833d454e8532ee211957386fef398d4bbad5b10dab297a2",
+    "samples/deferred-benchmark/repeat_fixture.gd": "b97e33bd2818effb477a6aef849a1ded58f19a97ca802bd194e690b800666492",
+    "samples/deferred-benchmark/repeat_fixture.tscn": "93b75b8b693ff21217e29d19c56e31f5b9cc60ebbdaad8d6bd812d2744ad50f9",
+    "samples/deferred-benchmark/run_benchmark.py": "ede026ac90b8a45a77ce1c6ed4ac6d07ae1f0163fb2e7e512a09dc08c7154d7b",
+    "samples/deferred-benchmark/run_march_trial.py": "19a571747984f42b8b15f0e424e0bb9d1b964ef497e01c2f9e7e169785010d62",
+    "samples/deferred-benchmark/run_mixed_trial.py": "0ec81c22c32e8062814ad0cb1ae84dd7965ade916bc7a429a0124c5a5a55ceae",
+    "servers/rendering/renderer_rd/effects/taa.cpp": "be99e595bd12d0dc95742927cad4cf84ec301a7a44cffcf65ed9552765a6d20b",
+    "servers/rendering/renderer_rd/effects/taa.h": "5241c27be718d69da020be0d98cf2516e4d103e2f6f541ac7f418b450b222970",
+    "servers/rendering/renderer_rd/effects/TemporalUpscaler.cpp": "cdac5152e79e95d94ff57386cd9a7ae568f55c08eadf5534276ea1826c597dbf",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.cpp": "15bbf373bdb693b1b21b7a7e14dd4707301d558c0fc021ebebbdf8e8e2a445ba",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h": "e1d38329872ed39a450c56605d27525853c04d44046ead182260442f5cd32ce9",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp": "e4142e98772359fb1a178c3fff6b21d5740a8fea92e17718cfc0e11fd3466f02",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h": "3f9a8c9e355192d1c4411c968d27038556c1889c35a108d95542bd1e54dd8f4f",
+    "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp": "ed1eeab0101a7de52a798811e55df666af02ef86d84cecd81064317ae528d5e4",
+    "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h": "24570a11e5700e150f3a53b87248689a791484c51578442c310ff4a77bcb4056",
+    "servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl": "31269e87db8f5b1ca00f31607ec67239be5b51162fbd0ad6a21ad5011340ee83",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/deferred_lighting.glsl": "c7d2463aca30e089ad5d3707e6890d9025a1bc8072bcd4f1b18e48bc138a4a21",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_environment_inc.glsl": "9911a50bbe018158b8ad0ea2a859d52448e8da2921aff003cae96447c282c11f",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl": "6aec4e93640adbff6576c295298a20476267ee2c5d8d4ae551fa6ec36c86cf55",
+    "servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp": "2906d6bc96c5905a71e845f6db222d30714e918a9ee49e811d093345b121c2fb",
+    "tests/servers/rendering/verify_deferred_temporal.gd": "a507e08733e193e9b045d6db5d1266695d0f174509d83fe4a85bab3f5e142137"
+  }
+}

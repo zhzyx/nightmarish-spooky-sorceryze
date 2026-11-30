@@ -42,6 +42,9 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	//compile
 
 	code = p_code;
+	bDeferredSurface = false;
+	bDeferredTerrainSurface = false;
+	bDeferredPrelitSurface = false;
 	ubo_size = 0;
 	uniforms.clear();
 	_clear_vertex_input_mask_cache();
@@ -245,6 +248,39 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	}
 
 	uses_blend_alpha = blend_mode_uses_blend_alpha(BlendMode(blend_mode));
+
+	// Accept the compiled standard PBR feature set. UV transforms in vertex()
+	// are part of the ordinary StandardMaterial3D shader.
+	bDeferredTerrainSurface = !gen_code.code.has("light") && !uses_alpha_pass() && !uses_alpha &&
+			!uses_time && !uses_position && !writes_modelview_or_projection &&
+			!uses_z_clip_scale && !stencil_enabled && !wireframe &&
+			depth_draw == DEPTH_DRAW_OPAQUE && gen_code.defines.has("#define DIFFUSE_BURLEY\n");
+	bDeferredSurface = bDeferredTerrainSurface && !uses_vertex;
+	// The prelit variant runs the original material and light shader, including its vertex deformation.
+	bDeferredPrelitSurface = !uses_alpha_pass() && depth_draw == DEPTH_DRAW_OPAQUE && !stencil_enabled &&
+			!wireframe && !uses_point_size && !uses_sss && !uses_particle_trails && !uses_z_clip_scale &&
+			!writes_modelview_or_projection && !uses_position && !gen_code.defines.has("#define DEPTH_USED\n");
+	for (const String &strDefine : gen_code.defines)
+	{
+		if (strDefine != "#define DIFFUSE_BURLEY\n" && strDefine != "#define SPECULAR_SCHLICK_GGX\n" &&
+				strDefine != "#define UV_USED\n" && strDefine != "#define UV2_USED\n" &&
+				strDefine != "#define NORMAL_USED\n" && strDefine != "#define TANGENT_USED\n" &&
+				strDefine != "#define NORMAL_MAP_USED\n" && strDefine != "#define AO_USED\n" &&
+				strDefine != "#define COLOR_USED\n" && strDefine != "#define DO_SIDE_CHECK\n" &&
+				strDefine != "#define MODEL_MATRIX_USED\n")
+		{
+			bDeferredSurface = false;
+			// Registered terrain can displace its vertices in view space and use
+			// native per-tile attributes. Depth still uses the scene projection.
+			if (strDefine != "#define SKIP_TRANSFORM_USED\n" && strDefine != "#define ENABLE_INSTANCE_CUSTOM\n" &&
+					strDefine != "#define CUSTOM0_USED\n" && strDefine != "#define CUSTOM1_USED\n" &&
+					strDefine != "#define CUSTOM2_USED\n" && strDefine != "#define CUSTOM3_USED\n")
+			{
+				bDeferredTerrainSurface = false;
+				break;
+			}
+		}
+	}
 }
 
 bool SceneShaderForwardClustered::ShaderData::is_animated() const {
@@ -278,6 +314,14 @@ Pair<ShaderRD *, RID> SceneShaderForwardClustered::ShaderData::get_native_shader
 uint16_t SceneShaderForwardClustered::ShaderData::_get_shader_version(PipelineVersion p_pipeline_version, uint32_t p_color_pass_flags, bool p_ubershader) const {
 	uint32_t ubershader_base = p_ubershader ? ShaderVersion::SHADER_VERSION_COLOR_PASS : 0;
 	switch (p_pipeline_version) {
+		case PIPELINE_VERSION_GBUFFER:
+			return (p_color_pass_flags & PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS) ? GBUFFER_MOTION_VERSION : GBUFFER_VERSION;
+		case PIPELINE_VERSION_GBUFFER_PRELIT:
+			return (p_color_pass_flags & PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS) ? GBUFFER_PRELIT_MOTION_VERSION : GBUFFER_PRELIT_VERSION;
+		case PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION:
+			return GBUFFER_TERRAIN_MOTION_VERSION;
+		case PIPELINE_VERSION_COLOR_TERRAIN_MOTION:
+			return COLOR_TERRAIN_MOTION_VERSION;
 		case PIPELINE_VERSION_DEPTH_PASS:
 			return ShaderVersion::SHADER_VERSION_DEPTH_PASS + ubershader_base;
 		case PIPELINE_VERSION_DEPTH_PASS_DP:
@@ -432,7 +476,7 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 	multisample_state.sample_count = RD::get_singleton()->framebuffer_format_get_texture_samples(p_pipeline_key.framebuffer_format_id, 0);
 
 	RD::PipelineColorBlendState blend_state;
-	if (p_pipeline_key.version == PIPELINE_VERSION_COLOR_PASS) {
+	if (p_pipeline_key.version == PIPELINE_VERSION_COLOR_PASS || p_pipeline_key.version == PIPELINE_VERSION_COLOR_TERRAIN_MOTION) {
 		if (p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_TRANSPARENT) {
 			if (alpha_antialiasing_mode == ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE) {
 				multisample_state.enable_alpha_to_coverage = true;
@@ -459,6 +503,16 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 		}
 	} else {
 		switch (p_pipeline_key.version) {
+			case PIPELINE_VERSION_GBUFFER:
+			case PIPELINE_VERSION_GBUFFER_PRELIT:
+			case PIPELINE_VERSION_GBUFFER_TERRAIN_MOTION:
+				blend_state = RD::PipelineColorBlendState::create_disabled((p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS) ? 6 : 5);
+				if (depth_pre_pass_enabled)
+				{
+					depth_stencil_state.depth_compare_operator = RD::COMPARE_OP_EQUAL;
+					depth_stencil_state.enable_depth_write = false;
+				}
+				break;
 			case PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS:
 			case PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW:
 				blend_state = blend_state_depth_normal_roughness;
@@ -690,10 +744,21 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 			shader_versions.push_back(ShaderRD::VariantDefine(group, version, false));
 		}
 
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_DEFERRED, "\n#define MODE_RENDER_GBUFFER\n", false));
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_DEFERRED, "\n#define MODE_RENDER_GBUFFER_PRELIT\n", false));
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_DEFERRED, "\n#define MODE_RENDER_GBUFFER\n#define MOTION_VECTORS\n", false));
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_DEFERRED, "\n#define MODE_RENDER_GBUFFER_PRELIT\n#define MOTION_VECTORS\n", false));
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_DEFERRED, "\n#define MODE_RENDER_GBUFFER\n#define GBUFFER_CAMERA_MOTION\n", false));
+		shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_ADVANCED, "\n#define GBUFFER_CAMERA_MOTION\n", false));
+
 		Vector<uint64_t> dynamic_buffers;
 		dynamic_buffers.push_back(ShaderRD::DynamicBuffer::encode(RenderForwardClustered::RENDER_PASS_UNIFORM_SET, 2));
 		shader.initialize(shader_versions, p_defines, Vector<RD::PipelineImmutableSampler>(), dynamic_buffers);
 
+		if (int(GLOBAL_GET("rendering/renderer/forward_plus/opaque_shading")) == 1)
+		{
+			shader.enable_group(SHADER_GROUP_DEFERRED);
+		}
 		if (RendererCompositorRD::get_singleton()->is_xr_enabled()) {
 			shader.enable_group(SHADER_GROUP_MULTIVIEW);
 		}

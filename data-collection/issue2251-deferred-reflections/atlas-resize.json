@@ -1,0 +1,4253 @@
+{
+  "fixture": "128/256 UPDATE_ONCE publication, then UPDATE_ALWAYS capture",
+  "internal_and_output_size": [
+    192,
+    120
+  ],
+  "effect_threshold": 0.002,
+  "near_reference_region": "top-right x>0.64w/y<0.35h and bottom-left x<0.36w/y>0.65h",
+  "runs": {
+    "fixed": {
+      "queue_job": {
+        "exit": 0,
+        "elapsed_s": 35.001495122909546,
+        "command": [
+          "<local>/python.exe",
+          "test-output/when-ready.py",
+          "test-output/optimized-build.sha256",
+          "<local>/python.exe",
+          "-X",
+          "utf8",
+          "samples/deferred-benchmark/run_reflection_trial.py",
+          "--exe",
+          "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+          "--drivers",
+          "d3d12",
+          "vulkan",
+          "--probe-resize",
+          "--output",
+          "test-output/release-atlas-resize-r2"
+        ]
+      },
+      "backends": {
+        "d3d12": {
+          "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+          "captures": {
+            "forward_128": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/forward_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/forward_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/d3d12/resize/forward_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "forward_256": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/forward_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/forward_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/d3d12/resize/forward_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_128": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/deferred_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/deferred_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/d3d12/resize/deferred_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_256": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/deferred_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/d3d12/resize/deferred_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/d3d12/resize/deferred_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            }
+          },
+          "analysis": {
+            "routes": {
+              "forward_128/before_probe": "forward",
+              "forward_128/static_probe": "forward",
+              "forward_128/emissive_always": "forward",
+              "forward_128/always_light_on": "forward",
+              "forward_128/always_light_off": "forward",
+              "forward_128/always_light_restored": "forward",
+              "forward_256/before_probe": "forward",
+              "forward_256/static_probe": "forward",
+              "forward_256/emissive_always": "forward",
+              "forward_256/always_light_on": "forward",
+              "forward_256/always_light_off": "forward",
+              "forward_256/always_light_restored": "forward",
+              "deferred_128/before_probe": "deferred",
+              "deferred_128/static_probe": "deferred",
+              "deferred_128/emissive_always": "deferred",
+              "deferred_128/always_light_on": "deferred",
+              "deferred_128/always_light_off": "deferred",
+              "deferred_128/always_light_restored": "deferred",
+              "deferred_256/before_probe": "deferred",
+              "deferred_256/static_probe": "deferred",
+              "deferred_256/emissive_always": "deferred",
+              "deferred_256/always_light_on": "deferred",
+              "deferred_256/always_light_off": "deferred",
+              "deferred_256/always_light_restored": "deferred"
+            },
+            "signals": {
+              "forward_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 6.103515625e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 3.0517578125e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "forward_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042572021484375,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.001953125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.001953125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0001220703125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 6.103515625e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 3.0517578125e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 2.288818359375e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0009765625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0009765625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0009765625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042572021484375,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 3.0517578125e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              }
+            },
+            "parity": {
+              "forward": {
+                "all": {
+                  "overlap": 6482,
+                  "union": 6482,
+                  "affected_pixels": 6482,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "top_right": {
+                  "overlap": 2268,
+                  "union": 2268,
+                  "affected_pixels": 2268,
+                  "peak": 1.5656661987304688,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "bottom_left": {
+                  "overlap": 2466,
+                  "union": 2466,
+                  "affected_pixels": 2466,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                }
+              },
+              "deferred": {
+                "all": {
+                  "overlap": 6482,
+                  "union": 6482,
+                  "affected_pixels": 6482,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 7.62939453125e-06,
+                  "effect_rel_p95": 0.0005319148936170213
+                },
+                "top_right": {
+                  "overlap": 2268,
+                  "union": 2268,
+                  "affected_pixels": 2268,
+                  "peak": 1.5656661987304688,
+                  "iou": 1.0,
+                  "effect_abs_p95": 3.0517578125e-05,
+                  "effect_rel_p95": 0.0006449272441452699
+                },
+                "bottom_left": {
+                  "overlap": 2466,
+                  "union": 2466,
+                  "affected_pixels": 2466,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                }
+              }
+            },
+            "failures": [],
+            "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22"
+          },
+          "representative_pixels": {
+            "forward": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.003498077392578125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007472991943359375,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.00762939453125,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            },
+            "deferred": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.003498077392578125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007472991943359375,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.00762939453125,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vulkan": {
+          "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+          "captures": {
+            "forward_128": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/forward_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/forward_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/vulkan/resize/forward_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "forward_256": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/forward_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/forward_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/vulkan/resize/forward_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_128": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/deferred_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/deferred_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/vulkan/resize/deferred_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_256": {
+              "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/deferred_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/release-atlas-resize-r2/vulkan/resize/deferred_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/release-atlas-resize-r2/vulkan/resize/deferred_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            }
+          },
+          "analysis": {
+            "routes": {
+              "forward_128/before_probe": "forward",
+              "forward_128/static_probe": "forward",
+              "forward_128/emissive_always": "forward",
+              "forward_128/always_light_on": "forward",
+              "forward_128/always_light_off": "forward",
+              "forward_128/always_light_restored": "forward",
+              "forward_256/before_probe": "forward",
+              "forward_256/static_probe": "forward",
+              "forward_256/emissive_always": "forward",
+              "forward_256/always_light_on": "forward",
+              "forward_256/always_light_off": "forward",
+              "forward_256/always_light_restored": "forward",
+              "deferred_128/before_probe": "deferred",
+              "deferred_128/static_probe": "deferred",
+              "deferred_128/emissive_always": "deferred",
+              "deferred_128/always_light_on": "deferred",
+              "deferred_128/always_light_off": "deferred",
+              "deferred_128/always_light_restored": "deferred",
+              "deferred_256/before_probe": "deferred",
+              "deferred_256/static_probe": "deferred",
+              "deferred_256/emissive_always": "deferred",
+              "deferred_256/always_light_on": "deferred",
+              "deferred_256/always_light_off": "deferred",
+              "deferred_256/always_light_restored": "deferred"
+            },
+            "signals": {
+              "forward_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "forward_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.0426025390625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.0426025390625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              }
+            },
+            "parity": {
+              "forward": {
+                "all": {
+                  "overlap": 6479,
+                  "union": 6479,
+                  "affected_pixels": 6479,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "top_right": {
+                  "overlap": 2268,
+                  "union": 2268,
+                  "affected_pixels": 2268,
+                  "peak": 1.5656661987304688,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "bottom_left": {
+                  "overlap": 2464,
+                  "union": 2464,
+                  "affected_pixels": 2464,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                }
+              },
+              "deferred": {
+                "all": {
+                  "overlap": 6479,
+                  "union": 6479,
+                  "affected_pixels": 6479,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "top_right": {
+                  "overlap": 2268,
+                  "union": 2268,
+                  "affected_pixels": 2268,
+                  "peak": 1.5656661987304688,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                },
+                "bottom_left": {
+                  "overlap": 2464,
+                  "union": 2464,
+                  "affected_pixels": 2464,
+                  "peak": 1.627105712890625,
+                  "iou": 1.0,
+                  "effect_abs_p95": 0.0,
+                  "effect_rel_p95": 0.0
+                }
+              }
+            },
+            "failures": [],
+            "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22"
+          },
+          "representative_pixels": {
+            "forward": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.0034961700439453125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007465362548828125,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007625579833984375,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            },
+            "deferred": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.0034961700439453125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007465362548828125,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007625579833984375,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "previous": {
+      "queue_job": {
+        "exit": 0,
+        "elapsed_s": 31.61548137664795,
+        "command": [
+          "<local>/python.exe",
+          "test-output/previous-atlas-control.py",
+          "<local>/python.exe",
+          "test-output/when-ready.py",
+          "test-output/optimized-build.sha256",
+          "<local>/python.exe",
+          "-X",
+          "utf8",
+          "samples/deferred-benchmark/run_reflection_trial.py",
+          "--exe",
+          "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+          "--drivers",
+          "d3d12",
+          "vulkan",
+          "--probe-resize",
+          "--output",
+          "test-output/pre-fix-atlas-resize-r2"
+        ]
+      },
+      "backends": {
+        "d3d12": {
+          "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+          "captures": {
+            "forward_128": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "forward_256": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/d3d12/resize/forward_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_128": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_256": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "d3d12",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "d3d12",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/d3d12/resize/deferred_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            }
+          },
+          "analysis": {
+            "routes": {
+              "forward_128/before_probe": "forward",
+              "forward_128/static_probe": "forward",
+              "forward_128/emissive_always": "forward",
+              "forward_128/always_light_on": "forward",
+              "forward_128/always_light_off": "forward",
+              "forward_128/always_light_restored": "forward",
+              "forward_256/before_probe": "forward",
+              "forward_256/static_probe": "forward",
+              "forward_256/emissive_always": "forward",
+              "forward_256/always_light_on": "forward",
+              "forward_256/always_light_off": "forward",
+              "forward_256/always_light_restored": "forward",
+              "deferred_128/before_probe": "deferred",
+              "deferred_128/static_probe": "deferred",
+              "deferred_128/emissive_always": "deferred",
+              "deferred_128/always_light_on": "deferred",
+              "deferred_128/always_light_off": "deferred",
+              "deferred_128/always_light_restored": "deferred",
+              "deferred_256/before_probe": "deferred",
+              "deferred_256/static_probe": "deferred",
+              "deferred_256/emissive_always": "deferred",
+              "deferred_256/always_light_on": "deferred",
+              "deferred_256/always_light_off": "deferred",
+              "deferred_256/always_light_restored": "deferred"
+            },
+            "signals": {
+              "forward_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 6.103515625e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "forward_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042572021484375,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 6.103515625e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.001953125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0009765625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.001953125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 6.103515625e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042572021484375,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042449951171875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 3.0517578125e-05,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              }
+            },
+            "parity": {
+              "forward": {
+                "all": {
+                  "overlap": 1267,
+                  "union": 6482,
+                  "affected_pixels": 1267,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.19546436285097193,
+                  "effect_abs_p95": 1.0425987243652344,
+                  "effect_rel_p95": 1.0
+                },
+                "top_right": {
+                  "overlap": 1089,
+                  "union": 2268,
+                  "affected_pixels": 1089,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.4801587301587302,
+                  "effect_abs_p95": 1.127899169921875,
+                  "effect_rel_p95": 0.9990326481257558
+                },
+                "bottom_left": {
+                  "overlap": 11,
+                  "union": 2466,
+                  "affected_pixels": 11,
+                  "peak": 0.00267791748046875,
+                  "iou": 0.004460665044606651,
+                  "effect_abs_p95": 1.182596206665039,
+                  "effect_rel_p95": 1.0
+                }
+              },
+              "deferred": {
+                "all": {
+                  "overlap": 1267,
+                  "union": 6482,
+                  "affected_pixels": 1267,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.19546436285097193,
+                  "effect_abs_p95": 1.0425987243652344,
+                  "effect_rel_p95": 1.0
+                },
+                "top_right": {
+                  "overlap": 1089,
+                  "union": 2268,
+                  "affected_pixels": 1089,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.4801587301587302,
+                  "effect_abs_p95": 1.127899169921875,
+                  "effect_rel_p95": 0.9990326481257558
+                },
+                "bottom_left": {
+                  "overlap": 11,
+                  "union": 2466,
+                  "affected_pixels": 11,
+                  "peak": 0.00267791748046875,
+                  "iou": 0.004460665044606651,
+                  "effect_abs_p95": 1.182596206665039,
+                  "effect_rel_p95": 1.0
+                }
+              }
+            },
+            "failures": [
+              "resized atlas differs from native reference: forward/all",
+              "resized atlas differs from native reference: forward/top_right",
+              "resized atlas differs from native reference: forward/bottom_left",
+              "resized atlas differs from native reference: deferred/all",
+              "resized atlas differs from native reference: deferred/top_right",
+              "resized atlas differs from native reference: deferred/bottom_left"
+            ],
+            "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd"
+          },
+          "representative_pixels": {
+            "forward": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.003498077392578125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_on": [
+                      0.053466796875,
+                      0.049407958984375,
+                      0.047698974609375
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_restored": [
+                      0.053466796875,
+                      0.049407958984375,
+                      0.047698974609375
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007472991943359375,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.00180816650390625
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.00762939453125,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      0.007663726806640625,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      0.007663726806640625,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            },
+            "deferred": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.003498077392578125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      0.053314208984375,
+                      0.049224853515625,
+                      0.04754638671875
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      0.053314208984375,
+                      0.049224853515625,
+                      0.04754638671875
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007472991943359375,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034942626953125,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.00762939453125,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      0.007663726806640625,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      0.007663726806640625,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vulkan": {
+          "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+          "captures": {
+            "forward_128": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "forward_256": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/vulkan/resize/forward_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_128": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 128,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_128/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_128/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_128",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            },
+            "deferred_256": {
+              "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd",
+              "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+              "driver": "vulkan",
+              "initial_atlas_face_size": 256,
+              "stages": 6,
+              "invocation": {
+                "command": [
+                  "bin/deferred-2251-reflections-final/godot.windows.editor.x86_64.exe",
+                  "--path",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_256/project",
+                  "--rendering-method",
+                  "forward_plus",
+                  "--rendering-driver",
+                  "vulkan",
+                  "--audio-driver",
+                  "Dummy",
+                  "--verbose",
+                  "--disable-render-loop",
+                  "--gpu-profile",
+                  "--max-fps",
+                  "0",
+                  "--log-file",
+                  "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_256/engine.log"
+                ],
+                "fixture_environment": {
+                  "REFLECTION_OUTPUT": "test-output/pre-fix-atlas-resize-r2/vulkan/resize/deferred_256",
+                  "REFLECTION_REVERSE": "0",
+                  "REFLECTION_PHASE": "capture",
+                  "REFLECTION_FRAMES": "120",
+                  "REFLECTION_WARMUP": "150",
+                  "REFLECTION_LIGHTS": "1",
+                  "REFLECTION_PROBE": "off",
+                  "REFLECTION_EFFECT": "probe",
+                  "REFLECTION_SSR_HALF": "0",
+                  "REFLECTION_SSR_LIFECYCLE": "0",
+                  "REFLECTION_PROBE_EVICTION": "0",
+                  "REFLECTION_PROBE_RESIZE": "1",
+                  "REFLECTION_SSR_TIMING_PROBE": "0"
+                }
+              }
+            }
+          },
+          "analysis": {
+            "routes": {
+              "forward_128/before_probe": "forward",
+              "forward_128/static_probe": "forward",
+              "forward_128/emissive_always": "forward",
+              "forward_128/always_light_on": "forward",
+              "forward_128/always_light_off": "forward",
+              "forward_128/always_light_restored": "forward",
+              "forward_256/before_probe": "forward",
+              "forward_256/static_probe": "forward",
+              "forward_256/emissive_always": "forward",
+              "forward_256/always_light_on": "forward",
+              "forward_256/always_light_off": "forward",
+              "forward_256/always_light_restored": "forward",
+              "deferred_128/before_probe": "deferred",
+              "deferred_128/static_probe": "deferred",
+              "deferred_128/emissive_always": "deferred",
+              "deferred_128/always_light_on": "deferred",
+              "deferred_128/always_light_off": "deferred",
+              "deferred_128/always_light_restored": "deferred",
+              "deferred_256/before_probe": "deferred",
+              "deferred_256/static_probe": "deferred",
+              "deferred_256/emissive_always": "deferred",
+              "deferred_256/always_light_on": "deferred",
+              "deferred_256/always_light_off": "deferred",
+              "deferred_256/always_light_restored": "deferred"
+            },
+            "signals": {
+              "forward_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "forward_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.0426025390625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_128": {
+                "resize_warning": true,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.042510986328125,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              },
+              "deferred_256": {
+                "resize_warning": false,
+                "static": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.042633056640625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.0426025390625,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "emissive_always": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 23040,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2898,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 2870,
+                    "peak": 0.04248046875,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "lights_off": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                },
+                "repeat": {
+                  "all": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "top_right": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  },
+                  "bottom_left": {
+                    "overlap": 0,
+                    "union": 0,
+                    "affected_pixels": 0,
+                    "peak": 0.0,
+                    "iou": null,
+                    "effect_abs_p95": null,
+                    "effect_rel_p95": null
+                  }
+                }
+              }
+            },
+            "parity": {
+              "forward": {
+                "all": {
+                  "overlap": 1267,
+                  "union": 6479,
+                  "affected_pixels": 1267,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.19555486957863868,
+                  "effect_abs_p95": 1.0435714721679688,
+                  "effect_rel_p95": 1.0
+                },
+                "top_right": {
+                  "overlap": 1089,
+                  "union": 2268,
+                  "affected_pixels": 1089,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.4801587301587302,
+                  "effect_abs_p95": 1.127899169921875,
+                  "effect_rel_p95": 0.9990315886557528
+                },
+                "bottom_left": {
+                  "overlap": 11,
+                  "union": 2464,
+                  "affected_pixels": 11,
+                  "peak": 0.00267791748046875,
+                  "iou": 0.004464285714285714,
+                  "effect_abs_p95": 1.182596206665039,
+                  "effect_rel_p95": 1.0
+                }
+              },
+              "deferred": {
+                "all": {
+                  "overlap": 1267,
+                  "union": 6479,
+                  "affected_pixels": 1267,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.19555486957863868,
+                  "effect_abs_p95": 1.0435714721679688,
+                  "effect_rel_p95": 1.0
+                },
+                "top_right": {
+                  "overlap": 1089,
+                  "union": 2268,
+                  "affected_pixels": 1089,
+                  "peak": 0.5804367065429688,
+                  "iou": 0.4801587301587302,
+                  "effect_abs_p95": 1.127899169921875,
+                  "effect_rel_p95": 0.9990315886557528
+                },
+                "bottom_left": {
+                  "overlap": 11,
+                  "union": 2464,
+                  "affected_pixels": 11,
+                  "peak": 0.00267791748046875,
+                  "iou": 0.004464285714285714,
+                  "effect_abs_p95": 1.182596206665039,
+                  "effect_rel_p95": 1.0
+                }
+              }
+            },
+            "failures": [
+              "resized atlas differs from native reference: forward/all",
+              "resized atlas differs from native reference: forward/top_right",
+              "resized atlas differs from native reference: forward/bottom_left",
+              "resized atlas differs from native reference: deferred/all",
+              "resized atlas differs from native reference: deferred/top_right",
+              "resized atlas differs from native reference: deferred/bottom_left"
+            ],
+            "binary_sha256": "a1b495c2c5da87cd0af6c6a1918b80a80d57eba5e99b4faf73d61ee70a9bf1bd"
+          },
+          "representative_pixels": {
+            "forward": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.0034961700439453125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      0.053466796875,
+                      0.049407958984375,
+                      0.047698974609375
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      0.053466796875,
+                      0.049407958984375,
+                      0.047698974609375
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007465362548828125,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018072128295898438
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007625579833984375,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      0.007659912109375,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      0.007659912109375,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            },
+            "deferred": {
+              "top_right": {
+                "sample_xy": [
+                  134,
+                  19
+                ],
+                "reference_effect_peak": 1.5656661987304688,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007579803466796875,
+                      0.0034961700439453125,
+                      0.0018091201782226562
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_on": [
+                      0.053314208984375,
+                      0.049224853515625,
+                      0.04754638671875
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_restored": [
+                      0.053314208984375,
+                      0.049224853515625,
+                      0.04754638671875
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007465362548828125,
+                      0.0033740997314453125,
+                      0.0016813278198242188
+                    ],
+                    "emissive_always": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_on": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ],
+                    "always_light_off": [
+                      0.00757598876953125,
+                      0.0034923553466796875,
+                      0.0018062591552734375
+                    ],
+                    "always_light_restored": [
+                      1.5732421875,
+                      1.568359375,
+                      1.5673828125
+                    ]
+                  }
+                }
+              },
+              "bottom_left": {
+                "sample_xy": [
+                  53,
+                  99
+                ],
+                "reference_effect_peak": 1.627105712890625,
+                "rgb_by_starting_face_size": {
+                  "128": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007625579833984375,
+                      0.003551483154296875,
+                      0.001865386962890625
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      0.007659912109375,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      0.007659912109375,
+                      0.00359344482421875,
+                      0.0019083023071289062
+                    ]
+                  },
+                  "256": {
+                    "before_probe": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "static_probe": [
+                      0.007503509521484375,
+                      0.003414154052734375,
+                      0.0017213821411132812
+                    ],
+                    "emissive_always": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_on": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ],
+                    "always_light_off": [
+                      0.007659912109375,
+                      0.0035877227783203125,
+                      0.0019054412841796875
+                    ],
+                    "always_light_restored": [
+                      1.634765625,
+                      1.6298828125,
+                      1.62890625
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "issues": [
+    {
+      "round": 1,
+      "classification": "invalid_fixture_control",
+      "reason": "Main environment ambient was disabled, reducing the material specular-occlusion factor to zero. Every readback including the native 256 control had zero RGB, while depth and capture were present.",
+      "correction": "Nonzero ambient only in the main view, interior capture, perspective view and emissive-only publication control.",
+      "evidence": "initial-invalid/<binary>/<backend>/analysis.json"
+    }
+  ],
+  "fixed_pass": true,
+  "previous_case_outcome": {
+    "d3d12": "resized_and_native_differ",
+    "vulkan": "resized_and_native_differ"
+  },
+  "archive": {
+    "file": "atlas-resize-evidence.zip",
+    "files": 186,
+    "bytes": 15655016,
+    "sha256": "3be0cf08154b0809382b07415a7be25039a866cc126382a1986fe01b0ad9bec1"
+  }
+}

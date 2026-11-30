@@ -1,0 +1,426 @@
+{
+  "editor_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "size": [
+    320,
+    180
+  ],
+  "hdr_stage": "post_transparent_pre_tonemap",
+  "metrics": {
+    "tested_backend_layouts": 4,
+    "passed_feature_comparisons": 32,
+    "max_nonedge_hdr_relative_p95": 0.0006191950464396285,
+    "max_edge_hdr_relative_p95": 0.0018339090643996318,
+    "max_region_hdr_relative_p95": 0.001607717041800643,
+    "max_effect_hdr_relative_p95": 0.0013814437248887098,
+    "min_effect_iou": 0.9984607491021037,
+    "total_alpha_coverage_mismatch_pixels": 0,
+    "cold_captures": 0
+  },
+  "runs": [
+    {
+      "driver": "vulkan",
+      "radiance_layout": "array",
+      "manifest_directory": "m1-release31-vulkan-array",
+      "routes": {
+        "forward": {
+          "capture_path": "forward",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "vulkan",
+          "api": "1.4.325",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        },
+        "deferred": {
+          "capture_path": "deferred",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "vulkan",
+          "api": "1.4.325",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        }
+      },
+      "fixture": "metal/roughness/sky/glass/Omni",
+      "hdr_nonedge_p95": 0.0005227391531625719,
+      "hdr_edge_p95": 0.0017923557870035516,
+      "regions_p95": {
+        "glass": 0.0001310272536687631,
+        "polished": 0.001607717041800643,
+        "rough": 0.000942507068803016,
+        "sky": 0.0
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "feature_differences": {
+        "depth-fog": {
+          "mask_iou": 0.9989738327347357,
+          "relative_p95": 0.0005095839443965736,
+          "affected_union": 1949,
+          "pass": true
+        },
+        "fog-aerial": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005195481601731598,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog-sky": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005211319253991125,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005147078330353209,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "polished-roughness": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0013814437248887098,
+          "affected_union": 136,
+          "pass": true
+        },
+        "sky-ambient": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0008317738653919832,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-reflection": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.001016262174523891,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-rotation": {
+          "mask_iou": 0.9994077583654131,
+          "relative_p95": 0.0006437495799197924,
+          "affected_union": 3377,
+          "pass": true
+        }
+      }
+    },
+    {
+      "driver": "vulkan",
+      "radiance_layout": "2d",
+      "manifest_directory": "m1-release31-vulkan-2d",
+      "routes": {
+        "forward": {
+          "capture_path": "forward",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "vulkan",
+          "api": "1.4.325",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        },
+        "deferred": {
+          "capture_path": "deferred",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "vulkan",
+          "api": "1.4.325",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        }
+      },
+      "fixture": "metal/roughness/sky/Omni/directional",
+      "hdr_nonedge_p95": 0.0006188118811881188,
+      "hdr_edge_p95": 0.0008896797153024911,
+      "regions_p95": {
+        "polished": 0.001287001287001287,
+        "rough": 0.000691085003455425,
+        "sky": 0.0
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "feature_differences": {
+        "depth-fog": {
+          "mask_iou": 0.9990239141044412,
+          "relative_p95": 0.0006397139736472858,
+          "affected_union": 2049,
+          "pass": true
+        },
+        "fog-aerial": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005938242280285036,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog-sky": {
+          "mask_iou": 0.9994306860233418,
+          "relative_p95": 0.000576036866359447,
+          "affected_union": 3513,
+          "pass": true
+        },
+        "fog": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0004964515260979923,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "polished-roughness": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0010338132682378863,
+          "affected_union": 136,
+          "pass": true
+        },
+        "sky-ambient": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0007151797574601109,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-reflection": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0008928571428571428,
+          "affected_union": 2030,
+          "pass": true
+        },
+        "sky-rotation": {
+          "mask_iou": 0.9997170345217884,
+          "relative_p95": 0.0006770480704129993,
+          "affected_union": 3534,
+          "pass": true
+        }
+      }
+    },
+    {
+      "driver": "d3d12",
+      "radiance_layout": "array",
+      "manifest_directory": "m1-release31-d3d12-array",
+      "routes": {
+        "forward": {
+          "capture_path": "forward",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "d3d12",
+          "api": "12_0",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        },
+        "deferred": {
+          "capture_path": "deferred",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "d3d12",
+          "api": "12_0",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        }
+      },
+      "fixture": "metal/roughness/sky/glass/Omni",
+      "hdr_nonedge_p95": 0.0005232862375719519,
+      "hdr_edge_p95": 0.0018339090643996318,
+      "regions_p95": {
+        "glass": 0.0001310272536687631,
+        "polished": 0.001607717041800643,
+        "rough": 0.000942507068803016,
+        "sky": 0.0
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "feature_differences": {
+        "depth-fog": {
+          "mask_iou": 0.9984607491021037,
+          "relative_p95": 0.0005007107249394378,
+          "affected_union": 1949,
+          "pass": true
+        },
+        "fog-aerial": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005173842114141519,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog-sky": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005189413596263622,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005147078330353209,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "polished-roughness": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0013814437248887098,
+          "affected_union": 136,
+          "pass": true
+        },
+        "sky-ambient": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0008295317425667012,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-reflection": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0010154426211608047,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-rotation": {
+          "mask_iou": 0.9994077583654131,
+          "relative_p95": 0.0006178966394020152,
+          "affected_union": 3377,
+          "pass": true
+        }
+      }
+    },
+    {
+      "driver": "d3d12",
+      "radiance_layout": "2d",
+      "manifest_directory": "m1-release31-d3d12-2d",
+      "routes": {
+        "forward": {
+          "capture_path": "forward",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "d3d12",
+          "api": "12_0",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        },
+        "deferred": {
+          "capture_path": "deferred",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+          "driver": "d3d12",
+          "api": "12_0",
+          "cold_captures": {
+            "depth-fog": 0,
+            "fog-aerial": 0,
+            "fog-sky": 0,
+            "fog": 0,
+            "polished-roughness": 0,
+            "sky-ambient": 0,
+            "sky-reflection": 0,
+            "sky-rotation": 0
+          }
+        }
+      },
+      "fixture": "metal/roughness/sky/Omni/directional",
+      "hdr_nonedge_p95": 0.0006191950464396285,
+      "hdr_edge_p95": 0.0008909484207788579,
+      "regions_p95": {
+        "polished": 0.001287001287001287,
+        "rough": 0.000691085003455425,
+        "sky": 0.0
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "feature_differences": {
+        "depth-fog": {
+          "mask_iou": 0.9990239141044412,
+          "relative_p95": 0.0006412723474942846,
+          "affected_union": 2049,
+          "pass": true
+        },
+        "fog-aerial": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0006075518803990146,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "fog-sky": {
+          "mask_iou": 0.9994306860233418,
+          "relative_p95": 0.0005784363274882766,
+          "affected_union": 3513,
+          "pass": true
+        },
+        "fog": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0005109558647380536,
+          "affected_union": 3600,
+          "pass": true
+        },
+        "polished-roughness": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.001059406652394798,
+          "affected_union": 136,
+          "pass": true
+        },
+        "sky-ambient": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0007187781468719272,
+          "affected_union": 2146,
+          "pass": true
+        },
+        "sky-reflection": {
+          "mask_iou": 1.0,
+          "relative_p95": 0.0008964993490525097,
+          "affected_union": 2030,
+          "pass": true
+        },
+        "sky-rotation": {
+          "mask_iou": 0.9994342291371995,
+          "relative_p95": 0.0006770480704129993,
+          "affected_union": 3535,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "forward_raw_equal_to_v2": {
+    "depth-fog-control.rgba32f": true,
+    "fog-aerial-control.rgba32f": true,
+    "fog-control.rgba32f": true,
+    "fog-sky-control.rgba32f": true,
+    "linear-hdr.rgba32f": true,
+    "polished-roughness-control.rgba32f": true,
+    "sky-ambient-control.rgba32f": true,
+    "sky-reflection-control.rgba32f": true,
+    "sky-rotation-control.rgba32f": true
+  }
+}

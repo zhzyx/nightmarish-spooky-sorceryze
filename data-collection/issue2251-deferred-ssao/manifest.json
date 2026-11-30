@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-11-30",
+  "issue": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2251",
+  "base_git": "aab89dc65247612104c8e2ee951410968a91b57a",
+  "workspace": "main + local changes",
+  "executable": "bin/deferred-2251-ssao-release/godot.windows.editor.x86_64.exe",
+  "sha256": "327d862badad0984ae75ae7da49b1707fb93f5cabc276544e8dd661ca386d702",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "driver_windows": "32.0.15.9159",
+  "build_command": "py -3.11 -m SCons platform=windows target=editor arch=x86_64 extra_suffix=deferred2251v3 d3d12=yes vulkan=yes accesskit=no debug_symbols=no -j12",
+  "source_sha256": {
+    "servers/rendering/renderer_rd/effects/ss_effects.cpp": "4e7b2ba7614e4ab01caf32514affcc24ea8ab30060ca0ad916924b9327a1c519",
+    "servers/rendering/renderer_rd/effects/ss_effects.h": "8bec30f379c15b7c13d037f78c80ec0e32fb603e2146714d0ad5f2c4abebdc2a",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.cpp": "1ff52b51fa8ecea8f5759812607ca648c1948a5c56e33bad6ebed3cbaae90d2e",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h": "bc4d724a69ec0acc39fb3ffe04b8e0ba5ee52c35ba8546ba9e0a67ab6146be79",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp": "67fe9f2e29bf22a6ce233741d1e9cb2ecd313adc347b8c198ec0873f1a5140bc",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h": "4d33af65fc6bd773ef27307150b2621fecc659f85e8734f42efcfa11894b39b2",
+    "servers/rendering/renderer_rd/shaders/effects/ssao.glsl": "6d7b3ca304873cf3f9fec203060e4acfee7bd2742708304ba8a7de33e43178ee",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_blur.glsl": "7b6e52b41811922ebb88c9d2838e951e9d12b7852f3af650d4e94f07c477e973",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_importance_map.glsl": "df5021a3c2ed28b25026f8f878285ae2a2f8954cba77ec95c372826946f5d4bd",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_interleave.glsl": "fc5ccae09ecb74123af4dedbbd9b8cd4075b2f206fd5a0d4f61ebd7f7b94aaec",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/deferred_lighting.glsl": "1758e56bd55bc06f3796bb4480e19fc580d16f223a441f099882f299382d19ab",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl": "7c1ad51783a16619a6d36175101a47d7d6e1f99c141aba4a66d910c9c606ec88",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered_inc.glsl": "417246278220c9fe896286e5ef9a06475300cbc658a386e1469e031ce4ecf9cb",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_ssao_inc.glsl": "9684b8d12258c4c576f2c602428cb3a9b2acd1f3fa756f28bed30a7148807db0",
+    "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp": "48b350eee8e839d77282601163a38550afd75f59d5210ddae8e79425c113915c"
+  },
+  "march_scene_sha256": "cbef5c3927a1cdd6b9e5c07e8a3ea81693633636b994f458d36de5287cae6be6",
+  "march_project_sha256": "0238021ada3fe8488146daac74ab2327d74d23113c00117b5828188437a46451",
+  "raw_root": "<local>/deferred-ssao-2251"
+}

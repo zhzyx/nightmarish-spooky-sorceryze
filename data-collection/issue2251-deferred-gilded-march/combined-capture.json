@@ -1,0 +1,154 @@
+{
+  "engine_exe": "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+  "engine_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "scene": "combined",
+  "size": [
+    320,
+    180
+  ],
+  "frames": 300,
+  "warmup": 180,
+  "smoke": false,
+  "timing_batch_size": 128,
+  "runs": [
+    {
+      "repeat": 1,
+      "request": "forward",
+      "lights": 64,
+      "phase": "capture",
+      "directory": "r1-forward-064-capture",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 1
+        },
+        "hdr_stage": "post_transparent_pre_tonemap",
+        "roi": [
+          157,
+          87,
+          7,
+          7
+        ],
+        "roi_all_lights": 0.247765126878388,
+        "roi_dark": null,
+        "roi_verified_lights": null,
+        "roi_additivity_error": null,
+        "hdr_alpha_coverage": 1.0
+      }
+    },
+    {
+      "repeat": 1,
+      "request": "deferred",
+      "lights": 64,
+      "phase": "capture",
+      "directory": "r1-deferred-064-capture",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 1
+        },
+        "hdr_stage": "post_transparent_pre_tonemap",
+        "roi": [
+          157,
+          87,
+          7,
+          7
+        ],
+        "roi_all_lights": 0.247727479646644,
+        "roi_dark": null,
+        "roi_verified_lights": null,
+        "roi_additivity_error": null,
+        "hdr_alpha_coverage": 1.0
+      }
+    }
+  ],
+  "hdr_comparisons": [
+    {
+      "repeat": 1,
+      "lights": 64,
+      "sample_stride": 1,
+      "interior_relative_rgb": {
+        "n": 53910,
+        "p50": 8.741297213396703e-05,
+        "p95": 0.0009569377990430622,
+        "min": 0.0,
+        "max": 0.0047879616963064295
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "edge_relative_rgb": {
+        "n": 2694,
+        "p50": 0.0005561735261401557,
+        "p95": 0.0024929575363684506,
+        "min": 0.0,
+        "max": 0.005409582689335394
+      },
+      "roi_relative_rgb": {
+        "n": 49,
+        "p50": 0.0,
+        "p95": 0.0008481800786938602,
+        "min": 0.0,
+        "max": 0.0008771929824561404
+      },
+      "alpha_max_absolute": 0.0,
+      "goal_p95": 0.02,
+      "pass": true,
+      "feature_controls": {
+        "shadow": {
+          "affected_samples_union": 974,
+          "mask_iou": 1.0,
+          "effect_relative_rgb": {
+            "n": 974,
+            "p50": 6.35363447913825e-05,
+            "p95": 0.0009545361300579502,
+            "min": 0.0,
+            "max": 0.0027585119798234554
+          },
+          "pass": true
+        },
+        "terrain-caster": {
+          "affected_samples_union": 782,
+          "mask_iou": 1.0,
+          "effect_relative_rgb": {
+            "n": 782,
+            "p50": 7.456042040247061e-05,
+            "p95": 0.0010896758155464726,
+            "min": 0.0,
+            "max": 0.0027585119798234554
+          },
+          "pass": true
+        },
+        "terrain": {
+          "affected_samples_union": 3525,
+          "mask_iou": 1.0,
+          "effect_relative_rgb": {
+            "n": 3525,
+            "p50": 0.0,
+            "p95": 0.0009326619465579834,
+            "min": 0.0,
+            "max": 0.0047879616963064295
+          },
+          "pass": true
+        },
+        "shadow_on_terrain": {
+          "sample_stride": 4,
+          "both_paths_samples": 895,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "repeat_comparisons": {
+    "64": null
+  },
+  "retained_project_copies": [
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-capture-combined/r1-forward-064-capture/project-8mxhee1t",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-capture-combined//r1-forward-064-capture//project-8mxhee1t'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-capture-combined/r1-deferred-064-capture/project-zhksulct",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-capture-combined//r1-deferred-064-capture//project-zhksulct'"
+    }
+  ],
+  "failures": 0
+}

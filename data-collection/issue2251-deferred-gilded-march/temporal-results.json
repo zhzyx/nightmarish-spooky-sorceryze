@@ -1,0 +1,267 @@
+{
+  "build": "release31",
+  "retry_note": "The first eight-process batch encountered a Vulkan Forward+ native TAA startup crash inside nvwgf2umx.dll before fixture measurements. The isolated retry used a new, empty shader cache. The first-attempt crash log is included.",
+  "binary_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "fixture": "tests/servers/rendering/verify_deferred_temporal.gd",
+  "fixture_sha256": "a507e08733e193e9b045d6db5d1266695d0f174509d83fe4a85bab3f5e142137",
+  "roi": "8x8 internal pixels",
+  "max_roi_p95_limit_px": 0.5,
+  "cases": [
+    {
+      "raw_first_draw_hdr_delta": 0.0205535888671875,
+      "raw_first_draw_p95_px": 0.001953125,
+      "raw_first_draw_depth": 0.996963441371918,
+      "attempt_count": 2,
+      "driver": "vulkan",
+      "requested_pipeline": "Forward+",
+      "mode": "taa",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "Native",
+        "input_size": "(192, 128)",
+        "output_size": "(192, 128)",
+        "requested_mode": 0
+      },
+      "internal": [
+        192,
+        128
+      ],
+      "max_roi_p95_internal_px": 0.0715539082884789,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.0,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": [
+        "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message"
+      ]
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205230712890625,
+      "raw_first_draw_p95_px": 0.029296875,
+      "raw_first_draw_depth": 0.996963083744049,
+      "attempt_count": 1,
+      "driver": "vulkan",
+      "requested_pipeline": "Forward+",
+      "mode": "vendor",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      },
+      "internal": [
+        960,
+        540
+      ],
+      "max_roi_p95_internal_px": 0.234375,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.00048828125,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": [
+        "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message"
+      ]
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205535888671875,
+      "raw_first_draw_p95_px": 0.001953125,
+      "raw_first_draw_depth": 0.996963441371918,
+      "attempt_count": 1,
+      "driver": "vulkan",
+      "requested_pipeline": "Deferred",
+      "mode": "taa",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "Native",
+        "input_size": "(192, 128)",
+        "output_size": "(192, 128)",
+        "requested_mode": 0
+      },
+      "internal": [
+        192,
+        128
+      ],
+      "max_roi_p95_internal_px": 0.0553608648478985,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.0,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": [
+        "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message"
+      ]
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205230712890625,
+      "raw_first_draw_p95_px": 0.029296875,
+      "raw_first_draw_depth": 0.996963083744049,
+      "attempt_count": 1,
+      "driver": "vulkan",
+      "requested_pipeline": "Deferred",
+      "mode": "vendor",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      },
+      "internal": [
+        960,
+        540
+      ],
+      "max_roi_p95_internal_px": 0.234375,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.00048828125,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": [
+        "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message"
+      ]
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205535888671875,
+      "raw_first_draw_p95_px": 0.001953125,
+      "raw_first_draw_depth": 0.996963441371918,
+      "attempt_count": 1,
+      "driver": "d3d12",
+      "requested_pipeline": "Forward+",
+      "mode": "taa",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "Native",
+        "input_size": "(192, 128)",
+        "output_size": "(192, 128)",
+        "requested_mode": 0
+      },
+      "internal": [
+        192,
+        128
+      ],
+      "max_roi_p95_internal_px": 0.0715539082884789,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.0,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": []
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205230712890625,
+      "raw_first_draw_p95_px": 0.029296875,
+      "raw_first_draw_depth": 0.996963083744049,
+      "attempt_count": 1,
+      "driver": "d3d12",
+      "requested_pipeline": "Forward+",
+      "mode": "vendor",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      },
+      "internal": [
+        960,
+        540
+      ],
+      "max_roi_p95_internal_px": 0.234375,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.00048828125,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": []
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205535888671875,
+      "raw_first_draw_p95_px": 0.001953125,
+      "raw_first_draw_depth": 0.996963441371918,
+      "attempt_count": 1,
+      "driver": "d3d12",
+      "requested_pipeline": "Deferred",
+      "mode": "taa",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "Native",
+        "input_size": "(192, 128)",
+        "output_size": "(192, 128)",
+        "requested_mode": 0
+      },
+      "internal": [
+        192,
+        128
+      ],
+      "max_roi_p95_internal_px": 0.0688316076993942,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.0,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": []
+    },
+    {
+      "raw_first_draw_hdr_delta": 0.0205230712890625,
+      "raw_first_draw_p95_px": 0.029296875,
+      "raw_first_draw_depth": 0.996963083744049,
+      "attempt_count": 1,
+      "driver": "d3d12",
+      "requested_pipeline": "Deferred",
+      "mode": "vendor",
+      "effective": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      },
+      "internal": [
+        960,
+        540
+      ],
+      "max_roi_p95_internal_px": 0.234375,
+      "cut_history_reset": true,
+      "cut_first_frame_red_HDR_difference": 0.00048828125,
+      "height_edit_history_reset": true,
+      "near_tile_scales": [
+        1.0
+      ],
+      "far_tile_scales": [
+        2.0
+      ],
+      "driver_startup_errors": []
+    }
+  ]
+}

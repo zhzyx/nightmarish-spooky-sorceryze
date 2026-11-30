@@ -1,0 +1,438 @@
+{
+  "binary_sha256": "616f8880e4b1fb00a070b8951cc6d2499fa125495889b55c39901b8710ff8133",
+  "project_sha256": "0238021ada3fe8488146daac74ab2327d74d23113c00117b5828188437a46451",
+  "scene_sha256": "f1295a5a07fe9392fedf7ae2df95e41ccf62c43abf1020e37c47dcfe76fa9c99",
+  "profile": "original",
+  "capture": false,
+  "cpu_phases": true,
+  "frames": 60,
+  "warmup": 90,
+  "runs": [
+    {
+      "run": "d3d12-deferred-1",
+      "driver": "d3d12",
+      "mode": "deferred",
+      "metrics": {
+        "crossing": {
+          "wall": [
+            6.2545,
+            7.1976
+          ],
+          "cpu": [
+            0.818,
+            1.0792
+          ],
+          "gpu": [
+            5.651,
+            6.1878
+          ],
+          "phase_frames": 60,
+          "stages_cpu_us": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 10.0,
+              "p95": 15.05
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 3.0,
+              "p95": 4.0
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 23.0,
+              "p95": 33.3
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 13.0,
+              "p95": 21.0
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 61.5,
+              "p95": 87.2
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 3.0
+            }
+          },
+          "stages_gpu_ms": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 0.528,
+              "p95": 0.5376
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 0.1147,
+              "p95": 0.1162
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 0.0036,
+              "p95": 0.0041
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 0.7186,
+              "p95": 0.9538
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 1.4839,
+              "p95": 1.7074
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 0.0087,
+              "p95": 0.3356
+            }
+          }
+        },
+        "keep": {
+          "wall": [
+            5.817,
+            6.8
+          ],
+          "cpu": [
+            0.6685,
+            0.817
+          ],
+          "gpu": [
+            5.397,
+            6.1252
+          ],
+          "phase_frames": 60,
+          "stages_cpu_us": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 8.0,
+              "p95": 11.0
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 2.5,
+              "p95": 4.0
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 13.0,
+              "p95": 20.0
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 11.0,
+              "p95": 17.1
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 47.0,
+              "p95": 64.2
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 2.05
+            }
+          },
+          "stages_gpu_ms": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 0.2176,
+              "p95": 0.2286
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 0.0799,
+              "p95": 0.0812
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 0.0036,
+              "p95": 0.0041
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 1.1735,
+              "p95": 1.4298
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 1.4856,
+              "p95": 1.7434
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 0.0061,
+              "p95": 0.0077
+            }
+          }
+        },
+        "overview": {
+          "wall": [
+            3.3915,
+            4.2645
+          ],
+          "cpu": [
+            0.7865,
+            1.0614
+          ],
+          "gpu": [
+            2.991,
+            3.4328
+          ],
+          "phase_frames": 60,
+          "stages_cpu_us": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 14.0,
+              "p95": 19.05
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 4.0
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 32.5,
+              "p95": 59.2
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 8.0,
+              "p95": 12.0
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 67.5,
+              "p95": 108.3
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 2.05
+            }
+          },
+          "stages_gpu_ms": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 0.8091,
+              "p95": 1.0613
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 0.1469,
+              "p95": 0.1477
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 0.0037,
+              "p95": 0.0041
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 0.0402,
+              "p95": 0.041
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 1.0115,
+              "p95": 1.2647
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 0.0077,
+              "p95": 0.0082
+            }
+          }
+        },
+        "south": {
+          "wall": [
+            6.7655,
+            7.569
+          ],
+          "cpu": [
+            0.852,
+            1.067
+          ],
+          "gpu": [
+            6.2585,
+            7.1884
+          ],
+          "phase_frames": 60,
+          "stages_cpu_us": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 13.0,
+              "p95": 17.0
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 4.0
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 27.0,
+              "p95": 43.15
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 13.0,
+              "p95": 15.0
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 65.0,
+              "p95": 93.15
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 3.0
+            }
+          },
+          "stages_gpu_ms": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 0.5777,
+              "p95": 0.587
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 0.0983,
+              "p95": 0.1004
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 0.0038,
+              "p95": 0.0041
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 1.1555,
+              "p95": 1.4155
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 1.8473,
+              "p95": 2.1144
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 0.0082,
+              "p95": 0.0087
+            }
+          }
+        },
+        "walk": {
+          "wall": [
+            7.559,
+            8.4972
+          ],
+          "cpu": [
+            0.867,
+            1.237
+          ],
+          "gpu": [
+            7.142,
+            7.8548
+          ],
+          "phase_frames": 60,
+          "stages_cpu_us": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 11.5,
+              "p95": 16.0
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 3.0,
+              "p95": 4.0
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 27.5,
+              "p95": 56.2
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 13.0,
+              "p95": 18.0
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 65.5,
+              "p95": 107.75
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 2.0,
+              "p95": 3.0
+            }
+          },
+          "stages_gpu_ms": {
+            "deferred_geometry": {
+              "samples": 60,
+              "p50": 0.5243,
+              "p95": 0.5736
+            },
+            "deferred_lighting": {
+              "samples": 60,
+              "p50": 0.1062,
+              "p95": 0.108
+            },
+            "deferred_prepare": {
+              "samples": 60,
+              "p50": 0.0036,
+              "p95": 0.0041
+            },
+            "motion_to_post_opaque": {
+              "samples": 60,
+              "p50": 1.5185,
+              "p95": 1.9682
+            },
+            "opaque_common": {
+              "samples": 60,
+              "p50": 2.1702,
+              "p95": 2.6503
+            },
+            "pre_motion_after_lighting": {
+              "samples": 60,
+              "p50": 0.0082,
+              "p95": 0.0199
+            }
+          }
+        }
+      },
+      "upscaling": {
+        "fallback_reason": "",
+        "implementation": "NVIDIA DLSS SR",
+        "input_size": "(960, 540)",
+        "output_size": "(1440, 810)",
+        "requested_mode": 8
+      },
+      "routes": {
+        "crossing": {
+          "deferred": 60
+        },
+        "keep": {
+          "deferred": 60
+        },
+        "overview": {
+          "deferred": 60
+        },
+        "south": {
+          "deferred": 60
+        },
+        "walk": {
+          "deferred": 60
+        }
+      }
+    }
+  ]
+}

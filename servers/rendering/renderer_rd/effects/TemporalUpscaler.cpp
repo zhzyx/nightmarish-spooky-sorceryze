@@ -706,6 +706,10 @@ bool RendererRD::TemporalUpscaler::Dispatch(const Ref<RenderSceneBuffersRD> &ref
 					stCamera.basis.get_column(2).dot(stLastCamera.basis.get_column(2)) < 0.5f;
 			if (refCommands->Submit(stFrame, refBuffers->get_target_size(), bReset))
 			{
+				if (bReset)
+				{
+					print_verbose(vformat("Temporal history reset: %s, render target %d", refCommands->refBackend->strName, refBuffers->get_render_target().get_id()));
+				}
 				if (!bHasHistory)
 				{
 					refBuffers->strUpscalerImplementation = refCommands->refBackend->strName;
