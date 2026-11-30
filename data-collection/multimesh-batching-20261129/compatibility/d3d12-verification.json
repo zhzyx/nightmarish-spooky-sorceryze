@@ -1,0 +1,118 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.multimeshbatch-selftest.exe",
+  "sha256": "958d0e3057d0ed3430e63e83111e7b707bfb1df9a29b4d731a3c98cba27234aa",
+  "results": {
+    "frustum": {
+      "counts": {
+        "base": [
+          [
+            90
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "hzb-mixed": {
+      "counts": {
+        "base": [],
+        "hzb": [
+          [
+            3
+          ]
+        ]
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "lod-shadow": {
+      "differing_pixels": {
+        "initial": [
+          0,
+          0
+        ],
+        "moved": [
+          0,
+          0
+        ],
+        "prefix": [
+          0,
+          0
+        ],
+        "edited": [
+          0,
+          0
+        ],
+        "ortho": [
+          0,
+          0
+        ],
+        "disabled": [
+          0,
+          0
+        ],
+        "shadow_off": [
+          0,
+          0
+        ],
+        "shadow_on": [
+          0,
+          0
+        ]
+      },
+      "shadow_witness": 252,
+      "counts": {
+        "base": [
+          [
+            0,
+            23,
+            44,
+            6,
+            37,
+            24
+          ],
+          [
+            0,
+            24,
+            43,
+            7,
+            37,
+            23
+          ],
+          [
+            0,
+            37,
+            0,
+            0,
+            37,
+            0
+          ],
+          [
+            0,
+            45,
+            90,
+            13,
+            74,
+            48
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            45,
+            45,
+            45,
+            45,
+            45,
+            45
+          ]
+        ],
+        "hzb": []
+      }
+    }
+  }
+}

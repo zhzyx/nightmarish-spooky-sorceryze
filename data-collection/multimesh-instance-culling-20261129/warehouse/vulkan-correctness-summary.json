@@ -1,0 +1,49 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.multimeshcull-selftest.exe",
+  "sha256": "07c047882a6a1582ccef5fc7f545a52f107557009654be46f011d87703db8c1e",
+  "driver": "vulkan",
+  "results": {
+    "a_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "a_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    }
+  },
+  "cargo_triangles_per_mesh": 12,
+  "protocol": {
+    "stages": [
+      "closed",
+      "opened",
+      "removed",
+      "replaced",
+      "closed_again",
+      "camera_cut",
+      "two_east",
+      "two_west",
+      "two_east_open",
+      "two_west_resized"
+    ],
+    "modes": [
+      "a_legacy",
+      "a_hzb",
+      "b_legacy",
+      "b_hzb"
+    ],
+    "comparisons": "same-driver route baseline RGB pixels and visible-fragment FRAGCOORD.z witness"
+  }
+}

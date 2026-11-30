@@ -1,0 +1,70 @@
+{
+  "binary": "E:\\TuanTuanEngine\\.tmp\\delivery-gpu-scene-20261201\\bin\\godot.windows.editor.x86_64.gpuscene.exe",
+  "sha256": "54337f54c0857a6b961df33c77edea29e723e5cff7ac54ff1e5dedadc23410d1",
+  "driver": "d3d12",
+  "results": {
+    "a_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "a_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_split-color": {
+      "tokens": 45,
+      "active_tokens": 0,
+      "max_rejected": 0
+    },
+    "b_split-depth": {
+      "tokens": 45,
+      "active_tokens": 0,
+      "max_rejected": 0
+    },
+    "b_hzb-color": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "b_hzb-depth": {
+      "tokens": 45,
+      "active_tokens": 45,
+      "max_rejected": 303
+    },
+    "a_hzb-ignore-occlusion": {
+      "rejected": 297,
+      "rejected_with_opt_out": 296
+    },
+    "b_hzb-ignore-occlusion": {
+      "rejected": 297,
+      "rejected_with_opt_out": 296
+    }
+  },
+  "cargo_triangles_per_mesh": 12,
+  "protocol": {
+    "stages": [
+      "closed",
+      "opened",
+      "removed",
+      "replaced",
+      "closed_again",
+      "camera_cut",
+      "two_east",
+      "two_west",
+      "two_east_open",
+      "two_west_resized"
+    ],
+    "modes": [
+      "a_legacy",
+      "a_frustum",
+      "a_hzb",
+      "b_legacy",
+      "b_frustum",
+      "b_split",
+      "b_hzb"
+    ],
+    "comparisons": "same-driver route baseline RGB pixels and visible-fragment FRAGCOORD.z witness"
+  }
+}

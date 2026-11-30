@@ -1,0 +1,25 @@
+{
+  "colors": {
+    "-2.0,0.0": "00aa00",
+    "-2.0,2.0": "ff0000",
+    "-3.0,-2.0": "ffff00",
+    "-4.0,0.0": "00d300",
+    "0.0,-2.0": "0000ff",
+    "2.0,0.0": "00f300",
+    "2.0,2.0": "ff0000",
+    "3.0,-2.0": "0000ff",
+    "4.0,0.0": "00d300"
+  },
+  "draws": 4,
+  "driver": "vulkan",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "method": "forward_plus",
+  "primitives": 132,
+  "gpu_scene": {
+    "runs": 6,
+    "batches": 4,
+    "candidates": 11,
+    "visible": 9,
+    "draws": 4
+  }
+}

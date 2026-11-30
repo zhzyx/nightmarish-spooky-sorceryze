@@ -1,0 +1,12 @@
+{
+  "single_sample_without_prepass": {
+    "matching_color_images": 10,
+    "root_msaa_3d": 0,
+    "depth_prepass": false
+  },
+  "prepass_with_msaa": {
+    "matching_color_images": 10,
+    "root_msaa_3d": 1,
+    "depth_prepass": true
+  }
+}

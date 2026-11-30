@@ -1,0 +1,93 @@
+{
+  "candidate_sha256": "54337f54c0857a6b961df33c77edea29e723e5cff7ac54ff1e5dedadc23410d1",
+  "results": {
+    "vulkan-prepass-False": {
+      "differing_pixels": {
+        "initial": 0,
+        "moved": 0,
+        "prefix": 0,
+        "edited": 0,
+        "ortho": 0,
+        "disabled": 0,
+        "shadow_off": 0,
+        "shadow_on": 0
+      },
+      "legacy_initial_differing_pixels": 1078,
+      "shadow_witness_pixels": 305,
+      "indirect_counts": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ]
+    },
+    "vulkan-prepass-True": {
+      "differing_pixels": {
+        "initial": 0,
+        "moved": 0,
+        "prefix": 0,
+        "edited": 0,
+        "ortho": 0,
+        "disabled": 0,
+        "shadow_off": 0,
+        "shadow_on": 0
+      },
+      "legacy_initial_differing_pixels": 1078,
+      "shadow_witness_pixels": 305,
+      "indirect_counts": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ]
+    },
+    "d3d12-prepass-False": {
+      "differing_pixels": {
+        "initial": 0,
+        "moved": 0,
+        "prefix": 0,
+        "edited": 0,
+        "ortho": 0,
+        "disabled": 0,
+        "shadow_off": 0,
+        "shadow_on": 0
+      },
+      "legacy_initial_differing_pixels": 1078,
+      "shadow_witness_pixels": 305,
+      "indirect_counts": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ]
+    },
+    "d3d12-prepass-True": {
+      "differing_pixels": {
+        "initial": 0,
+        "moved": 0,
+        "prefix": 0,
+        "edited": 0,
+        "ortho": 0,
+        "disabled": 0,
+        "shadow_off": 0,
+        "shadow_on": 0
+      },
+      "legacy_initial_differing_pixels": 1078,
+      "shadow_witness_pixels": 305,
+      "indirect_counts": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ]
+    }
+  }
+}
