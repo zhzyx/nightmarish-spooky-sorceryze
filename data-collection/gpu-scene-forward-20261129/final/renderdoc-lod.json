@@ -1,0 +1,252 @@
+{
+  "candidate_sha256": "01ACF9DDCFFECD39F527FBAF38D0D16C5B09A1A5840AF07FDAA9823B6A4D88AE",
+  "renderdoc": "1.44 (050034a0faa37d606ce1b8cf677dba4bc36984ea)",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "fixture": "tests/servers/rendering/verify_gpu_scene.gd, GPU_SCENE_LOD=1; 256x256 Forward+, batching and culling enabled",
+  "reproduction": "Follow renderdoc-main-view.md with GPU_SCENE_LOD=1; add the 25-second timer before test_mesh_lod's for frame in 30 loop and unset GODOT_GPU_SCENE_VERIFY for both backends. Trigger one frame about 8 seconds after launch.",
+  "layout": [
+    "indexCount",
+    "instanceCount",
+    "firstIndex",
+    "baseVertex",
+    "firstInstance"
+  ],
+  "captures": [
+    {
+      "driver": "vulkan",
+      "api": "GraphicsAPI.Vulkan",
+      "local_capture": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\gpu-scene-renderdoc-lod-20261129\\vulkan_frame323.rdc",
+      "capture_sha256": "F8C1A5281F6775771F43E8F2F1F65803FEC3388E5D3E9FDE4F0B813D0170A8F9",
+      "fixture_image_probes": {
+        "far_base": "000000",
+        "far_lod": "ffffff",
+        "material_base": "000000",
+        "material_lod": "00ff00",
+        "mirrored_base": "000000",
+        "mirrored_lod": "ffffff",
+        "near_base": "ffffff",
+        "near_lod": "000000"
+      },
+      "compute_event": 29,
+      "dispatch_groups": [
+        4,
+        1,
+        1
+      ],
+      "indirect_draws": [
+        {
+          "event": 63,
+          "name": "vkCmdDrawIndexedIndirect(1) => <6, 1>",
+          "numIndices": 6,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 68,
+          "name": "vkCmdDrawIndexedIndirect(1) => <3, 1>",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 72,
+          "name": "vkCmdDrawIndexedIndirect(1) => <3, 1>",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 76,
+          "name": "vkCmdDrawIndexedIndirect(1) => <3, 1>",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        }
+      ],
+      "indirect_args": {
+        "resource": "ResourceId::6761",
+        "name": "Buffer 6761",
+        "usage": [
+          {
+            "event": 17,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 29,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 51,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 63,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 68,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 72,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 76,
+            "usage": "ResourceUsage.Indirect"
+          }
+        ],
+        "dwords": [
+          6,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "driver": "d3d12",
+      "api": "GraphicsAPI.D3D12",
+      "local_capture": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\gpu-scene-renderdoc-lod-20261129\\d3d12_frame369.rdc",
+      "capture_sha256": "E6CD1EEB6B1EEB93749FCA020D64DFBCE5C353AFA8535657A345AA022A1E2DBD",
+      "fixture_image_probes": {
+        "far_base": "000000",
+        "far_lod": "ffffff",
+        "material_base": "000000",
+        "material_lod": "00ff00",
+        "mirrored_base": "000000",
+        "mirrored_lod": "ffffff",
+        "near_base": "ffffff",
+        "near_lod": "000000"
+      },
+      "compute_event": 90,
+      "dispatch_groups": [
+        4,
+        1,
+        1
+      ],
+      "indirect_draws": [
+        {
+          "event": 140,
+          "name": "[0] arg0: IndirectDrawIndexed(<6, 1>)",
+          "numIndices": 6,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 146,
+          "name": "[0] arg0: IndirectDrawIndexed(<3, 1>)",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 151,
+          "name": "[0] arg0: IndirectDrawIndexed(<3, 1>)",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        },
+        {
+          "event": 156,
+          "name": "[0] arg0: IndirectDrawIndexed(<3, 1>)",
+          "numIndices": 3,
+          "numInstances": 1,
+          "firstIndex": 0,
+          "baseVertex": 0,
+          "firstInstance": 0
+        }
+      ],
+      "indirect_args": {
+        "resource": "ResourceId::4093",
+        "name": "Buffer 4093",
+        "usage": [
+          {
+            "event": 88,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 90,
+            "usage": "ResourceUsage.CS_RWResource"
+          },
+          {
+            "event": 138,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 138,
+            "usage": "ResourceUsage.Barrier"
+          },
+          {
+            "event": 139,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 145,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 150,
+            "usage": "ResourceUsage.Indirect"
+          },
+          {
+            "event": 155,
+            "usage": "ResourceUsage.Indirect"
+          }
+        ],
+        "dwords": [
+          6,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

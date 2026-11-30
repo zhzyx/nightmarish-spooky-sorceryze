@@ -1,0 +1,76 @@
+{
+  "request_id": "godot-forward-plus-gpu-scene-20261201",
+  "issue_number": 2263,
+  "issue_url": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2263",
+  "origin_main_base": "c901399d2c2e41d35d9fbdf10d85273037e5a47e",
+  "tree_before_recording_acceptance": "be466ee773d3b449090deae8063268d8069c1b1b",
+  "editor_sha256": "6a41de3aaeb8af382f4d217abe13d7b125bfa5dad6d93710e3c4b968347a5d64",
+  "environment": {
+    "os": "Windows 10",
+    "cpu": "AMD Ryzen 9 5950X",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "renderers": [
+      "Vulkan",
+      "D3D12"
+    ]
+  },
+  "build": "py -3.11 -m SCons platform=windows target=editor arch=x86_64 d3d12=yes vulkan=yes accesskit=no debug_symbols=no extra_suffix=gpuscene -j20",
+  "verification": {
+    "deferred-selector": "passed",
+    "forward": "passed",
+    "forward-lod": "passed",
+    "hzb": "passed",
+    "hzb-fallback": "passed",
+    "multimesh-batching": "passed",
+    "multimesh-culling": "passed",
+    "multimesh-lod": "passed",
+    "resident": "passed"
+  },
+  "hzbculling_opt_out": {
+    "vulkan": {
+      "a_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      },
+      "b_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      }
+    },
+    "d3d12": {
+      "a_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      },
+      "b_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      }
+    }
+  },
+  "review": {
+    "role": "independent read-only rendering review",
+    "reviewer": "mmc_astra",
+    "initial_finding": "Ordinary and resident HZB ignored the per-instance occlusion opt-out.",
+    "disposition": "Resolved and independently rechecked. GPU regression asserts identical pixels and one additional survivor for both paths."
+  },
+  "deferred_coexistence": {
+    "requested_mode": "Deferred",
+    "comparison": "All seven GPUScene and MultiMesh toggles off versus on",
+    "result": "Identical native GBuffer and HDR readbacks on Vulkan and D3D12"
+  },
+  "reports_sha256": {
+    "deferred-selector-d3d12-false.json": "ba5e213d126ef2d0fff2d1012d5280f56048a5af1b13d448b208c5da3e2d5d91",
+    "deferred-selector-d3d12-true.json": "ba5e213d126ef2d0fff2d1012d5280f56048a5af1b13d448b208c5da3e2d5d91",
+    "deferred-selector-vulkan-false.json": "ba5e213d126ef2d0fff2d1012d5280f56048a5af1b13d448b208c5da3e2d5d91",
+    "deferred-selector-vulkan-true.json": "ba5e213d126ef2d0fff2d1012d5280f56048a5af1b13d448b208c5da3e2d5d91",
+    "hzb-d3d12-correctness-summary.json": "7fbfc4cd4e92a7421cd2ef5b5092f87feb649014b3b3633044d3d4d09fb6a55c",
+    "hzb-vulkan-correctness-summary.json": "11939164090e53a745c59bf3f0f417fe7a093a622a4b8a3c0b755a309103331c",
+    "hzb-fallback-d3d12-fallback-summary.json": "f6300027ffcf6d9ff03f3a294e33f6ac103b3535461b7aab45409cae35340023",
+    "hzb-fallback-vulkan-fallback-summary.json": "f6300027ffcf6d9ff03f3a294e33f6ac103b3535461b7aab45409cae35340023",
+    "multimesh-batching-results.json": "c428c98647d163aa0d31c8324a0edbaaa3861ba1cf737e052655b3090aeba724",
+    "multimesh-culling-d3d12-verification.json": "10c68ca45a35d906a20b36fa255ca80070b2c344540a7a4fdac244d31e8390d3",
+    "multimesh-culling-vulkan-verification.json": "10c68ca45a35d906a20b36fa255ca80070b2c344540a7a4fdac244d31e8390d3",
+    "multimesh-lod-summary.json": "d6d4a61319c9a50083d0fa3ecf0d2d8386318ffba8d6df6b98a39cb1a191b500"
+  }
+}

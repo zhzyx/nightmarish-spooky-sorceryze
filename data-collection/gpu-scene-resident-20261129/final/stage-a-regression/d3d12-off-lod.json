@@ -1,0 +1,18 @@
+{
+  "base_indices": 6,
+  "driver": "d3d12",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "lod_indices": 3,
+  "method": "forward_plus",
+  "primitive_count": 5,
+  "probes": {
+    "far_base": "000000",
+    "far_lod": "ffffff",
+    "material_base": "000000",
+    "material_lod": "00ff00",
+    "mirrored_base": "000000",
+    "mirrored_lod": "ffffff",
+    "near_base": "ffffff",
+    "near_lod": "000000"
+  }
+}

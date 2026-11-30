@@ -1,0 +1,145 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.windows.editor.x86_64.exe",
+  "binary_sha256": "F6BBEE5CB5727A880616B3148F8A0DF79BB08CB705504C1A822FC9FC31B7817C",
+  "shader_sha256": "32B238E2B2CF15A1A38CC69CA9F4977719558A9876E560FE8A1FA5D7141428D3",
+  "script_sha256": "CD91AB1DD82FD103D812F810EEB44F5ABCF2E0D391793F55974F4C6D9D477317",
+  "started": "2026-11-29T17:41:57.9708441+08:00",
+  "backends": {
+    "vulkan": {
+      "exit_code": 0,
+      "log": "raw_hzb_mip_vulkan.txt",
+      "cases": [
+        {
+          "width": 17,
+          "height": 11,
+          "format": "D24_UNORM_S8_UINT",
+          "levels": 5,
+          "values": 358,
+          "status": "passed"
+        },
+        {
+          "width": 17,
+          "height": 11,
+          "format": "D32_SFLOAT_S8_UINT",
+          "levels": 5,
+          "values": 358,
+          "status": "passed"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "format": "R32_SFLOAT",
+          "levels": 1,
+          "values": 1,
+          "status": "passed"
+        },
+        {
+          "width": 1,
+          "height": 13,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 15,
+          "status": "passed"
+        },
+        {
+          "width": 13,
+          "height": 1,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 15,
+          "status": "passed"
+        },
+        {
+          "width": 11,
+          "height": 7,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 43,
+          "status": "passed"
+        },
+        {
+          "width": 17,
+          "height": 11,
+          "format": "R32_SFLOAT",
+          "levels": 5,
+          "values": 171,
+          "status": "passed"
+        },
+        {
+          "width": 511,
+          "height": 289,
+          "format": "R32_SFLOAT",
+          "levels": 9,
+          "values": 87381,
+          "status": "passed"
+        }
+      ]
+    },
+    "d3d12": {
+      "exit_code": 0,
+      "log": "raw_hzb_mip_d3d12.txt",
+      "cases": [
+        {
+          "format": "D24_UNORM_S8_UINT",
+          "status": "unsupported"
+        },
+        {
+          "width": 17,
+          "height": 11,
+          "format": "D32_SFLOAT_S8_UINT",
+          "levels": 5,
+          "values": 358,
+          "status": "passed"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "format": "R32_SFLOAT",
+          "levels": 1,
+          "values": 1,
+          "status": "passed"
+        },
+        {
+          "width": 1,
+          "height": 13,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 15,
+          "status": "passed"
+        },
+        {
+          "width": 13,
+          "height": 1,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 15,
+          "status": "passed"
+        },
+        {
+          "width": 11,
+          "height": 7,
+          "format": "R32_SFLOAT",
+          "levels": 4,
+          "values": 43,
+          "status": "passed"
+        },
+        {
+          "width": 17,
+          "height": 11,
+          "format": "R32_SFLOAT",
+          "levels": 5,
+          "values": 171,
+          "status": "passed"
+        },
+        {
+          "width": 511,
+          "height": 289,
+          "format": "R32_SFLOAT",
+          "levels": 9,
+          "values": 87381,
+          "status": "passed"
+        }
+      ]
+    }
+  }
+}

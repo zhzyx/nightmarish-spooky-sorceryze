@@ -1,0 +1,290 @@
+{
+  "binary": "E:\\TuanTuanEngine\\nightmarish-spooky-sorceryze\\bin\\godot.multimeshcull-selftest.exe",
+  "sha256": "07c047882a6a1582ccef5fc7f545a52f107557009654be46f011d87703db8c1e",
+  "results": {
+    "nonindexed": {
+      "counts": {
+        "base": [
+          [
+            90
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "ortho": {
+      "counts": {
+        "base": [
+          [
+            90
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "prefix": {
+      "counts": {
+        "base": [
+          [
+            34
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "empty": {
+      "counts": {
+        "base": [
+          [
+            0
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 726,
+      "witness": {}
+    },
+    "group-lod": {
+      "counts": {
+        "base": [
+          [
+            8
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {
+        "level_zero_vs_fixed_level_pixels": 756
+      }
+    },
+    "ignore-all": {
+      "counts": {
+        "base": [],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "hzb-motion": {
+      "counts": {
+        "base": [],
+        "hzb": [
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {
+        "open_vs_reference_pixels": 0,
+        "closed_vs_reference_pixels": 0,
+        "reference_revealed_pixels": 109330
+      }
+    },
+    "hzb-views": {
+      "counts": {
+        "base": [],
+        "hzb": [
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {
+        "second_vs_reference_pixels": 0
+      }
+    },
+    "hzb-mixed": {
+      "counts": {
+        "base": [],
+        "hzb": [
+          [
+            3
+          ]
+        ]
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "hzb-no-prepass": {
+      "counts": {
+        "base": [
+          [
+            4
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "hzb-ignore": {
+      "counts": {
+        "base": [
+          [
+            4
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "lod-shadow": {
+      "differing_pixels": {
+        "initial": [
+          0,
+          0
+        ],
+        "moved": [
+          0,
+          0
+        ],
+        "prefix": [
+          0,
+          0
+        ],
+        "edited": [
+          0,
+          0
+        ],
+        "ortho": [
+          0,
+          0
+        ],
+        "disabled": [
+          0,
+          0
+        ],
+        "shadow_off": [
+          0,
+          0
+        ],
+        "shadow_on": [
+          0,
+          0
+        ]
+      },
+      "shadow_witness": 252,
+      "counts": {
+        "base": [
+          [
+            0,
+            23,
+            44,
+            6,
+            37,
+            24
+          ],
+          [
+            0,
+            24,
+            43,
+            7,
+            37,
+            23
+          ],
+          [
+            0,
+            37,
+            0,
+            0,
+            37,
+            0
+          ],
+          [
+            0,
+            45,
+            90,
+            13,
+            74,
+            48
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            45,
+            45,
+            45,
+            45,
+            45,
+            45
+          ]
+        ],
+        "hzb": []
+      }
+    },
+    "frustum": {
+      "counts": {
+        "base": [
+          [
+            90
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {}
+    },
+    "hzb": {
+      "counts": {
+        "base": [],
+        "hzb": [
+          [
+            3
+          ]
+        ]
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 0,
+      "witness": {
+        "hzb_off_counts": [
+          [
+            4
+          ]
+        ]
+      }
+    },
+    "distance": {
+      "counts": {
+        "base": [
+          [
+            3
+          ]
+        ],
+        "hzb": []
+      },
+      "new_vs_reference_pixels": 0,
+      "off_vs_reference_pixels": 676,
+      "witness": {}
+    }
+  }
+}

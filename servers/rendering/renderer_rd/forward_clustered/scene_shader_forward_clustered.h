@@ -263,6 +263,8 @@ public:
 		bool bDeferredSurface = false;
 		bool bDeferredTerrainSurface = false;
 		bool bDeferredPrelitSurface = false;
+		bool bGPUSceneSurface = false;
+		bool bUsesOriginalInstanceID = false;
 		bool uses_point_size = false;
 		bool uses_alpha = false;
 		bool uses_blend_alpha = false;

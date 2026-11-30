@@ -31,6 +31,9 @@
 #include "render_forward_clustered.h"
 
 #include "core/config/project_settings.h"
+#include "core/io/marshalls.h"
+#include "core/object/callable_mp.h"
+#include "core/os/os.h"
 #include "servers/rendering/renderer_rd/environment/fog.h"
 #include "servers/rendering/renderer_rd/framebuffer_cache_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/light_storage.h"
@@ -120,6 +123,9 @@ bool RenderForwardClustered::RenderBufferDataForwardClustered::ensure_mfx_tempor
 #endif
 
 void RenderForwardClustered::RenderBufferDataForwardClustered::free_data() {
+	if (RenderForwardClustered::get_singleton()) {
+		RenderForwardClustered::get_singleton()->stGPUScene.ReleaseHZB(stHZBCache);
+	}
 	// JIC, should already have been cleared
 	if (render_buffers) {
 		render_buffers->clear_context(RB_SCOPE_FORWARD_CLUSTERED);
@@ -318,6 +324,219 @@ void RenderForwardClustered::update() {
 }
 
 /// RENDERING ///
+
+bool RenderForwardClustered::CanCollectResidentGeometry(const Ref<RenderSceneBuffers> &refBuffers, RID ridEnvironment) {
+	Ref<RenderSceneBuffersRD> refRD = refBuffers;
+	if (refRD.is_null() || scene_shader.depth_prepass_enabled || refRD->get_msaa_3d() != RSE::VIEWPORT_MSAA_DISABLED ||
+			refRD->get_use_taa() || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED ||
+			GLOBAL_GET_CACHED(bool, "rendering/lights_and_shadows/contact_shadow/enabled")) {
+		return false;
+	}
+	const RSE::ViewportScaling3DMode eScale = refRD->get_scaling_3d_mode();
+	if (eScale != RSE::VIEWPORT_SCALING_3D_MODE_OFF && eScale != RSE::VIEWPORT_SCALING_3D_MODE_BILINEAR &&
+			eScale != RSE::VIEWPORT_SCALING_3D_MODE_FSR && eScale != RSE::VIEWPORT_SCALING_3D_MODE_NEAREST) {
+		return false;
+	}
+	if (ridEnvironment.is_valid() && (environment_get_ssao_enabled(ridEnvironment) || environment_get_ssil_enabled(ridEnvironment) || environment_get_ssr_enabled(ridEnvironment) || environment_get_sdfgi_enabled(ridEnvironment))) {
+		return false;
+	}
+	_update_dirty_geometry_instances();
+	return true;
+}
+
+bool RenderForwardClustered::IsResidentGeometry(RenderGeometryInstance *pInstance) const {
+	const GeometryInstanceForwardClustered &stInstance = *static_cast<const GeometryInstanceForwardClustered *>(pInstance);
+	const GeometryInstanceSurfaceDataCache *pSurface = stInstance.surface_caches;
+	if (!pSurface || pSurface->next || !CanBatchGPUSceneSurface(*pSurface) || stInstance.fade_near || stInstance.fade_far ||
+			stInstance.force_alpha != 1.0f || stInstance.parent_fade_alpha != 1.0f || stInstance.lightmap_instance.is_valid() ||
+			stInstance.lightmap_sh || !(pSurface->flags & GeometryInstanceSurfaceDataCache::FLAG_PASS_OPAQUE) ||
+			(pSurface->flags & (GeometryInstanceSurfaceDataCache::FLAG_PASS_ALPHA | GeometryInstanceSurfaceDataCache::FLAG_USES_SUBSURFACE_SCATTERING | GeometryInstanceSurfaceDataCache::FLAG_USES_SCREEN_TEXTURE | GeometryInstanceSurfaceDataCache::FLAG_USES_DEPTH_TEXTURE | GeometryInstanceSurfaceDataCache::FLAG_USES_NORMAL_TEXTURE | GeometryInstanceSurfaceDataCache::FLAG_USES_STENCIL)) ||
+			pSurface->shader->bUsesOriginalInstanceID || pSurface->shader->uses_time ||
+			pSurface->shader->depth_draw != SceneShaderForwardClustered::ShaderData::DEPTH_DRAW_OPAQUE ||
+			pSurface->shader->depth_test != SceneShaderForwardClustered::ShaderData::DEPTH_TEST_ENABLED) {
+		return false;
+	}
+	RendererRD::MeshStorage *pMeshes = RendererRD::MeshStorage::get_singleton();
+	return pMeshes->HasCurrentSurfaceBounds(pSurface->surface) && !pMeshes->mesh_surface_has_lod(pSurface->surface) &&
+			pMeshes->mesh_get_custom_aabb(stInstance.data->base) == AABB() &&
+			!(pMeshes->mesh_surface_get_format(pSurface->surface) & (RSE::ARRAY_FLAG_USE_DYNAMIC_UPDATE | RSE::ARRAY_FLAG_USE_STORAGE_BUFFER)) &&
+			pMeshes->mesh_surface_get_index_array(pSurface->surface, 0).is_valid();
+}
+
+bool RenderForwardClustered::PublishResidentBounds(uint32_t &out_nDirty) {
+	LocalVector<RendererRD::GPUSceneRD::ResidentBoundsUpdate> arrDirty;
+	LocalVector<GeometryInstanceForwardClustered *> arrOwners;
+	for (GeometryInstanceSurfaceDataCache *pSurface : render_list[RENDER_LIST_OPAQUE].elements) {
+		GeometryInstanceForwardClustered &stInstance = *pSurface->owner;
+		if (stInstance.nResidentSlot == UINT32_MAX) {
+			if (arrFreeResidentSlots.is_empty()) {
+				ERR_FAIL_COND_V(nResidentSlots == UINT32_MAX, false);
+				stInstance.nResidentSlot = nResidentSlots++;
+			} else {
+				stInstance.nResidentSlot = arrFreeResidentSlots[arrFreeResidentSlots.size() - 1];
+				arrFreeResidentSlots.resize(arrFreeResidentSlots.size() - 1);
+			}
+		}
+		if (stInstance.bPublishedBounds && stInstance.stPublishedBounds == stInstance.transformed_aabb) {
+			continue;
+		}
+		RendererRD::GPUSceneRD::ResidentBoundsUpdate stUpdate;
+		stUpdate.nSlot = stInstance.nResidentSlot;
+		const Vector3 vEnd = stInstance.transformed_aabb.get_end();
+		for (uint32_t nAxis = 0; nAxis < 3; ++nAxis) {
+			stUpdate.stBounds.arrMinimum[nAxis] = stInstance.transformed_aabb.position[nAxis];
+			stUpdate.stBounds.arrMaximum[nAxis] = vEnd[nAxis];
+		}
+		arrDirty.push_back(stUpdate);
+		arrOwners.push_back(&stInstance);
+	}
+	const uint64_t nBefore = stGPUScene.GetResidentUploadBytes();
+	if (!stGPUScene.UpdateResidentBounds(nResidentSlots, arrDirty)) {
+		return false;
+	}
+	for (GeometryInstanceForwardClustered *pOwner : arrOwners) {
+		pOwner->stPublishedBounds = pOwner->transformed_aabb;
+		pOwner->bPublishedBounds = true;
+	}
+	out_nDirty = uint32_t((stGPUScene.GetResidentUploadBytes() - nBefore) / (sizeof(RendererRD::GPUSceneRD::ResidentBounds) + sizeof(uint32_t)));
+	return true;
+}
+
+bool RenderForwardClustered::CanBatchGPUSceneSurface(const GeometryInstanceSurfaceDataCache &stSurface) {
+	const GeometryInstanceForwardClustered &stInstance = *stSurface.owner;
+	return stInstance.data->base_type == RSE::INSTANCE_MESH && stInstance.instance_count == 1 &&
+			stInstance.mesh_instance.is_null() && stInstance.data->skeleton.is_null() &&
+			stInstance.data->material_overlay.is_null() && stInstance.store_transform_cache &&
+			stSurface.primitive == RSE::PRIMITIVE_TRIANGLES && stSurface.surface && stSurface.shader->bGPUSceneSurface &&
+			(stSurface.flags & GeometryInstanceSurfaceDataCache::FLAG_DEFERRED_MATERIAL_CHAIN) == 0;
+}
+
+bool RenderForwardClustered::HaveSameGPUSceneBindings(const GeometryInstanceSurfaceDataCache &stLeft, const RenderElementInfo &stLeftInfo,
+		const GeometryInstanceSurfaceDataCache &stRight, const RenderElementInfo &stRightInfo) {
+	// In this rigid indexed color pass these inputs uniquely determine both PSO variants,
+	// the vertex array, selected LOD index range, material bindings and non-instance push data.
+	return stLeft.surface == stRight.surface && stLeft.shader == stRight.shader && stLeft.material == stRight.material &&
+			stLeft.material_uniform_set == stRight.material_uniform_set && stLeftInfo.value == stRightInfo.value &&
+			stLeft.owner->mirror == stRight.owner->mirror && stLeft.owner->transforms_uniform_set == stRight.owner->transforms_uniform_set &&
+			stLeft.sort.priority == stRight.sort.priority && stLeft.color_pass_inclusion_mask == stRight.color_pass_inclusion_mask;
+}
+
+bool RenderForwardClustered::PrepareGPUScene(const RenderListParameters &stParams, const RenderDataRD &stView,
+		LocalVector<GPUSceneDraw> &out_arrDraws, RendererRD::GPUSceneRD::View &out_stResources, uint32_t &out_nRuns, bool bResident,
+		const RendererRD::GPUSceneRD::HZBView *pHZB) {
+	using GPUScene = RendererRD::GPUSceneRD;
+	RendererRD::MeshStorage *pMeshes = RendererRD::MeshStorage::get_singleton();
+	LocalVector<GPUScene::Candidate> arrCandidates;
+	LocalVector<GPUScene::ResidentCandidate> arrResident;
+	LocalVector<GPUScene::Batch> arrBatches;
+	out_arrDraws.resize(stParams.element_count);
+	const uint32_t nElements = uint32_t(stParams.element_count);
+	uint32_t nHead = nElements;
+	for (uint32_t nIndex = 0; nIndex < nElements;) {
+		const GeometryInstanceSurfaceDataCache &stSurface = *stParams.elements[nIndex];
+		const RenderElementInfo &stInfo = stParams.element_info[nIndex];
+		const uint32_t nRepeat = stInfo.repeat;
+		ERR_FAIL_COND_V(nRepeat == 0 || nRepeat > nElements - nIndex, false);
+		bool bEligible = ColorDrawIncludes(stSurface, stParams.color_pass_flags) && CanBatchGPUSceneSurface(stSurface) &&
+				pMeshes->mesh_surface_get_index_array(stSurface.surface, stInfo.lod_index).is_valid();
+		for (uint32_t nOffset = 1; bEligible && nOffset < nRepeat; ++nOffset) {
+			const GeometryInstanceSurfaceDataCache &stMember = *stParams.elements[nIndex + nOffset];
+			bEligible = CanBatchGPUSceneSurface(stMember) &&
+					HaveSameGPUSceneBindings(stSurface, stInfo, stMember, stParams.element_info[nIndex + nOffset]);
+		}
+		if (!bEligible) {
+			if (bResident) {
+				return false;
+			}
+			nHead = nElements;
+			nIndex += nRepeat;
+			continue;
+		}
+
+		if (!bGPUSceneBatching || nHead == nElements ||
+				!HaveSameGPUSceneBindings(*stParams.elements[nHead], stParams.element_info[nHead], stSurface, stInfo)) {
+			nHead = nIndex;
+			GPUScene::Batch stBatch;
+			stBatch.nFirstCandidate = bResident ? arrResident.size() : arrCandidates.size();
+			stBatch.nIndexCount = pMeshes->GetSurfaceIndexCount(stSurface.surface, stInfo.lod_index);
+			out_arrDraws[nHead].nRemapBase = stBatch.nFirstCandidate;
+			out_arrDraws[nHead].nArgsOffset = arrBatches.size() * GPUScene::INDIRECT_STRIDE_BYTES;
+			arrBatches.push_back(stBatch);
+		}
+		++out_nRuns;
+		out_arrDraws[nHead].nCount += nRepeat;
+		arrBatches[arrBatches.size() - 1].nCandidateCount += nRepeat;
+		const AABB stBounds = pMeshes->mesh_surface_get_aabb(stSurface.surface);
+		const bool bTrustedBounds = bGPUSceneCulling && pMeshes->HasCurrentSurfaceBounds(stSurface.surface) &&
+				pMeshes->mesh_get_custom_aabb(stSurface.owner->data->base) == AABB() &&
+				!(pMeshes->mesh_surface_get_format(stSurface.surface) & (RSE::ARRAY_FLAG_USE_DYNAMIC_UPDATE | RSE::ARRAY_FLAG_USE_STORAGE_BUFFER));
+		for (uint32_t nOffset = 0; nOffset < nRepeat; ++nOffset) {
+			const GeometryInstanceSurfaceDataCache &stMemberSurface = *stParams.elements[nIndex + nOffset];
+			const GeometryInstanceForwardClustered &stMember = *stMemberSurface.owner;
+			const uint32_t nHZBFlag = pHZB && stMember.bAllowInstanceOcclusion && HasCertifiedHZBBounds(stMemberSurface, stBounds) ? GPUScene::CULL_HZB : 0u;
+			if (bResident) {
+				arrResident.push_back({ stMember.nResidentSlot, nOffset, stMember.nResidentSlot, GPUScene::CULL_FRUSTUM | nHZBFlag });
+				continue;
+			}
+			GPUScene::Candidate stCandidate;
+			stCandidate.nSourceIndex = stParams.element_offset + nIndex + nOffset;
+			stCandidate.nSourceOrdinal = nOffset;
+			if (bTrustedBounds && stMember.bAllowSurfaceCulling) {
+				const AABB stWorld = stMember.transform.xform(stBounds);
+				const Vector3 vEnd = stWorld.get_end();
+				for (uint32_t nAxis = 0; nAxis < 3; ++nAxis) {
+					stCandidate.arrMinimum[nAxis] = stWorld.position[nAxis];
+					stCandidate.arrMaximum[nAxis] = vEnd[nAxis];
+				}
+				stCandidate.bCull = GPUScene::CULL_FRUSTUM | nHZBFlag;
+			}
+			arrCandidates.push_back(stCandidate);
+		}
+		nIndex += nRepeat;
+	}
+	if (arrBatches.is_empty()) {
+		return false;
+	}
+	GPUScene::Frustum stFrustum;
+	if (bGPUSceneCulling || bResident) {
+		const Vector<Plane> arrPlanes = stView.scene_data->cam_projection.get_projection_planes(stView.scene_data->cam_transform);
+		ERR_FAIL_COND_V(arrPlanes.size() != 6, false);
+		for (uint32_t nPlane = 0; nPlane < 6; ++nPlane) {
+			// Godot planes face outwards: the interior satisfies d - dot(n, x) >= 0.
+			const Plane &stPlane = arrPlanes[nPlane];
+			stFrustum.arrPlanes[nPlane][0] = -stPlane.normal.x;
+			stFrustum.arrPlanes[nPlane][1] = -stPlane.normal.y;
+			stFrustum.arrPlanes[nPlane][2] = -stPlane.normal.z;
+			stFrustum.arrPlanes[nPlane][3] = stPlane.d;
+		}
+	}
+	GPUScene::Mode eMode = GPUScene::Mode::Identity;
+	if (bResident) {
+		return stGPUScene.PrepareResident(arrResident, arrBatches, stFrustum, out_stResources, pHZB);
+	}
+	if (bGPUSceneCulling) {
+		eMode = bGPUSceneCPUReference ? GPUScene::Mode::CPUFrustum : GPUScene::Mode::GPUFrustum;
+	}
+	return stGPUScene.Prepare(arrCandidates, arrBatches, stFrustum, eMode, out_stResources, pHZB);
+}
+
+void RenderForwardClustered::ReportGPUScene(const PackedByteArray &arrArguments, uint32_t nRuns, uint32_t nCandidates, uint32_t nDraws) {
+	const uint32_t nStride = RendererRD::GPUSceneRD::INDIRECT_STRIDE_BYTES;
+	uint64_t nVisible = 0;
+	for (int64_t nOffset = 0; nOffset + nStride <= arrArguments.size(); nOffset += nStride) {
+		nVisible += decode_uint32(arrArguments.ptr() + nOffset + sizeof(uint32_t));
+	}
+	print_line(vformat("GPUScene verify: runs=%d batches=%d candidates=%d visible=%d draws=%d",
+			nRuns, arrArguments.size() / nStride, nCandidates, nVisible, nDraws));
+}
+
+void RenderForwardClustered::ReportResidentScene(const PackedByteArray &arrArguments, uint32_t nCandidates, uint32_t nDirty, uint64_t nDrawBytes) {
+	uint64_t nVisible = 0;
+	for (int64_t nOffset = 0; nOffset + RendererRD::GPUSceneRD::INDIRECT_STRIDE_BYTES <= arrArguments.size(); nOffset += RendererRD::GPUSceneRD::INDIRECT_STRIDE_BYTES) {
+		nVisible += decode_uint32(arrArguments.ptr() + nOffset + sizeof(uint32_t));
+	}
+	print_line(vformat("GPUScene resident: candidates=%d visible=%d dirty=%d draw_bytes=%d", nCandidates, nVisible, nDirty, nDrawBytes));
+}
 
 bool RenderForwardClustered::ColorDrawIncludes(const GeometryInstanceSurfaceDataCache &stSurface, uint32_t nColorFlags) {
 	return stSurface.color_pass_inclusion_mask == 0 || (nColorFlags & stSurface.color_pass_inclusion_mask) != 0;
@@ -634,6 +853,7 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 	for (uint32_t i = p_from_element; i < p_to_element; i++) {
 		const GeometryInstanceSurfaceDataCache *surf = p_params->elements[i];
 		const RenderElementInfo &element_info = p_params->element_info[i];
+		const GPUSceneDraw *pSceneDraw = p_params->pGPUSceneDraws && p_params->pGPUSceneDraws[i].nCount ? &p_params->pGPUSceneDraws[i] : nullptr;
 
 		if (p_pass_mode == PASS_MODE_COLOR && !ColorDrawIncludes(*surf, p_color_pass_flags)) {
 			// Some surfaces can be repeated in multiple render lists. We exclude them from being rendered on the color pass based on the
@@ -645,15 +865,19 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 			continue;
 		}
 
-		push_constant.base_index = i + p_params->element_offset;
+		push_constant.base_index = pSceneDraw ? pSceneDraw->nRemapBase : i + p_params->element_offset;
+		if constexpr (p_pass_mode == PASS_MODE_COLOR) {
+			push_constant.uv_offset = pSceneDraw ? (p_params->bUseResidentRows ? 2u : 1u) : 0u;
+		}
 
+		const MultiMeshLODDraw *pLODDraw = p_params->pMultiMeshLOD ? p_params->pMultiMeshLOD->mapDraws.getptr(surf) : nullptr;
 		RID material_uniform_set;
 		void *mesh_surface;
 
 		if (shadow_pass || p_pass_mode == PASS_MODE_DEPTH) { //regular depth pass can use these too
 			material_uniform_set = surf->material_uniform_set_shadow;
 			shader = surf->shader_shadow;
-			mesh_surface = surf->surface_shadow;
+			mesh_surface = pLODDraw ? surf->surface : surf->surface_shadow;
 
 		} else {
 #ifdef DEBUG_ENABLED
@@ -709,7 +933,8 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 
 		pipeline_key.primitive_type = surf->primitive;
 
-		RID xforms_uniform_set = surf->owner->transforms_uniform_set;
+		const MultiMeshBatchDraw *pBatch = p_params->pMultiMeshBatches ? p_params->pMultiMeshBatches->mapDraws.getptr(i) : nullptr;
+		RID xforms_uniform_set = pBatch ? pBatch->ridTransformsSet : surf->owner->transforms_uniform_set;
 
 		SceneShaderForwardClustered::ShaderSpecialization pipeline_specialization = p_params->base_specialization;
 		pipeline_specialization.multimesh = bool(surf->owner->base_flags & INSTANCE_DATA_FLAG_MULTIMESH);
@@ -888,6 +1113,42 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 				push_constant_size = sizeof(SceneState::PushConstant) - sizeof(SceneState::PushConstantUbershader);
 			}
 
+			if (pLODDraw || pBatch) {
+				const uint32_t nLevels = pLODDraw ? pLODDraw->nLevels : 1;
+				const uint32_t nOwners = pBatch ? pBatch->nOwners : 1;
+				SceneState::PushConstant stConstants = push_constant;
+				for (uint32_t nLevel = 0; nLevel < nLevels; ++nLevel) {
+					if (pBatch) {
+						stConstants.uv_offset = 0x40000000u | nOwners;
+						stConstants.multimesh_motion_vectors_current_offset = nLevel * nOwners;
+					} else {
+						stConstants.uv_offset = 0x80000000u | (pLODDraw->nFirstRow + nLevel);
+					}
+					RD::get_singleton()->draw_list_set_push_constant(draw_list, &stConstants, push_constant_size);
+					if (pLODDraw) {
+						const RID ridIndices = mesh_storage->mesh_surface_get_index_array(mesh_surface, pLODDraw->nFirstLOD + nLevel);
+						if (ridIndices.is_valid() && prev_index_array_rd != ridIndices) {
+							RD::get_singleton()->draw_list_bind_index_array(draw_list, ridIndices);
+						}
+						prev_index_array_rd = ridIndices;
+						const RID ridArgs = pBatch ? pBatch->ridArguments : p_params->pMultiMeshLOD->ridArguments;
+						const uint32_t nCommand = (pBatch ? 0 : pLODDraw->nFirstCommand) + nLevel;
+						RD::get_singleton()->draw_list_draw_indirect(draw_list, pLODDraw->bIndexed, ridArgs,
+								nCommand * RendererRD::GPUSceneRD::INDIRECT_STRIDE_BYTES, 1, 0);
+					} else {
+						RD::get_singleton()->draw_list_draw(draw_list, index_array_rd.is_valid(), pBatch->nInstances);
+					}
+				}
+				if (p_params->pLODRenderInfo) {
+					p_params->pLODRenderInfo[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME] += int(nLevels) - int(nOwners);
+				}
+				if (pBatch && bVerifyGPUScene) {
+					print_line(vformat("MultiMesh batch submitted pass=%d owners=%d draws=%d source_instances=%d indirect=%d",
+							int(p_pass_mode), nOwners, nLevels, pBatch->nInstances, int(pLODDraw != nullptr)));
+				}
+				i += nOwners - 1;
+				continue;
+			}
 			RD::get_singleton()->draw_list_set_push_constant(draw_list, &push_constant, push_constant_size);
 
 			uint32_t instance_count = surf->owner->instance_count > 1 ? surf->owner->instance_count : element_info.repeat;
@@ -902,6 +1163,13 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 					WARN_PRINT("Indirect draws are not supported when emulating point size.");
 				}
 				RD::get_singleton()->draw_list_draw(draw_list, false, mesh_storage->mesh_surface_get_vertex_count(mesh_surface), instance_count * 6);
+			} else if (pSceneDraw) {
+				if (p_params->ridGPUSceneArgs.is_valid()) {
+					RD::get_singleton()->draw_list_draw_indirect(draw_list, true, p_params->ridGPUSceneArgs, pSceneDraw->nArgsOffset, 1, 0);
+				} else {
+					RD::get_singleton()->draw_list_draw(draw_list, true, pSceneDraw->nCount);
+				}
+				++p_params->nGPUSceneDrawsSubmitted;
 			} else if (indirect) {
 				if (RSG::utilities->capturing_timestamps && !p_params->bSubmittedTerrain && IsNativeTerrainDraw(*surf)) {
 					p_params->bSubmittedTerrain = true;
@@ -912,7 +1180,7 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 			}
 		}
 
-		i += element_info.repeat - 1; //skip equal elements
+		i += (pSceneDraw ? pSceneDraw->nCount : element_info.repeat) - 1;
 	}
 
 	// Make the actual redraw request
@@ -1141,6 +1409,15 @@ void RenderForwardClustered::_render_list_with_draw_list(RenderListParameters *p
 	RD::FramebufferFormatID fb_format = RD::get_singleton()->framebuffer_get_format(p_framebuffer);
 	p_params->framebuffer_format = fb_format;
 	p_params->bSubmittedTerrain = false;
+	MultiMeshBatchView stBatches;
+	if (bMultiMeshBatching && !p_params->bUseResidentRows && p_params->view_count == 1 &&
+			get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_DISABLED &&
+			((p_params->pass_mode == PASS_MODE_COLOR && p_params->color_pass_flags == 0) ||
+					p_params->pass_mode == PASS_MODE_DEPTH || p_params->pass_mode == PASS_MODE_DEPTH_NORMAL_ROUGHNESS ||
+					p_params->pass_mode == PASS_MODE_DEPTH_NORMAL_ROUGHNESS_VOXEL_GI || p_params->pass_mode == PASS_MODE_SHADOW)) {
+		PrepareMultiMeshBatches(*p_params, stBatches);
+		p_params->pMultiMeshBatches = stBatches.mapDraws.is_empty() ? nullptr : &stBatches;
+	}
 
 	RD::DrawListID draw_list = RD::get_singleton()->draw_list_begin(p_framebuffer, p_draw_flags, p_clear_color_values, p_clear_depth_value, p_clear_stencil_value, p_region);
 	_render_list(draw_list, fb_format, p_params, 0, p_params->element_count);
@@ -1148,6 +1425,7 @@ void RenderForwardClustered::_render_list_with_draw_list(RenderListParameters *p
 	(void)RenderGpuDrivenTerrains(draw_list, fb_format, p_params, eTerrainList);
 #pragma endregion
 	RD::get_singleton()->draw_list_end();
+	p_params->pMultiMeshBatches = nullptr;
 	if (p_params->bSubmittedTerrain) {
 		if (p_params->pass_mode == PASS_MODE_COLOR) {
 			RENDER_TIMESTAMP("Forward Terrain Indirect");
@@ -1268,10 +1546,13 @@ void RenderForwardClustered::SceneState::grow_instance_buffer(RenderListType p_r
 	}
 }
 
-void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, int *p_render_info, uint32_t p_offset, int32_t p_max_elements, bool p_update_buffer) {
+bool RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, int *p_render_info, uint32_t p_offset, int32_t p_max_elements, bool p_update_buffer, bool bResident) {
 	RenderList *rl = &render_list[p_render_list];
 	uint32_t element_total = p_max_elements >= 0 ? uint32_t(p_max_elements) : rl->elements.size();
 
+	if (bResident && (p_render_list != RENDER_LIST_OPAQUE || p_offset != 0u || p_max_elements >= 0 || !p_update_buffer || element_total == 0u)) {
+		return false;
+	}
 	rl->element_info.resize(p_offset + element_total);
 
 	// If p_offset == 0, grow_instance_buffer resets and increment the buffer.
@@ -1291,18 +1572,42 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		}
 	}
 	const uint32_t nDataCount = p_offset + element_total + mapTerrain.size();
-	scene_state.grow_instance_buffer(p_render_list, nDataCount, p_offset != 0u);
-	if (!scene_state.curr_gpu_ptr[p_render_list] && nDataCount > 0u) {
-		// The old buffer was replaced for another larger one. We must start copying from scratch.
-		element_total += p_offset;
-		p_offset = 0u;
-		scene_state.curr_gpu_ptr[p_render_list] = reinterpret_cast<SceneState::InstanceData *>(scene_state.instance_buffer[p_render_list].map_raw_for_upload(0u));
+	LocalVector<uint32_t> arrDirtyRows;
+	if (bResident) {
+		if (!mapTerrain.is_empty()) {
+			return false;
+		}
+		constexpr uint32_t MAX_ROW_COUNT = UINT32_MAX / sizeof(SceneState::InstanceData);
+		uint32_t nRequiredRows = 0;
+		for (const GeometryInstanceSurfaceDataCache *pSurface : rl->elements) {
+			const uint32_t nSlot = pSurface->owner->nResidentSlot;
+			if (nSlot >= MAX_ROW_COUNT) {
+				return false;
+			}
+			nRequiredRows = MAX(nRequiredRows, nSlot + 1u);
+		}
+		LocalVector<SceneState::InstanceData> &arrRows = scene_state.arrResidentDrawRows;
+		if (nRequiredRows > arrRows.size()) {
+			const uint32_t nOldSize = arrRows.size();
+			const uint32_t nGrownSize = uint32_t(MIN(uint64_t(MAX_ROW_COUNT), uint64_t(nOldSize) * 2));
+			arrRows.resize(MAX(nRequiredRows, MAX(nGrownSize, 64u)));
+			memset(arrRows.ptr() + nOldSize, 0, (arrRows.size() - nOldSize) * sizeof(SceneState::InstanceData));
+		}
+	} else {
+		scene_state.grow_instance_buffer(p_render_list, nDataCount, p_offset != 0u);
+		if (!scene_state.curr_gpu_ptr[p_render_list] && nDataCount > 0u) {
+			// The old buffer was replaced for another larger one. We must start copying from scratch.
+			element_total += p_offset;
+			p_offset = 0u;
+			scene_state.curr_gpu_ptr[p_render_list] = reinterpret_cast<SceneState::InstanceData *>(scene_state.instance_buffer[p_render_list].map_raw_for_upload(0u));
+		}
 	}
 
-	if (p_render_info) {
+	if (p_render_info && !bResident) {
 		p_render_info[RSE::VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME] += element_total;
 	}
 
+	uint32_t nResidentDrawCalls = 0;
 	// Color lists may contain the same mesh in different opaque, motion, or alpha passes.
 	const bool color_list = p_render_list == RENDER_LIST_OPAQUE || p_render_list == RENDER_LIST_MOTION || p_render_list == RENDER_LIST_ALPHA;
 	uint32_t repeats = 0;
@@ -1311,7 +1616,7 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		GeometryInstanceSurfaceDataCache *surface = rl->elements[i + p_offset];
 		GeometryInstanceForwardClustered *inst = surface->owner;
 
-		SceneState::InstanceData instance_data;
+		SceneState::InstanceData instance_data = {};
 
 		if (likely(inst->store_transform_cache)) {
 			RendererRD::MaterialStorage::store_transform_transposed_3x4(inst->transform, instance_data.transform);
@@ -1362,7 +1667,15 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		instance_data.material_feedback_index = material_feedback_index;
 		instance_data.set_uv_scale(uv_scale);
 
-		scene_state.curr_gpu_ptr[p_render_list][i + p_offset] = instance_data;
+		if (bResident) {
+			SceneState::InstanceData &stRow = scene_state.arrResidentDrawRows[inst->nResidentSlot];
+			if (memcmp(&stRow, &instance_data, sizeof(instance_data)) != 0) {
+				stRow = instance_data;
+				arrDirtyRows.push_back(inst->nResidentSlot);
+			}
+		} else {
+			scene_state.curr_gpu_ptr[p_render_list][i + p_offset] = instance_data;
+		}
 
 		const bool cant_repeat = instance_data.flags & INSTANCE_DATA_FLAG_MULTIMESH || inst->mesh_instance.is_valid();
 
@@ -1377,7 +1690,9 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 				}
 			}
 			repeats = 1;
-			if (p_render_info) {
+			if (bResident) {
+				++nResidentDrawCalls;
+			} else if (p_render_info) {
 				p_render_info[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME]++;
 			}
 		}
@@ -1400,6 +1715,18 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		}
 	}
 
+	if (bResident) {
+		const Span<uint8_t> arrRows = scene_state.arrResidentDrawRows.span().reinterpret<uint8_t>();
+		if (!stGPUScene.UpdateResidentDrawRows(arrRows, sizeof(SceneState::InstanceData), arrDirtyRows)) {
+			return false;
+		}
+		if (p_render_info) {
+			p_render_info[RSE::VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME] += element_total;
+			p_render_info[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME] += nResidentDrawCalls;
+		}
+		return true;
+	}
+
 	for (const KeyValue<RID, uint32_t> &stEntry : mapTerrain) {
 		SceneState::InstanceData stInstance = {};
 		RendererRD::MaterialStorage::store_transform_transposed_3x4(Transform3D(), stInstance.transform);
@@ -1416,6 +1743,7 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 	if (p_update_buffer && nDataCount > 0u) {
 		RenderingDevice::get_singleton()->buffer_flush(scene_state.instance_buffer[p_render_list]._get(0u));
 	}
+	return true;
 }
 
 _FORCE_INLINE_ static uint32_t _indices_to_primitives(RSE::PrimitiveType p_primitive, uint32_t p_indices) {
@@ -2539,7 +2867,49 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	render_list[RENDER_LIST_ALPHA].sort_by_reverse_depth_and_priority();
 
 	int *render_info = p_render_data->render_info ? p_render_data->render_info->info[RSE::VIEWPORT_RENDER_INFO_TYPE_VISIBLE] : (int *)nullptr;
-	_fill_instance_data(RENDER_LIST_OPAQUE, render_info);
+	const int nInitialObjects = render_info ? render_info[RSE::VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME] : 0;
+	const int nInitialDraws = render_info ? render_info[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME] : 0;
+	uint32_t nDirtyBounds = 0;
+	uint64_t nDrawBytes = 0;
+	bool bResidentRows = false;
+	RenderList &stOpaque = render_list[RENDER_LIST_OPAQUE];
+	const auto fnRestoreVisibleRows = [&]() {
+		const Vector<Plane> arrPlanes = p_render_data->scene_data->cam_projection.get_projection_planes(p_render_data->scene_data->cam_transform);
+		uint32_t nKept = 0;
+		for (GeometryInstanceSurfaceDataCache *pSurface : stOpaque.elements) {
+			const AABB &stBounds = pSurface->owner->transformed_aabb;
+			bool bVisible = true;
+			for (const Plane &stPlane : arrPlanes) {
+				if (stPlane.distance_to(stBounds.get_support(-stPlane.normal)) >= 0.0) {
+					bVisible = false;
+					break;
+				}
+			}
+			if (bVisible) {
+				stOpaque.elements[nKept++] = pSurface;
+			} else if (render_info) {
+				render_info[RSE::VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME] -= RendererRD::MeshStorage::get_singleton()->GetSurfaceIndexCount(pSurface->surface, 0) / 3;
+			}
+		}
+		stOpaque.elements.resize(nKept);
+		if (render_info) {
+			render_info[RSE::VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME] = nInitialObjects;
+			render_info[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME] = nInitialDraws;
+		}
+	};
+	if (p_render_data->scene_data->bResidentGeometry && !stOpaque.elements.is_empty()) {
+		if (PublishResidentBounds(nDirtyBounds)) {
+			const uint64_t nBefore = stGPUScene.GetResidentDrawUploadBytes();
+			bResidentRows = _fill_instance_data(RENDER_LIST_OPAQUE, render_info, 0, -1, true, true);
+			nDrawBytes = stGPUScene.GetResidentDrawUploadBytes() - nBefore;
+		}
+		if (!bResidentRows) {
+			fnRestoreVisibleRows();
+		}
+	}
+	if (!bResidentRows) {
+		_fill_instance_data(RENDER_LIST_OPAQUE, render_info);
+	}
 	_fill_instance_data(RENDER_LIST_MOTION, render_info);
 	_fill_instance_data(RENDER_LIST_ALPHA, render_info);
 
@@ -2739,6 +3109,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	SceneShaderForwardClustered::ShaderSpecialization base_specialization = scene_shader.default_specialization;
 	base_specialization.use_depth_fog = p_render_data->environment.is_valid() && environment_get_fog_mode(p_render_data->environment) == RSE::EnvironmentFogMode::ENV_FOG_MODE_DEPTH;
 
+	MultiMeshLODView stMultiMeshLOD;
+	const bool bCullMultiMeshView = bMultiMeshCulling && p_render_data->scene_data->taa_jitter == Vector2() &&
+			rb_data.is_valid() && !is_reflection_probe && !is_multiview;
+	if ((bCullMultiMeshView || (bMultiMeshLOD && p_render_data->scene_data->screen_mesh_lod_threshold > 0.0f)) &&
+			!bResidentRows && !is_reflection_probe && !is_multiview && get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
+		PrepareMultiMeshLOD(stOpaque.elements.span(), p_render_data->scene_data->main_cam_transform.origin, p_render_data->scene_data->cam_orthogonal,
+				p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, stMultiMeshLOD,
+				bCullMultiMeshView ? p_render_data->scene_data : nullptr, stOpaque.element_info.ptr());
+	}
 	if (depth_pre_pass) { //depth pre pass
 		bool needs_pre_resolve = _needs_post_prepass_render(p_render_data, using_sdfgi || using_voxelgi);
 		if (needs_pre_resolve) {
@@ -2756,10 +3135,11 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 		RD::get_singleton()->draw_command_begin_label("Render Depth Pre-Pass");
 
-		RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, nullptr, is_multiview, RID(), samplers, depth_prepass_uniform_buffer_index);
+		RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, nullptr, is_multiview, RID(), samplers, depth_prepass_uniform_buffer_index, false, RID(), RID(), stMultiMeshLOD.ridRows);
 
 		bool finish_depth = using_ssao || using_ssil || using_sdfgi || using_voxelgi || ce_pre_opaque_resolved_depth || ce_post_opaque_resolved_depth;
 		RenderListParameters render_list_params(render_list[RENDER_LIST_OPAQUE].elements.ptr(), render_list[RENDER_LIST_OPAQUE].element_info.ptr(), render_list[RENDER_LIST_OPAQUE].elements.size(), reverse_cull, depth_pass_mode, 0, rb_data.is_null(), p_render_data->directional_light_soft_shadows, rp_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization, !is_reflection_probe);
+		render_list_params.pMultiMeshLOD = stMultiMeshLOD.mapDraws.is_empty() ? nullptr : &stMultiMeshLOD;
 		_render_list_with_draw_list(&render_list_params, depth_framebuffer, RD::DrawFlags(needs_pre_resolve ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_ALL), depth_pass_clear, 0.0f, 0u, p_render_data->render_region);
 
 		RD::get_singleton()->draw_command_end_label();
@@ -2823,7 +3203,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 	uint32_t opaque_pass_uniform_buffer_index = _setup_environment(p_render_data, is_reflection_probe, screen_size, screen_size, p_default_bg_color, true, using_motion_pass, false, ridScreenAo.is_valid(), pre_opaque_effects.ssil_ready, pre_opaque_effects.ssr_color.is_valid(), pre_opaque_effects.ssr_mip.is_valid());
 
-	RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, p_render_data, is_multiview, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true);
+	RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, p_render_data, is_multiview, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true, RID(), RID(), stMultiMeshLOD.ridRows);
 
 	{
 		bool render_motion_pass = !render_list[RENDER_LIST_MOTION].elements.is_empty();
@@ -2962,7 +3342,67 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 					RENDER_TIMESTAMP("Forward Reflection Probe Capture");
 				}
 				RENDER_TIMESTAMP("Forward Opaque");
-				_render_list_with_draw_list(&render_list_params, opaque_framebuffer, RD::DrawFlags(load_color ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_COLOR_ALL) | (depth_pre_pass ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_DEPTH), c, 0.0f, 0u, p_render_data->render_region);
+				render_list_params.pLODRenderInfo = render_info;
+				render_list_params.pMultiMeshLOD = stMultiMeshLOD.mapDraws.is_empty() ? nullptr : &stMultiMeshLOD;
+				RendererRD::GPUSceneRD::View stGPUSceneView;
+				LocalVector<GPUSceneDraw> arrGPUSceneDraws;
+				uint32_t nLegacyRuns = 0;
+#ifndef REAL_T_IS_DOUBLE
+				if ((bGPUSceneBatching || bGPUSceneCulling || bResidentRows) && !is_reflection_probe &&
+						!is_multiview && !use_msaa && !motion_vectors_required && opaque_color_pass_flags == 0 &&
+						get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_DISABLED && p_render_data->scene_data->taa_jitter == Vector2() &&
+						PrepareGPUScene(render_list_params, *p_render_data, arrGPUSceneDraws, stGPUSceneView, nLegacyRuns, bResidentRows)) {
+					RID ridPass = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, p_render_data, false, radiance_texture, samplers,
+							opaque_pass_uniform_buffer_index, true, stGPUSceneView.ridRemap, bResidentRows ? stGPUScene.GetResidentDrawRows() : RID(), stMultiMeshLOD.ridRows);
+					if (RD::get_singleton()->uniform_set_is_valid(ridPass)) {
+						render_list_params.render_pass_uniform_set = ridPass;
+						render_list_params.pGPUSceneDraws = arrGPUSceneDraws.ptr();
+						render_list_params.bUseResidentRows = bResidentRows;
+						if (bGPUSceneCulling || bResidentRows) {
+							render_list_params.ridGPUSceneArgs = stGPUSceneView.ridArguments;
+						}
+					}
+				}
+#endif
+				if (bResidentRows && !render_list_params.pGPUSceneDraws) {
+					fnRestoreVisibleRows();
+					_fill_instance_data(RENDER_LIST_OPAQUE, render_info);
+					render_list_params.elements = stOpaque.elements.ptr();
+					render_list_params.element_info = stOpaque.element_info.ptr();
+					render_list_params.element_count = stOpaque.elements.size();
+					render_list_params.render_pass_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, p_render_data, false, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true, RID(), RID(), stMultiMeshLOD.ridRows);
+				}
+				const BitField<RD::DrawFlags> eOpaqueFlags = RD::DrawFlags(load_color ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_COLOR_ALL) | (depth_pre_pass ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_DEPTH);
+				const bool bRefineMultiMesh = bGPUSceneHZB && depth_pre_pass && bCullMultiMeshView && stMultiMeshLOD.bHasHZBCandidates &&
+						!use_msaa && !motion_vectors_required && opaque_color_pass_flags == 0;
+				const HZBColorPass stHZBPass{ opaque_framebuffer, radiance_texture, opaque_pass_uniform_buffer_index, eOpaqueFlags,
+					depth_pre_pass, bRefineMultiMesh, render_list_params.pGPUSceneDraws ? stGPUSceneView.ridRemap : RID() };
+				const bool bDrewHZBPass = bGPUSceneHZB && (render_list_params.ridGPUSceneArgs.is_valid() || bRefineMultiMesh) &&
+						DrawHZBColor(stHZBPass, c, *p_render_data, samplers, render_list_params, arrGPUSceneDraws);
+				if (!bDrewHZBPass) {
+					_render_list_with_draw_list(&render_list_params, opaque_framebuffer, eOpaqueFlags, c, 0.0f, 0u, p_render_data->render_region);
+					VerifyMultiMeshColor(render_list_params.pMultiMeshLOD, false);
+				}
+				if (render_list_params.pGPUSceneDraws && render_info) {
+					// _fill_instance_data counted the original runs before the color pass was prepared.
+					render_info[RSE::VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME] -= int(nLegacyRuns - render_list_params.nGPUSceneDrawsSubmitted);
+				}
+				if (render_list_params.pGPUSceneDraws && bVerifyGPUScene && !bDrewHZBPass) {
+					uint32_t nCandidates = 0;
+					for (const GPUSceneDraw &stDraw : arrGPUSceneDraws) {
+						nCandidates += stDraw.nCount;
+					}
+					if (bResidentRows) {
+						RD::get_singleton()->buffer_get_data_async(stGPUSceneView.ridArguments,
+								callable_mp_static(&RenderForwardClustered::ReportResidentScene).bind(nCandidates, nDirtyBounds, nDrawBytes));
+					} else {
+						RD::get_singleton()->buffer_get_data_async(stGPUSceneView.ridArguments,
+								callable_mp_static(&RenderForwardClustered::ReportGPUScene).bind(nLegacyRuns, nCandidates, render_list_params.nGPUSceneDrawsSubmitted));
+					}
+				}
+				if (stGPUSceneView.ridRemap.is_valid()) {
+					stGPUScene.Release(stGPUSceneView);
+				}
 			}
 		}
 
@@ -2986,9 +3426,11 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 			RENDER_TIMESTAMP("Render Motion Pass");
 
-			rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_MOTION, p_render_data, is_multiview, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true);
+			rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_MOTION, p_render_data, is_multiview, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true, RID(), RID(), stMultiMeshLOD.ridRows);
 
 			RenderListParameters render_list_params(render_list[RENDER_LIST_MOTION].elements.ptr(), render_list[RENDER_LIST_MOTION].element_info.ptr(), render_list[RENDER_LIST_MOTION].elements.size(), reverse_cull, PASS_MODE_COLOR, color_pass_flags, rb_data.is_null(), p_render_data->directional_light_soft_shadows, rp_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization, !is_reflection_probe);
+			render_list_params.pLODRenderInfo = render_info;
+			render_list_params.pMultiMeshLOD = stMultiMeshLOD.mapDraws.is_empty() ? nullptr : &stMultiMeshLOD;
 			_render_list_with_draw_list(&render_list_params, color_framebuffer);
 
 			RD::get_singleton()->draw_command_end_label();
@@ -3665,6 +4107,9 @@ void RenderForwardClustered::_render_shadow_append(RID p_framebuffer, const Page
 
 		shadow_pass.rp_uniform_set = RID(); //will be filled later when instance buffer is complete
 		shadow_pass.screen_mesh_lod_threshold = scene_data.screen_mesh_lod_threshold;
+		shadow_pass.vLODCamera = scene_data.main_cam_transform.origin;
+		shadow_pass.bLODOrthogonal = scene_data.cam_orthogonal;
+		shadow_pass.pLODRenderInfo = p_render_info ? p_render_info->info[RSE::VIEWPORT_RENDER_INFO_TYPE_SHADOW] : nullptr;
 		shadow_pass.lod_distance_multiplier = scene_data.lod_distance_multiplier;
 
 		shadow_pass.framebuffer = p_framebuffer;
@@ -3702,6 +4147,17 @@ void RenderForwardClustered::_render_shadow_end() {
 					shadow_pass.pass_mode == PASS_MODE_SHADOW_DP, shadow_pass.arrTerrainBuffers);
 		}
 		RenderListParameters render_list_parameters(render_list[RENDER_LIST_SECONDARY].elements.ptr() + shadow_pass.element_from, render_list[RENDER_LIST_SECONDARY].element_info.ptr() + shadow_pass.element_from, shadow_pass.element_count, shadow_pass.flip_cull, shadow_pass.pass_mode, 0, true, false, shadow_pass.rp_uniform_set, false, Vector2(), shadow_pass.lod_distance_multiplier, shadow_pass.screen_mesh_lod_threshold, 1, shadow_pass.element_from);
+		MultiMeshLODView stShadowLOD;
+		if (bMultiMeshLOD && shadow_pass.screen_mesh_lod_threshold > 0.0f && shadow_pass.element_count) {
+			PrepareMultiMeshLOD(Span<GeometryInstanceSurfaceDataCache *>(render_list_parameters.elements, shadow_pass.element_count),
+					shadow_pass.vLODCamera, shadow_pass.bLODOrthogonal, shadow_pass.lod_distance_multiplier, shadow_pass.screen_mesh_lod_threshold, stShadowLOD);
+			if (!stShadowLOD.mapDraws.is_empty()) {
+				render_list_parameters.pMultiMeshLOD = &stShadowLOD;
+				render_list_parameters.pLODRenderInfo = shadow_pass.pLODRenderInfo;
+				render_list_parameters.render_pass_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_SECONDARY, nullptr, false, RID(),
+						RendererRD::MaterialStorage::get_singleton()->samplers_rd_get_default(), shadow_pass.uniform_buffer_index, false, RID(), RID(), stShadowLOD.ridRows);
+			}
+		}
 		_render_list_with_draw_list(&render_list_parameters, shadow_pass.framebuffer, shadow_pass.clear_depth ? RD::DRAW_CLEAR_DEPTH : RD::DRAW_DEFAULT_ALL, Vector<Color>(), 0.0f, 0, shadow_pass.rect, RENDER_LIST_SECONDARY);
 	}
 
@@ -4179,7 +4635,7 @@ void RenderForwardClustered::_update_render_base_uniform_set() {
 	}
 }
 
-RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas) {
+RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, RID ridVisible, RID ridResidentRows, RID ridMultiMeshLOD) {
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
 
@@ -4591,6 +5047,16 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 	}
 #endif // MODULE_TEXTURE_STREAMING_ENABLED
 
+	if (bGPUSceneBatching || bGPUSceneCulling || bResidentCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 39, ridVisible.is_valid() ? ridVisible : scene_shader.default_vec4_xform_buffer));
+	}
+	if (bMultiMeshLOD || bMultiMeshCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 41, ridMultiMeshLOD.is_valid() ? ridMultiMeshLOD : scene_shader.default_vec4_xform_buffer));
+	}
+	if (bResidentCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 40,
+				ridResidentRows.is_valid() ? ridResidentRows : scene_shader.default_vec4_xform_buffer));
+	}
 	return UniformSetCacheRD::get_singleton()->get_cache_vec(scene_shader.get_default_shader_rd(is_multiview), RENDER_PASS_UNIFORM_SET, uniforms);
 }
 
@@ -4805,6 +5271,15 @@ RID RenderForwardClustered::_setup_sdfgi_render_pass_uniform_set(RID p_albedo_te
 		uniforms.push_back(u);
 	}
 
+	if (bGPUSceneBatching || bGPUSceneCulling || bResidentCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 39, scene_shader.default_vec4_xform_buffer));
+	}
+	if (bMultiMeshLOD || bMultiMeshCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 41, scene_shader.default_vec4_xform_buffer));
+	}
+	if (bResidentCulling) {
+		uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 40, scene_shader.default_vec4_xform_buffer));
+	}
 	if (scene_shader.default_shader_sdfgi_rd.is_null()) {
 		// The variant for SDF from the default material should only be retrieved when SDFGI is required.
 		ERR_FAIL_NULL_V(scene_shader.default_material_shader_ptr, RID());
@@ -5798,6 +6273,9 @@ void RenderForwardClustered::GeometryInstanceForwardClustered::set_lightmap_capt
 void RenderForwardClustered::geometry_instance_free(RenderGeometryInstance *p_geometry_instance) {
 	GeometryInstanceForwardClustered *ginstance = static_cast<GeometryInstanceForwardClustered *>(p_geometry_instance);
 	ERR_FAIL_NULL(ginstance);
+	if (ginstance->nResidentSlot != UINT32_MAX) {
+		arrFreeResidentSlots.push_back(ginstance->nResidentSlot);
+	}
 	if (ginstance->lightmap_sh != nullptr) {
 		geometry_instance_lightmap_sh.free(ginstance->lightmap_sh);
 	}
@@ -5953,6 +6431,39 @@ RenderForwardClustered::RenderForwardClustered() {
 		strDefines += "\n#define MAX_DIRECTIONAL_LIGHT_DATA_STRUCTS " + itos(MAX_DIRECTIONAL_LIGHTS) + "\n";
 
 		bDeferredRequested = int(GLOBAL_GET("rendering/renderer/forward_plus/opaque_shading")) == 1;
+#ifndef REAL_T_IS_DOUBLE
+		const String strDriver = OS::get_singleton()->get_current_rendering_driver_name();
+		if (!bDeferredRequested && (strDriver == "vulkan" || strDriver == "d3d12")) {
+			bMultiMeshBatching = GLOBAL_GET("rendering/renderer/forward_plus/multimesh_batching");
+			bMultiMeshLOD = GLOBAL_GET("rendering/renderer/forward_plus/multimesh_gpu_lod");
+			bMultiMeshCulling = GLOBAL_GET("rendering/renderer/forward_plus/multimesh_gpu_culling");
+			const float fDistance = GLOBAL_GET("rendering/renderer/forward_plus/multimesh_instance_cull_distance");
+			fMultiMeshCullDistance = Math::is_finite(fDistance) && fDistance > 0.0f ? fDistance : 0.0f;
+			bGPUSceneBatching = GLOBAL_GET("rendering/renderer/forward_plus/gpu_scene_batching");
+			bGPUSceneCulling = GLOBAL_GET("rendering/renderer/forward_plus/gpu_scene_culling");
+			bResidentCulling = GLOBAL_GET("rendering/renderer/forward_plus/gpu_scene_resident_culling");
+			bGPUSceneHZB = GLOBAL_GET("rendering/renderer/forward_plus/gpu_scene_hzb");
+		}
+#endif
+		bVerifyGPUScene = OS::get_singleton()->get_environment("GODOT_GPU_SCENE_VERIFY") == "1";
+		bHZBSplitOnly = OS::get_singleton()->get_environment("GODOT_GPU_SCENE_HZB_SPLIT_ONLY") == "1";
+		bGPUSceneCPUReference = OS::get_singleton()->get_environment("GODOT_GPU_SCENE_CPU_REFERENCE") == "1";
+		if (bVerifyGPUScene && bGPUSceneCulling && bGPUSceneCPUReference) {
+			print_line("GPUScene CPU reference");
+		}
+		if (bMultiMeshBatching) {
+			strDefines += "\n#define ENABLE_MULTIMESH_BATCH\n";
+		}
+		if (bMultiMeshLOD || bMultiMeshCulling) {
+			strDefines += "\n#define ENABLE_MULTIMESH_LOD\n";
+		}
+		if (bGPUSceneBatching || bGPUSceneCulling || bResidentCulling) {
+			strDefines += "\n#define ENABLE_GPU_SCENE\n";
+		}
+		if (bResidentCulling) {
+			strDefines += "\n#define ENABLE_RESIDENT_GPU_SCENE\n";
+		}
+
 		bForceVertexShading = GLOBAL_GET("rendering/shading/overrides/force_vertex_shading");
 		if (bForceVertexShading) {
 			strDefines += "\n#define USE_VERTEX_LIGHTING\n";
@@ -6102,6 +6613,17 @@ RenderForwardClustered::RenderForwardClustered() {
 }
 
 RenderForwardClustered::~RenderForwardClustered() {
+	for (MultiMeshBatchCache &stEntry : arrMultiMeshBatchCache) {
+		if (stEntry.ridAtlas.is_valid()) {
+			RD::get_singleton()->free_rid(stEntry.ridAtlas);
+		}
+	}
+	if (ridMultiMeshBatchVersion.is_valid()) {
+		stMultiMeshBatchShader.version_free(ridMultiMeshBatchVersion);
+	}
+	if (ridMultiMeshLODVersion.is_valid()) {
+		stMultiMeshLODShader.version_free(ridMultiMeshLODVersion);
+	}
 	if (pTerrainGpuDriven != nullptr) {
 		memdelete(pTerrainGpuDriven);
 		pTerrainGpuDriven = nullptr;
