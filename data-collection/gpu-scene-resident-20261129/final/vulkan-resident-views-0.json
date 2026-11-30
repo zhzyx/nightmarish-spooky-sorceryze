@@ -1,0 +1,344 @@
+{
+  "driver": "vulkan",
+  "fixture": "views",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "initial": {
+    "left_-1.0": "000000",
+    "left_1.0": "ff0000",
+    "left_4.1": "ffffff",
+    "right_-1.0": "000000",
+    "right_1.0": "00ff00",
+    "right_4.1": "ffffff"
+  },
+  "method": "forward_plus",
+  "transferred": {
+    "left_-1.0": "000000",
+    "left_1.0": "000000",
+    "left_4.1": "ffffff",
+    "right_-1.0": "ff0000",
+    "right_1.0": "00ff00",
+    "right_4.1": "ffffff"
+  },
+  "started_utc": "2026-11-29T09:00:21.058570+00:00",
+  "finished_utc": "2026-11-29T09:00:23.597427+00:00",
+  "png_sha256": {
+    "initial-left": "12a34c9f457c9019f6e10a51b52c71f82187e340fd8c5d45e6c07a8d51e32068",
+    "initial-right": "da015623bfadcf18fe37522daaed8c32f0422c1f542e6a7b746aa6ff95ecffdc",
+    "transferred-left": "6893de3842841f288479837550b046e71566e6719244ed0b8652fe2aca391384",
+    "transferred-right": "cfa8454238a0a6812bae923fe4c81b91e234a49184a4d75c39bfb9e8577ccfe1"
+  },
+  "resident_stats": [
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 64,
+      "draw_bytes": 11264
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 13,
+      "draw_bytes": 2288
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 2288
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 2288
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 2288
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 2288
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 13,
+      "visible": 5,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 1,
+      "draw_bytes": 176
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 176
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 176
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 12,
+      "visible": 4,
+      "dirty": 0,
+      "draw_bytes": 0
+    },
+    {
+      "candidates": 14,
+      "visible": 6,
+      "dirty": 0,
+      "draw_bytes": 0
+    }
+  ]
+}

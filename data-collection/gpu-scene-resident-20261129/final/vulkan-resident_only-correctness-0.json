@@ -1,0 +1,722 @@
+{
+  "driver": "vulkan",
+  "fixture": "correctness",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "method": "forward_plus",
+  "stages": {
+    "camera2": {
+      "moving_new": "ff00ff"
+    },
+    "created": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "00ff00",
+      "moving_old": "ff00ff",
+      "near": "ff0000",
+      "removed": "00ffff",
+      "replacement": "000000"
+    },
+    "deleted": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "000000",
+      "moving_old": "000000",
+      "near": "ff0000",
+      "removed": "000000",
+      "replacement": "000000"
+    },
+    "hidden": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "000000",
+      "moving_old": "000000",
+      "near": "ff0000",
+      "removed": "00ffff",
+      "replacement": "000000"
+    },
+    "moved": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "00ff00",
+      "moving_old": "000000",
+      "near": "ff0000",
+      "removed": "00ffff",
+      "replacement": "000000"
+    },
+    "replaced": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "000000",
+      "moving_old": "000000",
+      "near": "ff0000",
+      "removed": "000000",
+      "replacement": "ffff00"
+    },
+    "restored": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "00ff00",
+      "moving_old": "ff00ff",
+      "near": "ff0000",
+      "removed": "000000",
+      "replacement": "ffff00"
+    },
+    "steady": {
+      "boundary": "ffffff",
+      "far": "0000ff",
+      "hidden": "00ff00",
+      "moving_old": "ff00ff",
+      "near": "ff0000",
+      "removed": "00ffff",
+      "replacement": "000000"
+    }
+  },
+  "started_utc": "2026-11-29T09:00:06.134140+00:00",
+  "finished_utc": "2026-11-29T09:00:08.591231+00:00",
+  "png_sha256": {
+    "created": "f0494c20cf303909c9ae11bd69f548a7fcf09aacc004e620c93c541f5e9fadcf",
+    "steady": "f0494c20cf303909c9ae11bd69f548a7fcf09aacc004e620c93c541f5e9fadcf",
+    "moved": "a6755d06dde602a9b09294fc78a067538b4da761e43c08c854f83b120e774b1c",
+    "hidden": "f732f6594aa53038d379824890f4e550131a58ec9cf21ec6e7a350bfe9a47e85",
+    "deleted": "ce479fe5ab238294da7937b2a1afb5f6023a5ed6df5b23287cf409fde8fc0a43",
+    "replaced": "cd54b2365faae7ff5fd1739d903f4afb7bec415e49a5974bd470dfb0069152fe",
+    "camera2": "92be30f093fb3ab33de0f8e2110e8c90ce31d6125f391ede384d0f601a6cb535",
+    "restored": "05ff5a3f47687f52475d50fc9e66710f7c62544a8d6897efb98c7dc1fb04f64f"
+  },
+  "resident_stats": {
+    "created": [
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 102,
+        "draw_bytes": 17952
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 17952
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 17952
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "steady": [
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "moved": [
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 101,
+        "visible": 37,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "hidden": [
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "deleted": [
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 99,
+        "visible": 35,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "replaced": [
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 1,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 100,
+        "visible": 36,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "camera2": [
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 1,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 1,
+        "visible": 1,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ],
+    "restored": [
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 1,
+        "draw_bytes": 352
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 176
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 352
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      },
+      {
+        "candidates": 102,
+        "visible": 38,
+        "dirty": 0,
+        "draw_bytes": 0
+      }
+    ]
+  }
+}

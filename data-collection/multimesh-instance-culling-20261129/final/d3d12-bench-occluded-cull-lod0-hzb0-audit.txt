@@ -1,0 +1,45 @@
+Godot Engine v4.8.beta.custom_build.aab89dc65 (2026-11-25 02:54:00 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+
+MM_SETTINGS true false false 0.0
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MM_DONE d3d12 NVIDIA GeForce RTX 2070 SUPER
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049
+MultiMesh GPU LOD counts=2049
+MultiMesh culling phase=base counts=2049

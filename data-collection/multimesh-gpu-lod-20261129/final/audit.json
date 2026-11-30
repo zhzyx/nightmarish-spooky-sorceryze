@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "de9d633bf4425d12f60e4cc151d74bb4e9bb40646c25d0d58b454f30fd0c7ffe",
+  "counts": {
+    "vulkan-near": [
+      4096,
+      0,
+      0
+    ],
+    "vulkan-mixed": [
+      1024,
+      1024,
+      2048
+    ],
+    "d3d12-near": [
+      4096,
+      0,
+      0
+    ],
+    "d3d12-mixed": [
+      1024,
+      1024,
+      2048
+    ]
+  }
+}

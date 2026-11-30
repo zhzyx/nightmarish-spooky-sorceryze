@@ -1,0 +1,66 @@
+{
+  "request_id": "godot-forward-plus-gpu-scene-20261201",
+  "issue_number": 2263,
+  "issue_url": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2263",
+  "origin_main_base": "a7e9a766838300451fb96a0bad74b3c6e909aef7",
+  "tree_before_recording_acceptance": "9d62052e97a12586a5c24a887f7140d987ef8071",
+  "editor_sha256": "54337f54c0857a6b961df33c77edea29e723e5cff7ac54ff1e5dedadc23410d1",
+  "environment": {
+    "os": "Windows 10",
+    "cpu": "AMD Ryzen 9 5950X",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "renderers": [
+      "Vulkan",
+      "D3D12"
+    ]
+  },
+  "build": "py -3.11 -m SCons platform=windows target=editor arch=x86_64 d3d12=yes vulkan=yes accesskit=no debug_symbols=no extra_suffix=gpuscene -j20",
+  "verification": {
+    "forward": "passed",
+    "forward-lod": "passed",
+    "hzb": "passed",
+    "hzb-fallback": "passed",
+    "multimesh-batching": "passed",
+    "multimesh-culling": "passed",
+    "multimesh-lod": "passed",
+    "resident": "passed"
+  },
+  "hzbculling_opt_out": {
+    "vulkan": {
+      "a_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      },
+      "b_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      }
+    },
+    "d3d12": {
+      "a_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      },
+      "b_hzb-ignore-occlusion": {
+        "rejected": 297,
+        "rejected_with_opt_out": 296
+      }
+    }
+  },
+  "review": {
+    "role": "independent read-only rendering review",
+    "reviewer": "mmc_astra",
+    "initial_finding": "Ordinary and resident HZB ignored the per-instance occlusion opt-out.",
+    "disposition": "Resolved and independently rechecked. GPU regression asserts identical pixels and one additional survivor for both paths."
+  },
+  "reports_sha256": {
+    "hzb-d3d12-correctness-summary.json": "3d1bf39990b433d86d7fe780354fa48e2b050e9c888d70bf38669c5ddf907df9",
+    "hzb-vulkan-correctness-summary.json": "303ed171da1d6307ab33af873d41d3a67e9c759c9217c74082c9af7086eb1337",
+    "hzb-fallback-d3d12-fallback-summary.json": "4827570bc568da145dfb3c3c3b87f866e4a10e0070273dd8268f5edbe56ab926",
+    "hzb-fallback-vulkan-fallback-summary.json": "4827570bc568da145dfb3c3c3b87f866e4a10e0070273dd8268f5edbe56ab926",
+    "multimesh-batching-results.json": "ae6d48009bcbaa1b2d7700ac845a63568dda1c45ecc69a45dc7abf44d0bea76f",
+    "multimesh-culling-d3d12-verification.json": "9aaf8940977a81c200a9ccd268216c694d53c91c62d1006cec136e590343befa",
+    "multimesh-culling-vulkan-verification.json": "9aaf8940977a81c200a9ccd268216c694d53c91c62d1006cec136e590343befa",
+    "multimesh-lod-summary.json": "8ad3b366f3ba5b01ba271461df06d81f8a20123f96f2d5d67d23c5f4f14df851"
+  }
+}

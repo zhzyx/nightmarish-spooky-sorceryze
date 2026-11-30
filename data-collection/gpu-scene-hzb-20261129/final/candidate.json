@@ -1,0 +1,26 @@
+{
+  "exe": "bin/godot.windows.editor.x86_64.exe",
+  "sha256": "f6bbee5cb5727a880616b3148f8a0df79bb08cb705504c1a822fc9fc31b7817c",
+  "base_git": "aab89dc65247612104c8e2ee951410968a91b57a",
+  "working_tree_contains_uncommitted_gpu_scene": true,
+  "platform": "Windows 10 Pro 10.0.19045 x86_64",
+  "cpu": "AMD Ryzen 9 5950X",
+  "device": "NVIDIA GeForce RTX 2070 SUPER",
+  "driver_version": "32.0.15.9159",
+  "renderer": "Forward+",
+  "apis": [
+    "Vulkan",
+    "D3D12"
+  ],
+  "scons": "py -3.11 -m SCons platform=windows target=editor arch=x86_64 tests=yes accesskit=no d3d12=yes angle=no -j12 bin/godot.windows.editor.x86_64.exe",
+  "source_sha256": {
+    "servers/rendering/rendering_server.cpp": "7ee113f8a2f88391a1351ca95d32f354aea1adfb27ff85bc2f041d0b4566578f",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h": "703adbc3138140ae812916abdc98cd5844c3c1b20fb42ed5f604f12a72e03da5",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp": "5b636adf7596a258ae50ce4088c73868e5dc74a645dc33fddcdd597ff5696148",
+    "servers/rendering/renderer_rd/forward_clustered/GPUSceneRD.h": "754044458bee91789f2e2e408680f955879b6686bdff6f0c9f4b2d2ac3f57349",
+    "servers/rendering/renderer_rd/forward_clustered/GPUSceneRD.cpp": "86dfd06db88c225acc8b53d6664a20cfb0fcdba7c4906ce100a66c003105a772",
+    "servers/rendering/renderer_rd/forward_clustered/GPUSceneHZBForward.cpp": "f10a54734c4e4763dcc5b24122aee2fe6f80b26123be7e6385445d5fbb9bbfd4",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/gpu_scene_cull.glsl": "03ee9605df635a39e19aa2e0f0aabc7c28d4bd6364c09f8f88f88ba0db5e96c1",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/gpu_scene_hzb.glsl": "32b238e2b2cf15a1a38cc69ca9f4977719558a9876e560fe8a1fa5d7141428d3"
+  }
+}

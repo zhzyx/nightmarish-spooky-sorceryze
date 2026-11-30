@@ -127,6 +127,7 @@ private:
 			uint32_t lod_count = 0;
 
 			AABB aabb;
+			bool bSurfaceBoundsCurrent = true;
 
 			Vector<AABB> bone_aabbs;
 
@@ -237,6 +238,8 @@ private:
 		AABB custom_aabb;
 		bool aabb_dirty = false;
 		bool buffer_set = false;
+		uint64_t nBufferRevision = 1;
+		bool bBufferExposed = false;
 		bool indirect = false;
 		bool motion_vectors_enabled = false;
 		uint32_t motion_vectors_current_offset = 0;
@@ -473,6 +476,23 @@ public:
 		return s->aabb;
 	}
 
+	bool HasCurrentSurfaceBounds(void *pSurface) const {
+		return static_cast<const Mesh::Surface *>(pSurface)->bSurfaceBoundsCurrent;
+	}
+
+	uint32_t GetSurfaceLODCount(void *pSurface) const {
+		return static_cast<const Mesh::Surface *>(pSurface)->lod_count;
+	}
+
+	float GetSurfaceLODEdge(void *pSurface, uint32_t nLod) const {
+		return static_cast<const Mesh::Surface *>(pSurface)->lods[nLod - 1].edge_length;
+	}
+
+	uint32_t GetSurfaceIndexCount(void *pSurface, uint32_t nLod) const {
+		const Mesh::Surface *pMeshSurface = static_cast<const Mesh::Surface *>(pSurface);
+		return nLod == 0 ? pMeshSurface->index_count : pMeshSurface->lods[nLod - 1].index_count;
+	}
+
 	_FORCE_INLINE_ uint64_t mesh_surface_get_format(void *p_surface) {
 		Mesh::Surface *s = reinterpret_cast<Mesh::Surface *>(p_surface);
 		return s->format;
@@ -683,6 +703,8 @@ public:
 	virtual void _multimesh_set_buffer(RID p_multimesh, const Vector<float> &p_buffer) override;
 	virtual RID _multimesh_get_command_buffer_rd_rid(RID p_multimesh) const override;
 	virtual RID _multimesh_get_buffer_rd_rid(RID p_multimesh) const override;
+	// Internal read-only consumers can reuse copies until the next upload. An exposed RD buffer may be GPU-written at any time.
+	RID GetMultiMeshRenderBuffer(RID ridMultiMesh, uint64_t &out_nRevision) const;
 	virtual Vector<float> _multimesh_get_buffer(RID p_multimesh) const override;
 
 	virtual void _multimesh_set_visible_instances(RID p_multimesh, int p_visible) override;
