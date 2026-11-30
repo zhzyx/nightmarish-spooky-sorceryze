@@ -1,0 +1,19 @@
+{
+  "exe": "bin/deferred-2251-probes-r2/godot.windows.editor.x86_64.exe",
+  "sha256": "acfbb82aba5f9afe81a3082ed31e6a348b45073897d287bbc948fb81ab8a626c",
+  "ssao_baseline": "327d862badad0984ae75ae7da49b1707fb93f5cabc276544e8dd661ca386d702",
+  "renderer_sources": {
+    "servers/rendering/renderer_rd/storage_rd/light_storage.cpp": "9f8ec6bda4519e5eb4aadea5639a59bc45c89355c2e58939d50ffc535fe5c66c",
+    "servers/rendering/renderer_rd/storage_rd/light_storage.h": "d91b3c1a6753bf1204c6e89e02a7c433c2345cababa02ed9d3c122301f49d057",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp": "f5b934f04829d19e74063ef682c950e9f144fe19f423677ba66f525d45507da0",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.cpp": "9adf447a870810872687942615e7a9131f2ea8a41c6fe2c5317d1c2a55a9bfc1",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h": "770d7eefb2e810b2d5b6c5275f421d9ab4b8c858a6441063888f7d75fca17a88",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/deferred_lighting.glsl": "d894e9ecb932d365e89de247d3c013f84af0c67bfdd79112f545dfb7925b0fb0",
+    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl": "9f5cb1d471f93151267b623c74bb2e29fa86b634a4795c523cd246ea9d164646",
+    "servers/rendering/renderer_rd/shaders/scene_reflection_probe_inc.glsl": "3025725f4ca81dd8e79e104f41d831675a5427123728e3885fb365c4405de656"
+  },
+  "initial_shader_failure": {
+    "sha256": "dca9f2c26ea5047c8cefd15c12f003accd293a0bf13992d359f85d1732b53ed0",
+    "reason": "RD include expansion removed the probe evaluator from the compiled fragment variants; fixed include order in r2."
+  }
+}

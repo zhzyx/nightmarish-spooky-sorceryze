@@ -1,0 +1,252 @@
+{
+  "base": "a7e9a766838300451fb96a0bad74b3c6e909aef7",
+  "index_tree_before_report": "2dce1d7cbe447918532767b2e3ed98ab9257f6b2",
+  "exe_sha256": "d61a41b92f42e5042cf64e5891afdd914a684dbce7150f7f06042d436caf5db5",
+  "inputs_sha256": {
+    "modules/terrain_3d/terrain_3d.cpp": "6b7c86346fbc409f59c8c907d2af121d7bb5b982fc5417ae37e2deacd8e489ac",
+    "samples/deferred-benchmark/benchmark.gd": "91a4ccdb4b6693fd37ef327bed1080822db39d06147d90948deeec8eeefea8e1",
+    "samples/deferred-benchmark/benchmark.tscn": "753b267e504a2370ada5fd1377419fcd7e5c79458d621b09340d83a565b7f324",
+    "samples/deferred-benchmark/compare_march_history.py": "9e7918669d09664ad5934ffea900a0815ad5ba850a7b3a20928f4b12b2dab342",
+    "samples/deferred-benchmark/compare_march_trials.py": "2e41bf35d84ae80bc85c3f3457c31040cf2fafbcca6f11d6d8c16b20ba11a695",
+    "samples/deferred-benchmark/compare_ssao_captures.py": "26965cbc3b917ef7a3d7ee550849e3038cabe08b80b694c66cab587bdf4a4191",
+    "samples/deferred-benchmark/environment_fixture.gd": "55d0b9b337fc05c44619e892ddf7025fcce350c1e75bfb254b76805690b2dd00",
+    "samples/deferred-benchmark/march_trial.gd": "d68f22e652661166f31657a998fe50c8e4c8ac1adb30abf9b7b574a8d08c2ef0",
+    "samples/deferred-benchmark/mixed_fixture.gd": "39184a7f5bb7f5d5c75052120d5c118e876d9d33d1d62d4b33ebdbe87b074c1b",
+    "samples/deferred-benchmark/mixed_fixture.tscn": "e712c76a2374798dcbe3ce03a628d2abd7c25f446a15eaa75e6c2bd97778ab62",
+    "samples/deferred-benchmark/project.godot": "df22de1d938cb3f160b7518aa8d3eed8865ef28d932a1208883536124045fe31",
+    "samples/deferred-benchmark/raw_terrain_fixture.gd": "535eab31f38e222ad68364781be18f21d8198e2cee0aa28fb44f00b8aa181c73",
+    "samples/deferred-benchmark/reflection_fixture.gd": "b913d36a96cdfbb7d7d8542a2cb86f362e8bd241d572afc292ca4be1be1a7b0e",
+    "samples/deferred-benchmark/reflection_fixture.tscn": "cced4abec45df7db8896745001c09fae9326b5c9d149b464ca11bfdebd767ba2",
+    "samples/deferred-benchmark/repeat_fixture.gd": "0a065529860167638d51ee918c03ff265bfae82a53f43ad8ca8a1885376d991a",
+    "samples/deferred-benchmark/repeat_fixture.tscn": "93b75b8b693ff21217e29d19c56e31f5b9cc60ebbdaad8d6bd812d2744ad50f9",
+    "samples/deferred-benchmark/run_benchmark.py": "d47bb4bdd21e8a6dfb1f61364c23ce3f9f4e3a0d4a4794301464631aabad7ce4",
+    "samples/deferred-benchmark/run_combined_reflection_performance.py": "ec30866d10b64176e24ae29daf02a5ae04402f299f003fcdd113227815b7d26e",
+    "samples/deferred-benchmark/run_march_trial.py": "393737c8f7c48fee4fdda2925c7a4a508474896832cb0878dc414590199ee0d6",
+    "samples/deferred-benchmark/run_mixed_trial.py": "2f1670226bf3e11e1678f576d687eb85479937dfa79a06d03bb359c55473d0b5",
+    "samples/deferred-benchmark/run_reflection_trial.py": "f1e1bccdca8c5355e947e9bac18ea7e676a1a8cae6d78430d99bf3bdcdf5b41f",
+    "samples/deferred-benchmark/run_ssao_performance.py": "e9156c62e0c46751f6b28743edf45b83a3e7fd23eba6dddd8077b29667306400",
+    "samples/deferred-benchmark/run_ssao_trial.py": "cf2b5fc0c4fd195b23c91acc5368e3f8be8dcc4aaf11fea5f5dfa0aa82aeda2a",
+    "samples/deferred-benchmark/ssao_fixture.gd": "b575954174b53ee5ab098e9e72baa9a0a7d54d73e5a9270c0cb4f9138cf3e5df",
+    "samples/deferred-benchmark/ssao_fixture.tscn": "dcb576d97675a69a08b2a27fc64e15798c88a21f09a7608c509668c998151f90",
+    "samples/deferred-benchmark/summarize_reflection_march.py": "7376da1fe70909f3ac7cccff0cec7d72a3ee4f49a1b073d8fb7d74651f282ac1",
+    "samples/deferred-benchmark/summarize_reflection_performance.py": "1aa45a35f7a6a6e2aa4950c082827d68e70e89f68f9dcaca963517bf8964268a",
+    "samples/deferred-benchmark/summarize_ssao_march.py": "e3bd8943e6ab395dcb1890e5bb540e6a2d57bcf626c227803129ecc172b414f2",
+    "samples/deferred-benchmark/terrain_fixture.gd": "bf4e6e8fb909f5d6296e25da42dfe518e54e1ece3d072b12524476fa3594ae71",
+    "servers/rendering/renderer_rd/effects/TemporalUpscaler.cpp": "f39d158a8ca954633613641163a6af6d88631b7567adb71f7a5591018f9d68c0",
+    "servers/rendering/renderer_rd/effects/copy_effects.cpp": "b8c1f38cf2961db13643aa38f066e284d133a7f2e96a2e5ddc7416039f8fd8cd",
+    "servers/rendering/renderer_rd/effects/copy_effects.h": "0417e23ec89f6697bc45908b8d870dd7646e0774b33497e029e74d523c6387fd",
+    "servers/rendering/renderer_rd/effects/ss_effects.cpp": "ca6707cd48bee755e1c6e825b0b76a154f6fa719afaac475d8dbd6fe99609a19",
+    "servers/rendering/renderer_rd/effects/ss_effects.h": "0c81ca8d616ac643e9880f14d68e7abe7d01ce1ee866c7b860d1319acb43eabf",
+    "servers/rendering/renderer_rd/effects/taa.cpp": "7ca9069829605d344ea435b1e699230990ff81e90f6069ba16ba130dd5ae5611",
+    "servers/rendering/renderer_rd/effects/taa.h": "5241c27be718d69da020be0d98cf2516e4d103e2f6f541ac7f418b450b222970",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.cpp": "f9b28b22ebc500854caf7371061602f04cf5d46ddf2e368e0eadd5a45c59ffe3",
+    "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h": "9f451cefc974c3f02b1353c230458b24f457a04ddeadb137b9e17de6ab1a09cf",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp": "a40945714349998e3e6957f00dc7d9067e1824cf96cf4ee04b559aa8053b24cc",
+    "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h": "e1c14508233cafc0ff5c450975f60f23b6a8ce17adcc16d56ce7f3e293f1f8d8",
+    "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp": "cd82243225d1e07172e925076ae0b122a4cc1240881f347dd6a26294d92f1574",
+    "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h": "eaaddc5261f6078c63cf13a05033b4cf59424e1deec6a05d2c0df3d35ce816b3",
+    "servers/rendering/renderer_rd/shaders/directional_shadow_cascades_inc.glsl": "9a7c428648a4b4fbed5a58ecd306cee499dcfa19cf4249ccaedd3f7a44b4a3f1",
+    "servers/rendering/renderer_rd/shaders/effects/screen_space_reflection.glsl": "afd6c9994139024a50c48807c078090cfae9ab8148b9725fe9014d6e25689003",
+    "servers/rendering/renderer_rd/shaders/effects/screen_space_reflection_resolve.glsl": "d70d0a993f6157ee44253ecc0fb8764333421cbd52b8db4fd66b6c377fae5a83",
+    "servers/rendering/renderer_rd/shaders/effects/ssao.glsl": "6d7b3ca304873cf3f9fec203060e4acfee7bd2742708304ba8a7de33e43178ee",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_blur.glsl": "7b6e52b41811922ebb88c9d2838e951e9d12b7852f3af650d4e94f07c477e973",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_importance_map.glsl": "df5021a3c2ed28b25026f8f878285ae2a2f8954cba77ec95c372826946f5d4bd",
+    "servers/rendering/renderer_rd/shaders/effects/ssao_interleave.glsl": "fc5ccae09ecb74123af4dedbbd9b8cd4075b2f206fd5a0d4f61ebd7f7b94aaec",
+    "servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl": "31269e87db8f5b1ca00f31607ec67239be5b51162fbd0ad6a21ad5011340ee83",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/deferred_lighting.glsl": "83e493487700777d402d40f1a72bb87e9064fa49b0c24d5eb20632bd17c460eb",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_environment_inc.glsl": "9911a50bbe018158b8ad0ea2a859d52448e8da2921aff003cae96447c282c11f",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl": "36f491d18346e964b31ba9b7cef206d3083c7a3e1304b44ea90e5d12932d35c6",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered_inc.glsl": "0879d7b13fb4c2fdb08ad625aa057cb90242048ae9bc031aae5953ef4de7058b",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_ssao_inc.glsl": "9684b8d12258c4c576f2c602428cb3a9b2acd1f3fa756f28bed30a7148807db0",
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_ssr_inc.glsl": "f8a0d88381a5abe4ce6225c8bc3f934496765ea15129f318eb632864ea46b2de",
+    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl": "95a92aa06203116070a357a5e180ae1a2082a5307e16f6d2b0401593e48456c8",
+    "servers/rendering/renderer_rd/shaders/scene_reflection_probe_inc.glsl": "0771a4dc3fe94ea5d0ffe923efe1c32f55439a3cf97629c9aa198e8430b294eb",
+    "servers/rendering/renderer_rd/storage_rd/light_storage.cpp": "57be22368096490385f821bdc4f351fa3e819ee0d9dafb108b9385eb00ded2d3",
+    "servers/rendering/renderer_rd/storage_rd/light_storage.h": "f31c8c9c9003d650b2d3570b9bae4f987a35c36fef1a8761a01b3cf9a8648399",
+    "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp": "8ef806f6e2ef6e8a622131dcfa95d586fc03a3baf0191a40f4bc742b13400a27",
+    "servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp": "251fe67c490cebb0743fbee5535ec1b298d88c1b61d9bf27f71a203230308726",
+    "servers/rendering/renderer_viewport.cpp": "77ca44775eb3046533667f2fd26068939fb4e659eee819950f223c04ce5607a7",
+    "servers/rendering/rendering_server.cpp": "6eeef968739b8fc218e139851a59653c4f9a72b355b386a603d5176aa60ae514",
+    "tests/servers/rendering/verify_deferred_surface.gd": "13e48cb264f637e877570fdcc4530b956b74313ad02a0c5a8fdb522f966cd734",
+    "tests/servers/rendering/verify_deferred_temporal.gd": "a507e08733e193e9b045d6db5d1266695d0f174509d83fe4a85bab3f5e142137"
+  },
+  "build": "SCons platform=windows target=editor arch=x86_64 d3d12=yes vulkan=yes accesskit=no debug_symbols=no",
+  "tests": {
+    "complex-terrain": {
+      "command": [
+        "run_combined_reflection_performance.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/complex-terrain",
+        "--phase",
+        "capture"
+      ],
+      "exit": 0,
+      "results": [],
+      "engine_runs": 2
+    },
+    "probes": {
+      "command": [
+        "run_reflection_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/probes",
+        "--drivers",
+        "d3d12",
+        "vulkan"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "result": "probes/d3d12/analysis.json",
+          "failures": [],
+          "checks": 0
+        },
+        {
+          "result": "probes/vulkan/analysis.json",
+          "failures": [],
+          "checks": 0
+        }
+      ],
+      "engine_runs": 0
+    },
+    "resize": {
+      "command": [
+        "run_reflection_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/resize",
+        "--drivers",
+        "d3d12",
+        "vulkan",
+        "--probe-resize"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "result": "resize/d3d12/resize/analysis.json",
+          "failures": [],
+          "checks": 0
+        },
+        {
+          "result": "resize/vulkan/resize/analysis.json",
+          "failures": [],
+          "checks": 0
+        }
+      ],
+      "engine_runs": 0
+    },
+    "ssr": {
+      "command": [
+        "run_reflection_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/ssr",
+        "--drivers",
+        "d3d12",
+        "vulkan",
+        "--effect",
+        "ssr",
+        "--ssr-lifecycle",
+        "--ssr-resolution",
+        "full",
+        "half"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "result": "ssr/d3d12/full/analysis.json",
+          "failures": [],
+          "checks": 0
+        },
+        {
+          "result": "ssr/d3d12/half/analysis.json",
+          "failures": [],
+          "checks": 0
+        },
+        {
+          "result": "ssr/vulkan/full/analysis.json",
+          "failures": [],
+          "checks": 0
+        },
+        {
+          "result": "ssr/vulkan/half/analysis.json",
+          "failures": [],
+          "checks": 0
+        }
+      ],
+      "engine_runs": 0
+    },
+    "ssao-d3d12": {
+      "command": [
+        "run_ssao_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/ssao-d3d12",
+        "--driver",
+        "d3d12"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "result": "ssao-d3d12/d3d12/analysis.json",
+          "failures": [],
+          "checks": 0
+        }
+      ],
+      "engine_runs": 0
+    },
+    "ssao-vulkan": {
+      "command": [
+        "run_ssao_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/ssao-vulkan",
+        "--driver",
+        "vulkan"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "result": "ssao-vulkan/vulkan/analysis.json",
+          "failures": [],
+          "checks": 0
+        }
+      ],
+      "engine_runs": 0
+    },
+    "march-taa": {
+      "command": [
+        "run_march_trial.py",
+        "--exe",
+        "bin/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/march-taa",
+        "--project",
+        "local-march-test-project",
+        "--profile",
+        "taa",
+        "--reflections",
+        "both",
+        "--capture",
+        "--require-path",
+        "--frames",
+        "12",
+        "--warmup",
+        "90"
+      ],
+      "exit": 0,
+      "results": [],
+      "engine_runs": 4
+    }
+  },
+  "parent_candidate": "45c71f3ec40c1087795f466059cb4bee7b94b5f2",
+  "previous_exe_sha256": "d69773a193c3f7497a06bfe3b4a6546658c05be27d802ccccc73d49007ea8261",
+  "changes_since_previous_validation": "Repository formatting, executable bit, SVG optimization, and benchmark script ownership."
+}

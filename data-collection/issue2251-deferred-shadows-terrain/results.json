@@ -1,0 +1,2479 @@
+{
+  "issue": 2251,
+  "system": {
+    "os": "Windows 10 Pro 19045",
+    "cpu": "AMD Ryzen 9 5950X",
+    "device": "NVIDIA GeForce RTX 2070 SUPER",
+    "vram_mib": 8192,
+    "nvidia_driver": "591.59",
+    "vulkan": "1.4.325",
+    "engine": "Godot 4.8-beta custom_build",
+    "base_commit": "ef9f2878f32477c72d6f7229fcf0de469989bdc3",
+    "executable_sha256": "7a1092095cc88c6c20a27708ee22555ee5f0d8b2d58673a5e11f076e9caec894"
+  },
+  "timing_protocol": {
+    "pixels": [
+      1920,
+      1080
+    ],
+    "warmup_per_run": 450,
+    "completed_samples_per_run": 300,
+    "alternating_repetitions": 3,
+    "p50_and_p95": "Median of each run percentile; full viewport GPU timestamps. CPU interval measures the viewport render submission.",
+    "num_omni": "Ordinary point sources additional to directional and explicit shadow-casting lights."
+  },
+  "capture": {
+    "cascade": {
+      "scene": "sun-shadow",
+      "size": [
+        1920,
+        1080
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 10755840,
+            "Deferred GBuffer": 128512,
+            "Deferred Lighting": 292608,
+            "Deferred Opaque End": 539936,
+            "Process Post Opaque Compositor Effects": 541472,
+            "Render 3D Transparent Pass": 546144,
+            "Render Opaque Pass": 120576
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 4544,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.507342256605625,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 11541408,
+            "Forward Opaque": 126944,
+            "Forward Opaque End": 553248,
+            "Process Post Opaque Compositor Effects": 554048,
+            "Render 3D Transparent Pass": 559680,
+            "Render Opaque Pass": 121408
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 4544,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.507330484688282,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 3,
+        "interior_relative_rgb": {
+          "n": 227341,
+          "p50": 0.00042625745950554135,
+          "p95": 0.0009041591320072332,
+          "min": 0.0,
+          "max": 0.042724609375
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3059,
+          "p50": 0.0006103515625,
+          "p95": 0.0009099181073703367,
+          "min": 0.0,
+          "max": 0.044642857142857144
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0004284490145672665,
+          "p95": 0.000856898029134533,
+          "min": 0.0004280821917808219,
+          "max": 0.000856898029134533
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 4544,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 4544,
+              "p50": 0.0007616146230007616,
+              "p95": 0.0008237232289950577,
+              "min": 0.0,
+              "max": 0.004700854700854701
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "combined": {
+      "scene": "combined",
+      "size": [
+        1920,
+        1080
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 14833824,
+            "Deferred GBuffer": 851680,
+            "Deferred Lighting": 1465760,
+            "Deferred Opaque End": 4603104,
+            "Deferred Terrain Indirect": 1464320,
+            "Depth Terrain Indirect": 89344,
+            "Process Post Opaque Compositor Effects": 4604064,
+            "Render 3D Transparent Pass": 4610208,
+            "Render Opaque Pass": 843936,
+            "Shadow Terrain Indirect": 343360
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 35079,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 8.14677237719297,
+              "sample_stride": 4
+            },
+            "terrain_cast_control": {
+              "changed_samples": 28050,
+              "feature": "terrain-caster",
+              "path": "deferred",
+              "peak": 8.14677237719297,
+              "sample_stride": 4
+            },
+            "terrain_control": {
+              "changed_samples": 126944,
+              "feature": "terrain",
+              "path": "deferred",
+              "peak": 15.112548828125,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 17743392,
+            "Depth Terrain Indirect": 83936,
+            "Forward Opaque": 840032,
+            "Forward Opaque End": 7034656,
+            "Forward Terrain Indirect": 7032800,
+            "Process Post Opaque Compositor Effects": 7036224,
+            "Render 3D Transparent Pass": 7042432,
+            "Render Opaque Pass": 834528,
+            "Shadow Terrain Indirect": 331744
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 35081,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 8.14027614891529,
+              "sample_stride": 4
+            },
+            "terrain_cast_control": {
+              "changed_samples": 28051,
+              "feature": "terrain-caster",
+              "path": "forward",
+              "peak": 8.14027614891529,
+              "sample_stride": 4
+            },
+            "terrain_control": {
+              "changed_samples": 126946,
+              "feature": "terrain",
+              "path": "forward",
+              "peak": 15.096435546875,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 64,
+        "sample_stride": 3,
+        "interior_relative_rgb": {
+          "n": 228666,
+          "p50": 0.00010757314974182444,
+          "p95": 0.0009737098344693282,
+          "min": 0.0,
+          "max": 0.005924950625411455
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 1734,
+          "p50": 0.0,
+          "p95": 0.0020717227056253795,
+          "min": 0.0,
+          "max": 0.004132231404958678
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0,
+          "p95": 0.0008478889032647604,
+          "min": 0.0,
+          "max": 0.0008503401360544217
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 35081,
+            "mask_iou": 0.9999429890824093,
+            "effect_relative_rgb": {
+              "n": 35081,
+              "p50": 0.0,
+              "p95": 0.0008542141230068337,
+              "min": 0.0,
+              "max": 0.0030864197530864196
+            },
+            "pass": true
+          },
+          "terrain": {
+            "affected_samples_union": 126946,
+            "mask_iou": 0.9999842452696422,
+            "effect_relative_rgb": {
+              "n": 126946,
+              "p50": 9.984025559105431e-05,
+              "p95": 0.000925925925925926,
+              "min": 0.0,
+              "max": 0.0054757015742642025
+            },
+            "pass": true
+          },
+          "terrain-caster": {
+            "affected_samples_union": 28052,
+            "mask_iou": 0.9998930557536004,
+            "effect_relative_rgb": {
+              "n": 28052,
+              "p50": 5.219214869693529e-05,
+              "p95": 0.0009719312248495084,
+              "min": 0.0,
+              "max": 0.003328894806924101
+            },
+            "pass": true
+          },
+          "shadow_on_terrain": {
+            "sample_stride": 4,
+            "both_paths_samples": 32298,
+            "pass": true
+          }
+        }
+      }
+    },
+    "contact": {
+      "scene": "sun-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 2905216,
+            "Deferred GBuffer": 195296,
+            "Deferred Lighting": 252672,
+            "Deferred Opaque End": 328640,
+            "Process Post Opaque Compositor Effects": 330272,
+            "Process SSCS": 101920,
+            "Render 3D Transparent Pass": 335040,
+            "Render Opaque Pass": 187936
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "contact_control": {
+              "changed_samples": 599,
+              "feature": "contact",
+              "path": "deferred",
+              "peak": 0.313031822443008,
+              "sample_stride": 4
+            },
+            "light_control": {
+              "changed_samples": 1712,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.506016470491886,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2907264,
+            "Forward Opaque": 190784,
+            "Forward Opaque End": 329248,
+            "Process Post Opaque Compositor Effects": 329856,
+            "Process SSCS": 99520,
+            "Render 3D Transparent Pass": 335744,
+            "Render Opaque Pass": 184448
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "contact_control": {
+              "changed_samples": 599,
+              "feature": "contact",
+              "path": "forward",
+              "peak": 0.31310199201107,
+              "sample_stride": 4
+            },
+            "light_control": {
+              "changed_samples": 1712,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.505987055599689,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125380,
+          "p50": 0.0004266211604095563,
+          "p95": 0.0009041591320072332,
+          "min": 0.0,
+          "max": 0.003780718336483932
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3471,
+          "p50": 0.0005841121495327102,
+          "p95": 0.0014947816702676978,
+          "min": 0.0,
+          "max": 0.042724609375
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0004288164665523156,
+          "p95": 0.000856898029134533,
+          "min": 0.0004280821917808219,
+          "max": 0.0008576329331046312
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 1712,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 1712,
+              "p50": 0.0006702412868632708,
+              "p95": 0.0008873114463176575,
+              "min": 0.0,
+              "max": 0.003909740840035746
+            },
+            "pass": true
+          },
+          "contact": {
+            "affected_samples_union": 599,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 599,
+              "p50": 0.0004496402877697842,
+              "p95": 0.0008960573476702509,
+              "min": 0.0,
+              "max": 0.0037165510406342913
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "dp-omni": {
+      "scene": "omni-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 2872000,
+            "Deferred GBuffer": 107008,
+            "Deferred Lighting": 160640,
+            "Deferred Opaque End": 293056,
+            "Process Post Opaque Compositor Effects": 293760,
+            "Render 3D Transparent Pass": 299456,
+            "Render Opaque Pass": 99200
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3087,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.486194867640734,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2804864,
+            "Forward Opaque": 106496,
+            "Forward Opaque End": 226432,
+            "Process Post Opaque Compositor Effects": 228480,
+            "Render 3D Transparent Pass": 232576,
+            "Render Opaque Pass": 100864
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3086,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.486186176538467,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125631,
+          "p50": 0.0004987531172069825,
+          "p95": 0.00091552734375,
+          "min": 0.0,
+          "max": 0.0079345703125
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3220,
+          "p50": 0.0005968372434989089,
+          "p95": 0.0014955321022720918,
+          "min": 0.0,
+          "max": 0.0048828125
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0006798096532970768,
+          "p95": 0.0006876640221444076,
+          "min": 0.0003380662609871535,
+          "max": 0.0006901311249137336
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 3087,
+            "mask_iou": 0.9996760609005507,
+            "effect_relative_rgb": {
+              "n": 3087,
+              "p50": 0.0005689206762028608,
+              "p95": 0.0007883241005488559,
+              "min": 0.0,
+              "max": 0.0012295081967213116
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "fallback": {
+      "scene": "fallback",
+      "size": [
+        320,
+        180
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 433920,
+            "Forward Opaque": 82720,
+            "Forward Opaque End": 116768,
+            "Process Post Opaque Compositor Effects": 118368,
+            "Render 3D Transparent Pass": 123392,
+            "Render Opaque Pass": 75264
+          },
+          "probe_light": null,
+          "feature_controls": {},
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 438240,
+            "Forward Opaque": 83616,
+            "Forward Opaque End": 120800,
+            "Process Post Opaque Compositor Effects": 122848,
+            "Render 3D Transparent Pass": 128064,
+            "Render Opaque Pass": 77792
+          },
+          "probe_light": null,
+          "feature_controls": {},
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 1,
+        "sample_stride": 1,
+        "interior_relative_rgb": {
+          "n": 54713,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 1891,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {}
+      }
+    },
+    "glass": {
+      "scene": "sun-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 2858336,
+            "Deferred GBuffer": 118336,
+            "Deferred Lighting": 175456,
+            "Deferred Opaque End": 248768,
+            "Process Post Opaque Compositor Effects": 250368,
+            "Render 3D Transparent Pass": 255328,
+            "Render Opaque Pass": 111072
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1246,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.506016470491886,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2854272,
+            "Forward Opaque": 111648,
+            "Forward Opaque End": 246848,
+            "Process Post Opaque Compositor Effects": 248416,
+            "Render 3D Transparent Pass": 253088,
+            "Render Opaque Pass": 105856
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1246,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.505987055599689,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125361,
+          "p50": 0.0004219409282700422,
+          "p95": 0.0009041591320072332,
+          "min": 0.0,
+          "max": 0.003780718336483932
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3490,
+          "p50": 0.0004629633598794238,
+          "p95": 0.0013731858966638491,
+          "min": 0.0,
+          "max": 0.042724609375
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0004288164665523156,
+          "p95": 0.000856898029134533,
+          "min": 0.0004280821917808219,
+          "max": 0.0008576329331046312
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 1246,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 1246,
+              "p50": 0.0007364493322859387,
+              "p95": 0.0007965165675446049,
+              "min": 0.0,
+              "max": 0.0038138825324180014
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "omni": {
+      "scene": "omni-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 6828544,
+            "Deferred GBuffer": 307520,
+            "Deferred Lighting": 457408,
+            "Deferred Opaque End": 877408,
+            "Process Post Opaque Compositor Effects": 879456,
+            "Render 3D Transparent Pass": 885600,
+            "Render Opaque Pass": 295776
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3094,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.486194867640734,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3024352,
+            "Forward Opaque": 107424,
+            "Forward Opaque End": 226784,
+            "Process Post Opaque Compositor Effects": 228832,
+            "Render 3D Transparent Pass": 232928,
+            "Render Opaque Pass": 101696
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3093,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.486186176538467,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125621,
+          "p50": 0.0004987531172069825,
+          "p95": 0.00091552734375,
+          "min": 0.0,
+          "max": 0.0079345703125
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3230,
+          "p50": 0.0005991611743559018,
+          "p95": 0.0014905383795309156,
+          "min": 0.0,
+          "max": 0.0091552734375
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0006798096532970768,
+          "p95": 0.0006876640221444076,
+          "min": 0.0003380662609871535,
+          "max": 0.0006901311249137336
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 3094,
+            "mask_iou": 0.9996767937944409,
+            "effect_relative_rgb": {
+              "n": 3094,
+              "p50": 0.0005688960177130809,
+              "p95": 0.0007906747052702594,
+              "min": 0.0,
+              "max": 0.001639344262295082
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "pcss-omni": {
+      "scene": "omni-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3140960,
+            "Deferred GBuffer": 106016,
+            "Deferred Lighting": 159968,
+            "Deferred Opaque End": 306528,
+            "Process Post Opaque Compositor Effects": 307424,
+            "Render 3D Transparent Pass": 313056,
+            "Render Opaque Pass": 98528
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3383,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.464311968535185,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2850208,
+            "Forward Opaque": 107872,
+            "Forward Opaque End": 271808,
+            "Process Post Opaque Compositor Effects": 273440,
+            "Render 3D Transparent Pass": 277984,
+            "Render Opaque Pass": 101856
+          },
+          "probe_light": {
+            "class": "OmniLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 3382,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.464463621377945,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 123927,
+          "p50": 0.0004935834155972359,
+          "p95": 0.0009174311926605505,
+          "min": 0.0,
+          "max": 0.003812636165577342
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 4924,
+          "p50": 0.0006103515625,
+          "p95": 0.001098449495709768,
+          "min": 0.0,
+          "max": 0.33089770354906056
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0006793478260869565,
+          "p95": 0.0006869078533068232,
+          "min": 0.0003380662609871535,
+          "max": 0.0006891798759476223
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 3383,
+            "mask_iou": 0.9997044043748152,
+            "effect_relative_rgb": {
+              "n": 3383,
+              "p50": 0.0005547337278106509,
+              "p95": 0.000801943053890808,
+              "min": 0.0,
+              "max": 0.0011911852293031567
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "pcss-spot": {
+      "scene": "spot-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3168160,
+            "Deferred GBuffer": 109024,
+            "Deferred Lighting": 163744,
+            "Deferred Opaque End": 278432,
+            "Process Post Opaque Compositor Effects": 280288,
+            "Render 3D Transparent Pass": 284576,
+            "Render Opaque Pass": 101664
+          },
+          "probe_light": {
+            "class": "SpotLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1974,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.43202943354845,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3062240,
+            "Forward Opaque": 108768,
+            "Forward Opaque End": 245728,
+            "Process Post Opaque Compositor Effects": 247264,
+            "Render 3D Transparent Pass": 252064,
+            "Render Opaque Pass": 102880
+          },
+          "probe_light": {
+            "class": "SpotLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1974,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.432000018656254,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 126446,
+          "p50": 0.0004952947003467063,
+          "p95": 0.0009319664492078285,
+          "min": 0.0,
+          "max": 0.003902439024390244
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 2405,
+          "p50": 0.0005995203836930455,
+          "p95": 0.0016947238465292995,
+          "min": 0.0,
+          "max": 0.004899292324442025
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0007057163020465773,
+          "p95": 0.0007135722293328283,
+          "min": 0.00034965034965034965,
+          "max": 0.0007147962830593281
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 1974,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 1974,
+              "p50": 0.0006125307015738416,
+              "p95": 0.0007798573975044563,
+              "min": 0.0,
+              "max": 0.0009765625
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "pcss-sun": {
+      "scene": "sun-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3109312,
+            "Deferred GBuffer": 113984,
+            "Deferred Lighting": 171680,
+            "Deferred Opaque End": 532288,
+            "Process Post Opaque Compositor Effects": 532928,
+            "Render 3D Transparent Pass": 538528,
+            "Render Opaque Pass": 106720
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1153,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.505406774580479,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3097760,
+            "Forward Opaque": 118304,
+            "Forward Opaque End": 519520,
+            "Process Post Opaque Compositor Effects": 521088,
+            "Render 3D Transparent Pass": 525888,
+            "Render Opaque Pass": 112512
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 1153,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.505481190979481,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 124069,
+          "p50": 0.00042444821731748726,
+          "p95": 0.0009041591320072332,
+          "min": 0.0,
+          "max": 0.00375234521575985
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 4782,
+          "p50": 0.0005952380952380953,
+          "p95": 0.0009468355652845733,
+          "min": 0.0,
+          "max": 0.012552301255230125
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0004280821917808219,
+          "p95": 0.0008561643835616438,
+          "min": 0.00042735042735042735,
+          "max": 0.0008561643835616438
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 1153,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 1153,
+              "p50": 0.0007598784194528875,
+              "p95": 0.0008453085376162299,
+              "min": 0.0,
+              "max": 0.007623318385650224
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "plain": {
+      "scene": "opaque",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 4137056,
+            "Deferred GBuffer": 323776,
+            "Deferred Lighting": 377632,
+            "Deferred Opaque End": 1030944,
+            "Process Post Opaque Compositor Effects": 1032992,
+            "Render 3D Transparent Pass": 1038432,
+            "Render Opaque Pass": 316192
+          },
+          "probe_light": null,
+          "feature_controls": {},
+          "verified_omni": 64
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3749312,
+            "Forward Opaque": 317344,
+            "Forward Opaque End": 1171040,
+            "Process Post Opaque Compositor Effects": 1173088,
+            "Render 3D Transparent Pass": 1177184,
+            "Render Opaque Pass": 310880
+          },
+          "probe_light": null,
+          "feature_controls": {},
+          "verified_omni": 64
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 64,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 126750,
+          "p50": 0.00041322314049586776,
+          "p95": 0.0009066183136899365,
+          "min": 0.0,
+          "max": 0.003795066413662239
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 2101,
+          "p50": 0.0005356186395286556,
+          "p95": 0.0018779342723004694,
+          "min": 0.0,
+          "max": 0.003816793893129771
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0005694760820045558,
+          "p95": 0.0005701254275940707,
+          "min": 0.0,
+          "max": 0.0005701254275940707
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {}
+      }
+    },
+    "raw": {
+      "scene": "combined",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3679936,
+            "Deferred GBuffer": 312064,
+            "Deferred Lighting": 454336,
+            "Deferred Opaque End": 562016,
+            "Deferred Terrain Indirect": 453568,
+            "Depth Terrain Indirect": 54432,
+            "Process Post Opaque Compositor Effects": 562880,
+            "Render 3D Transparent Pass": 568416,
+            "Render Opaque Pass": 304736,
+            "Shadow Terrain Indirect": 243392
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 7627,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 7.2822197410278,
+              "sample_stride": 4
+            },
+            "terrain_cast_control": {
+              "changed_samples": 5957,
+              "feature": "terrain-caster",
+              "path": "deferred",
+              "peak": 7.2822197410278,
+              "sample_stride": 4
+            },
+            "terrain_control": {
+              "changed_samples": 31821,
+              "feature": "terrain",
+              "path": "deferred",
+              "peak": 13.5040512084961,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3222912,
+            "Depth Terrain Indirect": 56928,
+            "Forward Opaque": 314176,
+            "Forward Opaque End": 642752,
+            "Forward Terrain Indirect": 641120,
+            "Process Post Opaque Compositor Effects": 644352,
+            "Render 3D Transparent Pass": 649376,
+            "Render Opaque Pass": 308576,
+            "Shadow Terrain Indirect": 245920
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 7627,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 7.25784494634718,
+              "sample_stride": 4
+            },
+            "terrain_cast_control": {
+              "changed_samples": 5957,
+              "feature": "terrain-caster",
+              "path": "forward",
+              "peak": 7.25784494634718,
+              "sample_stride": 4
+            },
+            "terrain_control": {
+              "changed_samples": 31821,
+              "feature": "terrain",
+              "path": "forward",
+              "peak": 13.457145690918,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 1,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 127383,
+          "p50": 0.0005546311702717693,
+          "p95": 0.0011160714285714285,
+          "min": 0.0,
+          "max": 0.008544921875
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 1468,
+          "p50": 0.0006395907273866737,
+          "p95": 0.0025787516243222634,
+          "min": 0.0,
+          "max": 0.01556396484375
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.000152587890625,
+          "p95": 0.00030517578125,
+          "min": 0.0,
+          "max": 0.00030517578125
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 7627,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 7627,
+              "p50": 0.0005078351712130006,
+              "p95": 0.0021519238174915996,
+              "min": 0.0,
+              "max": 0.004410143329658214
+            },
+            "pass": true
+          },
+          "terrain": {
+            "affected_samples_union": 31821,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 31821,
+              "p50": 0.0005543237250554324,
+              "p95": 0.0011198208286674132,
+              "min": 0.0,
+              "max": 0.0146484375
+            },
+            "pass": true
+          },
+          "terrain-caster": {
+            "affected_samples_union": 5957,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 5957,
+              "p50": 0.00051440329218107,
+              "p95": 0.0022982352941176465,
+              "min": 0.0,
+              "max": 0.01495361328125
+            },
+            "pass": true
+          },
+          "shadow_on_terrain": {
+            "sample_stride": 4,
+            "both_paths_samples": 6846,
+            "pass": true
+          }
+        }
+      }
+    },
+    "spot": {
+      "scene": "spot-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 2865248,
+            "Deferred GBuffer": 105792,
+            "Deferred Lighting": 159392,
+            "Deferred Opaque End": 286528,
+            "Process Post Opaque Compositor Effects": 288160,
+            "Render 3D Transparent Pass": 292960,
+            "Render Opaque Pass": 98400
+          },
+          "probe_light": {
+            "class": "SpotLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 2127,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.422020651400089,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2802912,
+            "Forward Opaque": 108768,
+            "Forward Opaque End": 225536,
+            "Process Post Opaque Compositor Effects": 226528,
+            "Render 3D Transparent Pass": 232000,
+            "Render Opaque Pass": 103040
+          },
+          "probe_light": {
+            "class": "SpotLight3D",
+            "energy": 4.0,
+            "shadows": true
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 2127,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.422165848314762,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125309,
+          "p50": 0.0004940711462450593,
+          "p95": 0.0009328358208955224,
+          "min": 0.0,
+          "max": 0.0054931640625
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3542,
+          "p50": 0.0006036825180248339,
+          "p95": 0.001134301547145451,
+          "min": 0.0,
+          "max": 0.0067138671875
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0007067137809187279,
+          "p95": 0.0007148988350705089,
+          "min": 0.000350385423966363,
+          "max": 0.0007168458781362007
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 2127,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 2127,
+              "p50": 0.0006072172102706454,
+              "p95": 0.000785951808317243,
+              "min": 0.0,
+              "max": 0.0021853146853146855
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "sun": {
+      "scene": "sun",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 2732384,
+            "Deferred GBuffer": 64128,
+            "Deferred Lighting": 119136,
+            "Deferred Opaque End": 153952,
+            "Process Post Opaque Compositor Effects": 155744,
+            "Render 3D Transparent Pass": 160096,
+            "Render Opaque Pass": 56896
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": false
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 19772,
+              "feature": "directional",
+              "path": "deferred",
+              "peak": 12.0665512084961,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 2937632,
+            "Forward Opaque": 65504,
+            "Forward Opaque End": 145248,
+            "Process Post Opaque Compositor Effects": 146208,
+            "Render 3D Transparent Pass": 152352,
+            "Render Opaque Pass": 59808
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": false
+          },
+          "feature_controls": {
+            "light_control": {
+              "changed_samples": 19772,
+              "feature": "directional",
+              "path": "forward",
+              "peak": 12.027458190918,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 127185,
+          "p50": 0.0004314063848144953,
+          "p95": 0.0009041591320072332,
+          "min": 0.0,
+          "max": 0.003780718336483932
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 1666,
+          "p50": 0.00043975373790677223,
+          "p95": 0.001898584863186633,
+          "min": 0.0,
+          "max": 0.0034554250172771253
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0004288164665523156,
+          "p95": 0.000856898029134533,
+          "min": 0.0004280821917808219,
+          "max": 0.0008576329331046312
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "directional": {
+            "affected_samples_union": 19772,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 19772,
+              "p50": 0.000758495145631068,
+              "p95": 0.002102518820585232,
+              "min": 1.269293257514216e-05,
+              "max": 0.0035877296146953406
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "terrain": {
+      "scene": "terrain",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3005536,
+            "Deferred GBuffer": 155392,
+            "Deferred Lighting": 380416,
+            "Deferred Opaque End": 425024,
+            "Deferred Terrain Indirect": 378848,
+            "Depth Terrain Indirect": 85984,
+            "Process Post Opaque Compositor Effects": 425952,
+            "Render 3D Transparent Pass": 432096,
+            "Render Opaque Pass": 147424
+          },
+          "probe_light": null,
+          "feature_controls": {
+            "terrain_control": {
+              "changed_samples": 31026,
+              "feature": "terrain",
+              "path": "deferred",
+              "peak": 0.0333347320556641,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3213216,
+            "Depth Terrain Indirect": 96160,
+            "Forward Opaque": 167872,
+            "Forward Opaque End": 632672,
+            "Forward Terrain Indirect": 630688,
+            "Process Post Opaque Compositor Effects": 634432,
+            "Render 3D Transparent Pass": 640928,
+            "Render Opaque Pass": 161696
+          },
+          "probe_light": null,
+          "feature_controls": {
+            "terrain_control": {
+              "changed_samples": 31026,
+              "feature": "terrain",
+              "path": "forward",
+              "peak": 0.0333347320556641,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 1,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 128807,
+          "p50": 0.0,
+          "p95": 0.0006103515625,
+          "min": 0.0,
+          "max": 0.001220703125
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 44,
+          "p50": 0.0008218555224264958,
+          "p95": 0.002215531484608134,
+          "min": 0.0,
+          "max": 0.00267379679144385
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0,
+          "p95": 0.00030517578125,
+          "min": 0.0,
+          "max": 0.00030517578125
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "terrain": {
+            "affected_samples_union": 31026,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 31026,
+              "p50": 0.0,
+              "p95": 0.00030517578125,
+              "min": 0.0,
+              "max": 0.0006103515625
+            },
+            "pass": true
+          }
+        }
+      }
+    },
+    "two-suns": {
+      "scene": "sun-shadow",
+      "size": [
+        960,
+        540
+      ],
+      "runs": [
+        {
+          "request": 1,
+          "observed_path": "deferred",
+          "markers": {
+            "< Render 3D Scene": 3112512,
+            "Deferred GBuffer": 274112,
+            "Deferred Lighting": 329952,
+            "Deferred Opaque End": 535936,
+            "Process Post Opaque Compositor Effects": 536800,
+            "Process SSCS": 116640,
+            "Render 3D Transparent Pass": 542656,
+            "Render Opaque Pass": 266464
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "contact_control": {
+              "changed_samples": 609,
+              "feature": "contact",
+              "path": "deferred",
+              "peak": 0.312691569328308,
+              "sample_stride": 4
+            },
+            "light_control": {
+              "changed_samples": 1748,
+              "feature": "shadow",
+              "path": "deferred",
+              "peak": 0.506080225110054,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        },
+        {
+          "request": 0,
+          "observed_path": "forward",
+          "markers": {
+            "< Render 3D Scene": 3028160,
+            "Forward Opaque": 273600,
+            "Forward Opaque End": 451616,
+            "Process Post Opaque Compositor Effects": 453184,
+            "Process SSCS": 119904,
+            "Render 3D Transparent Pass": 457920,
+            "Render Opaque Pass": 267456
+          },
+          "probe_light": {
+            "class": "DirectionalLight3D",
+            "energy": 1.39999997615814,
+            "shadows": true
+          },
+          "feature_controls": {
+            "contact_control": {
+              "changed_samples": 609,
+              "feature": "contact",
+              "path": "forward",
+              "peak": 0.3129792958498,
+              "sample_stride": 4
+            },
+            "light_control": {
+              "changed_samples": 1748,
+              "feature": "shadow",
+              "path": "forward",
+              "peak": 0.506166875362396,
+              "sample_stride": 4
+            }
+          },
+          "verified_omni": null
+        }
+      ],
+      "comparison": {
+        "repeat": 1,
+        "lights": 0,
+        "sample_stride": 2,
+        "interior_relative_rgb": {
+          "n": 125001,
+          "p50": 0.0004351610095735422,
+          "p95": 0.000942507068803016,
+          "min": 0.0,
+          "max": 0.0050150451354062184
+        },
+        "alpha_coverage_mismatch_pixels": 0,
+        "edge_relative_rgb": {
+          "n": 3850,
+          "p50": 0.0006232471780051429,
+          "p95": 0.0014517516432609398,
+          "min": 0.0,
+          "max": 0.015437392795883362
+        },
+        "roi_relative_rgb": {
+          "n": 49,
+          "p50": 0.0008382229673093043,
+          "p95": 0.0008396305625524769,
+          "min": 0.0004187604690117253,
+          "max": 0.0008396305625524769
+        },
+        "alpha_max_absolute": 0.0,
+        "goal_p95": 0.02,
+        "pass": true,
+        "feature_controls": {
+          "shadow": {
+            "affected_samples_union": 1748,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 1748,
+              "p50": 0.0006550218340611354,
+              "p95": 0.0008726003490401396,
+              "min": 0.0,
+              "max": 0.004344048653344918
+            },
+            "pass": true
+          },
+          "contact": {
+            "affected_samples_union": 609,
+            "mask_iou": 1.0,
+            "effect_relative_rgb": {
+              "n": 609,
+              "p50": 0.0006527415143603133,
+              "p95": 0.0008768854651967342,
+              "min": 0.0,
+              "max": 0.0038797284190106693
+            },
+            "pass": true
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "combined_0": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.138,
+          "cpu_ms_p95": 0.153,
+          "gpu_ms_p50": 2.099168,
+          "gpu_ms_p95": 2.5228048,
+          "per_run_gpu_p50_ms": [
+            2.08008,
+            2.101008,
+            2.099168
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 1.654736
+          },
+          "peak_sampled_rd_bytes": 126481360
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.122,
+          "cpu_ms_p95": 0.21205000000000002,
+          "gpu_ms_p50": 1.338992,
+          "gpu_ms_p95": 1.6538096,
+          "per_run_gpu_p50_ms": [
+            1.337776,
+            1.338992,
+            1.339552
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.608336,
+            "lighting": 0.288768
+          },
+          "peak_sampled_rd_bytes": 197262800
+        }
+      },
+      "deferred_time_saved_pct": 36.21320446958033,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": 0.7596160000000001,
+        "max_same_path_p50_span_ms": 0.020928000000000058,
+        "gpu_p50_beyond_repeat_noise": true
+      },
+      "exe_sha256": "7a1092095cc88c6c20a27708ee22555ee5f0d8b2d58673a5e11f076e9caec894"
+    },
+    "combined_64": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.18,
+          "cpu_ms_p95": 0.201,
+          "gpu_ms_p50": 8.213168,
+          "gpu_ms_p95": 9.1899584,
+          "per_run_gpu_p50_ms": [
+            8.215696,
+            8.186528,
+            8.213168
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 7.097856
+          },
+          "peak_sampled_rd_bytes": 126481360
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.184,
+          "cpu_ms_p95": 0.21405000000000002,
+          "gpu_ms_p50": 4.955808,
+          "gpu_ms_p95": 5.9054672,
+          "per_run_gpu_p50_ms": [
+            4.944912,
+            4.955808,
+            4.970464
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.615232,
+            "lighting": 3.149776
+          },
+          "peak_sampled_rd_bytes": 197262800
+        }
+      },
+      "deferred_time_saved_pct": 39.6602139393715,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": 3.242704,
+        "max_same_path_p50_span_ms": 0.029168000000000305,
+        "gpu_p50_beyond_repeat_noise": true
+      },
+      "exe_sha256": "7a1092095cc88c6c20a27708ee22555ee5f0d8b2d58673a5e11f076e9caec894"
+    },
+    "opaque_64": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.091,
+          "cpu_ms_p95": 0.13005,
+          "gpu_ms_p50": 3.094512,
+          "gpu_ms_p95": 3.7031008,
+          "per_run_gpu_p50_ms": [
+            3.090624,
+            3.094512,
+            3.107024
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 2.488336
+          },
+          "peak_sampled_rd_bytes": 77165696
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.095,
+          "cpu_ms_p95": 0.105,
+          "gpu_ms_p50": 2.749152,
+          "gpu_ms_p95": 3.460088,
+          "per_run_gpu_p50_ms": [
+            2.749152,
+            2.748432,
+            2.752032
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.12664,
+            "lighting": 2.023472
+          },
+          "peak_sampled_rd_bytes": 147944576
+        }
+      },
+      "deferred_time_saved_pct": 11.160402674153465,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": 0.3460799999999997,
+        "max_same_path_p50_span_ms": 0.01639999999999997,
+        "gpu_p50_beyond_repeat_noise": true
+      },
+      "exe_sha256": "7a1092095cc88c6c20a27708ee22555ee5f0d8b2d58673a5e11f076e9caec894"
+    },
+    "sun-shadow_0": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.083,
+          "cpu_ms_p95": 0.11910000000000003,
+          "gpu_ms_p50": 0.509888,
+          "gpu_ms_p95": 0.5145952,
+          "per_run_gpu_p50_ms": [
+            0.508976,
+            0.510528,
+            0.509888
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 0.340528
+          },
+          "peak_sampled_rd_bytes": 112187120
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.091,
+          "cpu_ms_p95": 0.154,
+          "gpu_ms_p50": 0.509136,
+          "gpu_ms_p95": 0.5142416,
+          "per_run_gpu_p50_ms": [
+            0.509136,
+            0.508832,
+            0.510208
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.131408,
+            "lighting": 0.206848
+          },
+          "peak_sampled_rd_bytes": 182966000
+        }
+      },
+      "deferred_time_saved_pct": 0.14748336889669397,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": -0.000160000000000049,
+        "max_same_path_p50_span_ms": 0.0015519999999999978,
+        "gpu_p50_beyond_repeat_noise": false
+      },
+      "exe_sha256": "7a1092095cc88c6c20a27708ee22555ee5f0d8b2d58673a5e11f076e9caec894"
+    }
+  },
+  "pre_optimization_timing": {
+    "combined_0": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.1385,
+          "cpu_ms_p95": 0.152,
+          "gpu_ms_p50": 2.087408,
+          "gpu_ms_p95": 2.5302816,
+          "per_run_gpu_p50_ms": [
+            2.072752,
+            2.087408,
+            2.093424
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 1.65272
+          },
+          "peak_sampled_rd_bytes": 126481360
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.1335,
+          "cpu_ms_p95": 0.16010000000000002,
+          "gpu_ms_p50": 1.726976,
+          "gpu_ms_p95": 2.073184,
+          "per_run_gpu_p50_ms": [
+            1.71944,
+            1.726976,
+            1.729024
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.60624,
+            "lighting": 0.68608
+          },
+          "peak_sampled_rd_bytes": 197262800
+        }
+      },
+      "deferred_time_saved_pct": 17.266964579995854,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": 0.36043199999999986,
+        "max_same_path_p50_span_ms": 0.020672000000000246,
+        "gpu_p50_beyond_repeat_noise": true
+      },
+      "exe_sha256": "e91c9eba431b701fae9d341933685048a23f5d94ecb264c135c2e41c418dc600"
+    },
+    "combined_64": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.187,
+          "cpu_ms_p95": 0.30210000000000004,
+          "gpu_ms_p50": 8.20216,
+          "gpu_ms_p95": 9.123246400000001,
+          "per_run_gpu_p50_ms": [
+            8.074304,
+            8.20216,
+            8.204912
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 7.103664
+          },
+          "peak_sampled_rd_bytes": 126481360
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.189,
+          "cpu_ms_p95": 0.241,
+          "gpu_ms_p50": 9.386096,
+          "gpu_ms_p95": 9.8526864,
+          "per_run_gpu_p50_ms": [
+            9.386096,
+            9.385968,
+            9.443424
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.61552,
+            "lighting": 7.633824
+          },
+          "peak_sampled_rd_bytes": 197262800
+        }
+      },
+      "deferred_time_saved_pct": -14.434441659270256,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": -1.238512,
+        "max_same_path_p50_span_ms": 0.1306080000000005,
+        "gpu_p50_beyond_repeat_noise": false
+      },
+      "exe_sha256": "e91c9eba431b701fae9d341933685048a23f5d94ecb264c135c2e41c418dc600"
+    },
+    "sun-shadow_0": {
+      "modes": {
+        "forward": {
+          "cpu_ms_p50": 0.09,
+          "cpu_ms_p95": 0.14620000000000005,
+          "gpu_ms_p50": 0.510112,
+          "gpu_ms_p95": 0.5141504,
+          "per_run_gpu_p50_ms": [
+            0.509728,
+            0.510112,
+            0.510656
+          ],
+          "stage_gpu_p50_ms": {
+            "forward_opaque": 0.340464
+          },
+          "peak_sampled_rd_bytes": 112187120
+        },
+        "deferred": {
+          "cpu_ms_p50": 0.098,
+          "cpu_ms_p95": 0.20310000000000003,
+          "gpu_ms_p50": 0.746848,
+          "gpu_ms_p95": 0.7535056,
+          "per_run_gpu_p50_ms": [
+            0.746848,
+            0.748608,
+            0.746576
+          ],
+          "stage_gpu_p50_ms": {
+            "gbuffer": 0.130896,
+            "lighting": 0.444416
+          },
+          "peak_sampled_rd_bytes": 182966000
+        }
+      },
+      "deferred_time_saved_pct": -46.40863182987264,
+      "paired_comparison": {
+        "pairs": 3,
+        "gpu_p50_forward_minus_deferred_ms": -0.23712,
+        "max_same_path_p50_span_ms": 0.0020320000000000338,
+        "gpu_p50_beyond_repeat_noise": false
+      },
+      "exe_sha256": "e91c9eba431b701fae9d341933685048a23f5d94ecb264c135c2e41c418dc600"
+    }
+  },
+  "surface_regression": {
+    "forward": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "excluded": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        },
+        "matched": {
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ]
+        },
+        "unlit": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        }
+      },
+      "ok": true,
+      "requested": 0,
+      "rows": [
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4
+        }
+      ]
+    },
+    "deferred": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask": 0,
+          "model": 0,
+          "roughness": 0.5
+        },
+        "excluded": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00731658935546875,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "matched": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "unlit": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00731658935546875,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        }
+      },
+      "ok": true,
+      "requested": 1,
+      "rows": [
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.00149917602539062
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0179901123046875
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061309814453125,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.499755859375
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.185302734375,
+            0.04656982421875,
+            0.0162506103515625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 1.0
+        },
+        {
+          "emissive": 10000.0,
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.39990234375
+        }
+      ]
+    }
+  }
+}

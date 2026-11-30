@@ -1,0 +1,3462 @@
+{
+  "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+  "noise_scope": "Four repeated cells; no separate A/A runs.",
+  "configuration": "1080p combined, 64 point lights, projected-shadow directional, GPU terrain",
+  "jobs": {
+    "19a-terrain-combined-capture": {
+      "exit": 1,
+      "elapsed_s": 8.394145250320435,
+      "command": [
+        "<local>/python.exe",
+        "-X",
+        "utf8",
+        "samples/deferred-benchmark/run_combined_reflection_performance.py",
+        "--exe",
+        "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/terrain-combined-capture",
+        "--phase",
+        "capture"
+      ]
+    },
+    "19b-terrain-combined-timing": {
+      "exit": 0,
+      "elapsed_s": 150.31930255889893,
+      "command": [
+        "<local>/python.exe",
+        "-X",
+        "utf8",
+        "samples/deferred-benchmark/run_combined_reflection_performance.py",
+        "--exe",
+        "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/terrain-combined-timing",
+        "--phase",
+        "timing"
+      ]
+    },
+    "19c-terrain-combined-capture-r2": {
+      "exit": 1,
+      "elapsed_s": 16.076154947280884,
+      "command": [
+        "<local>/python.exe",
+        "-X",
+        "utf8",
+        "samples/deferred-benchmark/run_combined_reflection_performance.py",
+        "--exe",
+        "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/terrain-combined-capture-r2",
+        "--phase",
+        "capture"
+      ]
+    },
+    "20a-terrain-combined-capture-r3": {
+      "exit": 0,
+      "elapsed_s": 18.00252413749695,
+      "command": [
+        "<local>/python.exe",
+        "-X",
+        "utf8",
+        "samples/deferred-benchmark/run_combined_reflection_performance.py",
+        "--exe",
+        "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+        "--output",
+        "test-output/terrain-combined-capture-r3",
+        "--phase",
+        "capture"
+      ]
+    }
+  },
+  "capture": {
+    "exe": "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+    "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+    "scene": "combined",
+    "phase": "capture",
+    "size": [
+      1920,
+      1080
+    ],
+    "lights": 64,
+    "warmup": 180,
+    "cells": {
+      "F0": "Forward+ off",
+      "D0": "Deferred off",
+      "F1": "Forward+ on",
+      "D1": "Deferred on"
+    },
+    "feature_on": "static local reflection probe and half-resolution SSR",
+    "runs": [
+      {
+        "driver": "d3d12",
+        "round": 1,
+        "cell": "D1",
+        "directory": "d3d12-r1-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 1
+        },
+        "combined_probe_evidence": {
+          "filter_steps": 0,
+          "forward_capture_markers": 6,
+          "mask_control": {
+            "changed_samples": 128140,
+            "cold_captures": 0,
+            "feature": "combined-probe",
+            "path": "deferred",
+            "peak": 0.187042236328125,
+            "sample_stride": 4
+          },
+          "ssr_ready_in_capture": true,
+          "engine_log_filter_step_markers": 1
+        },
+        "capture_frame": {
+          "capture_index": 1,
+          "cpu_begin_us": 3773773,
+          "cpu_end_us": 3861438,
+          "cpu_submit_gap_us": 6896,
+          "cpu_submit_marker_us": 3773761,
+          "cpu_us": 87665,
+          "gpu_begin_ns": 1795973443984009728,
+          "gpu_end_ns": 1795973444000556032,
+          "gpu_ns": 16546304,
+          "marker_start_ns": {
+            "< Render 3D Scene": 16512512,
+            "Deferred GBuffer": 1869568,
+            "Deferred Lighting": 2449408,
+            "Deferred Opaque End": 5865984,
+            "Deferred Terrain Indirect": 2443776,
+            "Depth Terrain Indirect": 550656,
+            "Pre Opaque Render": 1216256,
+            "Process Post Opaque Compositor Effects": 5872128,
+            "Process SSR": 768512,
+            "Render 3D Transparent Pass": 5892608,
+            "Render Depth Pre-Pass": 80384,
+            "Render Opaque Pass": 1862144,
+            "SSR Result Ready": 1212672,
+            "Shadow Terrain Indirect": 764416
+          },
+          "path": "deferred",
+          "segments": {
+            "gbuffer_ns": 579840,
+            "lighting_ns": 3416576
+          },
+          "submit_query_index": 0,
+          "submit_serial": 180,
+          "viewport_query_indices": [
+            5,
+            55
+          ]
+        },
+        "pixel_region": {
+          "rect": [
+            747,
+            454,
+            32,
+            32
+          ],
+          "source_size": [
+            1920,
+            1080
+          ],
+          "dtype": "float32 RGBA",
+          "max_abs_rgb": 0.19091796875,
+          "full_pixels_above_0_004": 2050011
+        }
+      },
+      {
+        "driver": "vulkan",
+        "round": 1,
+        "cell": "D1",
+        "directory": "vulkan-r1-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 1
+        },
+        "combined_probe_evidence": {
+          "filter_steps": 1,
+          "forward_capture_markers": 0,
+          "mask_control": {
+            "changed_samples": 128140,
+            "cold_captures": 0,
+            "feature": "combined-probe",
+            "path": "deferred",
+            "peak": 0.187042236328125,
+            "sample_stride": 4
+          },
+          "ssr_ready_in_capture": true,
+          "engine_log_filter_step_markers": 0
+        },
+        "capture_frame": {
+          "capture_index": 1,
+          "cpu_begin_us": 4464706,
+          "cpu_end_us": 4530922,
+          "cpu_submit_gap_us": 6918,
+          "cpu_submit_marker_us": 4464666,
+          "cpu_us": 66216,
+          "gpu_begin_ns": 1795973450692248896,
+          "gpu_end_ns": 1795973450709533408,
+          "gpu_ns": 17284512,
+          "marker_start_ns": {
+            "< Render 3D Scene": 17274176,
+            "Deferred GBuffer": 1615872,
+            "Deferred Lighting": 2240192,
+            "Deferred Opaque End": 6400960,
+            "Deferred Terrain Indirect": 2238144,
+            "Depth Terrain Indirect": 505536,
+            "Pre Opaque Render": 1083072,
+            "Process Post Opaque Compositor Effects": 6401728,
+            "Process SSR": 756800,
+            "Render 3D Transparent Pass": 6407872,
+            "Render Depth Pre-Pass": 53440,
+            "Render Opaque Pass": 1608736,
+            "SSR Result Ready": 1081024,
+            "Shadow Terrain Indirect": 755296
+          },
+          "path": "deferred",
+          "segments": {
+            "gbuffer_ns": 624320,
+            "lighting_ns": 4160768
+          },
+          "submit_query_index": 0,
+          "submit_serial": 180,
+          "viewport_query_indices": [
+            5,
+            55
+          ]
+        },
+        "pixel_region": {
+          "rect": [
+            747,
+            454,
+            32,
+            32
+          ],
+          "source_size": [
+            1920,
+            1080
+          ],
+          "dtype": "float32 RGBA",
+          "max_abs_rgb": 0.19091796875,
+          "full_pixels_above_0_004": 2050002
+        }
+      }
+    ],
+    "groups": {},
+    "retained_project_copies": [
+      {
+        "project": "test-output/terrain-combined-capture-r3/vulkan-r1-D1/project-uxthsgfu",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-capture-r3//vulkan-r1-D1//project-uxthsgfu'"
+      }
+    ]
+  },
+  "missing": [],
+  "first_capture_attempt": {
+    "run": "terrain-combined-capture/d3d12-r1-D1",
+    "capture_frame": {
+      "capture_index": 1,
+      "cpu_begin_us": 5434856,
+      "cpu_end_us": 5445553,
+      "cpu_submit_gap_us": 6928,
+      "cpu_submit_marker_us": 5434801,
+      "cpu_us": 10697,
+      "gpu_begin_ns": 1795973173278933504,
+      "gpu_end_ns": 1795973173295417856,
+      "gpu_ns": 16484352,
+      "marker_start_ns": {
+        "< Render 3D Scene": 16449536,
+        "Deferred GBuffer": 1878272,
+        "Deferred Lighting": 2449664,
+        "Deferred Opaque End": 5893632,
+        "Deferred Terrain Indirect": 2443776,
+        "Depth Terrain Indirect": 559360,
+        "Pre Opaque Render": 1219072,
+        "Process Post Opaque Compositor Effects": 5898752,
+        "Process SSR": 776448,
+        "Render 3D Transparent Pass": 5919232,
+        "Render Depth Pre-Pass": 81920,
+        "Render Opaque Pass": 1870336,
+        "SSR Result Ready": 1214976,
+        "Shadow Terrain Indirect": 772608
+      },
+      "path": "deferred",
+      "segments": {
+        "gbuffer_ns": 571392,
+        "lighting_ns": 3443968
+      },
+      "submit_query_index": 0,
+      "submit_serial": 180,
+      "viewport_query_indices": [
+        5,
+        55
+      ]
+    },
+    "captured_evidence": {
+      "filter_steps": 0,
+      "forward_capture_markers": 6,
+      "mask_control": {
+        "changed_samples": 128140,
+        "cold_captures": 0,
+        "feature": "combined-probe",
+        "path": "deferred",
+        "peak": 0.187042236328125,
+        "sample_stride": 4
+      },
+      "ssr_ready_in_capture": true
+    },
+    "engine_log_filter_steps": 1,
+    "scope": "Matched viewport windows missed filter profiling. The independent log and HDR mask control recorded the actual effect."
+  },
+  "capture_attempts": {
+    "terrain-combined-capture": {
+      "d3d12": {
+        "filter_steps": 0,
+        "forward_capture_markers": 6,
+        "mask_control": {
+          "changed_samples": 128140,
+          "cold_captures": 0,
+          "feature": "combined-probe",
+          "path": "deferred",
+          "peak": 0.187042236328125,
+          "sample_stride": 4
+        },
+        "ssr_ready_in_capture": true
+      }
+    },
+    "terrain-combined-capture-r2": {
+      "d3d12": {
+        "filter_steps": 0,
+        "forward_capture_markers": 6,
+        "mask_control": {
+          "changed_samples": 128140,
+          "cold_captures": 0,
+          "feature": "combined-probe",
+          "path": "deferred",
+          "peak": 0.187042236328125,
+          "sample_stride": 4
+        },
+        "ssr_ready_in_capture": true
+      },
+      "vulkan": {
+        "filter_steps": 1,
+        "forward_capture_markers": 0,
+        "mask_control": {
+          "changed_samples": 128140,
+          "cold_captures": 0,
+          "feature": "combined-probe",
+          "path": "deferred",
+          "peak": 0.187042236328125,
+          "sample_stride": 4
+        },
+        "ssr_ready_in_capture": true
+      }
+    },
+    "terrain-combined-capture-r3": {
+      "d3d12": {
+        "filter_steps": 0,
+        "forward_capture_markers": 6,
+        "mask_control": {
+          "changed_samples": 128140,
+          "cold_captures": 0,
+          "feature": "combined-probe",
+          "path": "deferred",
+          "peak": 0.187042236328125,
+          "sample_stride": 4
+        },
+        "ssr_ready_in_capture": true
+      },
+      "vulkan": {
+        "filter_steps": 1,
+        "forward_capture_markers": 0,
+        "mask_control": {
+          "changed_samples": 128140,
+          "cold_captures": 0,
+          "feature": "combined-probe",
+          "path": "deferred",
+          "peak": 0.187042236328125,
+          "sample_stride": 4
+        },
+        "ssr_ready_in_capture": true
+      }
+    }
+  },
+  "timing": {
+    "exe": "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+    "binary_sha256": "6e481e49d25eafc3de028de8a71ec52d9123e8fba1f6d1260f0f0cf3c6d99a22",
+    "scene": "combined",
+    "phase": "timing",
+    "size": [
+      1920,
+      1080
+    ],
+    "lights": 64,
+    "warmup": 180,
+    "cells": {
+      "F0": "Forward+ off",
+      "D0": "Deferred off",
+      "F1": "Forward+ on",
+      "D1": "Deferred on"
+    },
+    "feature_on": "static local reflection probe and half-resolution SSR",
+    "runs": [
+      {
+        "driver": "d3d12",
+        "round": 1,
+        "cell": "F0",
+        "directory": "d3d12-r1-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.76864,
+            "p95": 8.0480768,
+            "min": 6.395904,
+            "max": 8.452608
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.18,
+            "p95": 0.19705,
+            "min": 0.141,
+            "max": 0.237
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.9325,
+            "p95": 8.29415,
+            "min": 0.747,
+            "max": 26.758
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.939,
+            "p95": 8.2953,
+            "min": 0.747,
+            "max": 26.758
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.661952,
+              "p95": 6.811008,
+              "min": 5.311488,
+              "max": 7.13728
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 1,
+        "cell": "D0",
+        "directory": "d3d12-r1-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.247616,
+            "p95": 6.0880768,
+            "min": 4.971264,
+            "max": 6.113024
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.196,
+            "p95": 0.3431,
+            "min": 0.153,
+            "max": 0.39
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.4315,
+            "p95": 6.21015,
+            "min": 1.009,
+            "max": 92.971
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.416,
+            "p95": 6.2103,
+            "min": 1.009,
+            "max": 92.971
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.574464,
+              "p95": 0.8569088,
+              "min": 0.567296,
+              "max": 0.873216
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.349376,
+              "p95": 3.9316736,
+              "min": 3.316992,
+              "max": 4.053248
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 1,
+        "cell": "D1",
+        "directory": "d3d12-r1-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.276096,
+            "p95": 7.3146368,
+            "min": 6.025216,
+            "max": 7.40608
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.231,
+            "p95": 0.25315,
+            "min": 0.178,
+            "max": 0.431
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.4155,
+            "p95": 7.472600000000001,
+            "min": 6.072,
+            "max": 60.644
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.415,
+            "p95": 7.473199999999999,
+            "min": 6.072,
+            "max": 60.644
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.570368,
+              "p95": 0.8648064,
+              "min": 0.566016,
+              "max": 0.892672
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.454976,
+              "p95": 4.054656,
+              "min": 3.448064,
+              "max": 4.298752
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 1,
+        "cell": "F1",
+        "directory": "d3d12-r1-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.932288,
+            "p95": 9.357504,
+            "min": 7.670016,
+            "max": 9.765888
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2235,
+            "p95": 0.25139999999999996,
+            "min": 0.172,
+            "max": 0.456
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.0735,
+            "p95": 9.6296,
+            "min": 0.786,
+            "max": 44.308
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.072,
+            "p95": 9.6322,
+            "min": 0.786,
+            "max": 44.308
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.915136,
+              "p95": 7.154624,
+              "min": 5.65248,
+              "max": 7.495424
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 1,
+        "cell": "F0",
+        "directory": "vulkan-r1-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.964192,
+            "p95": 8.9664528,
+            "min": 7.085056,
+            "max": 9.119648
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.191,
+            "p95": 0.30725,
+            "min": 0.145,
+            "max": 0.341
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.2065,
+            "p95": 9.111600000000001,
+            "min": 0.577,
+            "max": 54.377
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.199,
+            "p95": 9.114199999999999,
+            "min": 0.577,
+            "max": 54.377
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.006688,
+              "p95": 7.9597152,
+              "min": 6.178688,
+              "max": 8.042656
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 1,
+        "cell": "D0",
+        "directory": "vulkan-r1-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 4.709264,
+            "p95": 5.598843199999999,
+            "min": 4.694144,
+            "max": 5.772608
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2,
+            "p95": 0.36434999999999995,
+            "min": 0.15,
+            "max": 0.421
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 4.9235,
+            "p95": 5.8690500000000005,
+            "min": 0.687,
+            "max": 66.774
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 4.919,
+            "p95": 5.8691,
+            "min": 0.687,
+            "max": 66.774
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.622592,
+              "p95": 0.9219231999999999,
+              "min": 0.616704,
+              "max": 0.935552
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.17968,
+              "p95": 3.7334432000000004,
+              "min": 3.172384,
+              "max": 3.844096
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 1,
+        "cell": "D1",
+        "directory": "vulkan-r1-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.609968,
+            "p95": 6.628099199999999,
+            "min": 5.52784,
+            "max": 6.843104
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.246,
+            "p95": 0.43729999999999997,
+            "min": 0.18,
+            "max": 0.505
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.8645,
+            "p95": 6.806850000000001,
+            "min": 5.567,
+            "max": 7.532
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.863,
+            "p95": 6.8077,
+            "min": 5.567,
+            "max": 7.532
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.627664,
+              "p95": 0.6351551999999999,
+              "min": 0.617632,
+              "max": 0.640416
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.261056,
+              "p95": 4.0369936,
+              "min": 3.2256,
+              "max": 4.065152
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 1,
+        "cell": "F1",
+        "directory": "vulkan-r1-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 8.975536,
+            "p95": 10.5583104,
+            "min": 8.480544,
+            "max": 10.812032
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.3665,
+            "p95": 0.4811,
+            "min": 0.174,
+            "max": 0.529
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 9.1315,
+            "p95": 10.762450000000001,
+            "min": 0.496,
+            "max": 29.647
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 9.092,
+            "p95": 10.7629,
+            "min": 0.496,
+            "max": 29.647
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.281024,
+              "p95": 8.6096176,
+              "min": 6.773824,
+              "max": 8.735616
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 2,
+        "cell": "D0",
+        "directory": "vulkan-r2-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 4.71408,
+            "p95": 5.753355200000001,
+            "min": 4.699104,
+            "max": 5.76688
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.1905,
+            "p95": 0.20225,
+            "min": 0.149,
+            "max": 0.232
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 4.8525,
+            "p95": 6.04605,
+            "min": 0.528,
+            "max": 63.479
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 4.851,
+            "p95": 6.0461,
+            "min": 0.528,
+            "max": 63.479
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.623808,
+              "p95": 0.9206175999999999,
+              "min": 0.615104,
+              "max": 0.933312
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.181072,
+              "p95": 3.739064,
+              "min": 3.172352,
+              "max": 3.894528
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 2,
+        "cell": "F1",
+        "directory": "vulkan-r2-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 8.964336,
+            "p95": 10.6853152,
+            "min": 8.486624,
+            "max": 10.765696
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.249,
+            "p95": 0.42810000000000004,
+            "min": 0.174,
+            "max": 0.506
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 9.1585,
+            "p95": 10.711,
+            "min": 0.959,
+            "max": 52.871
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 9.169,
+            "p95": 10.713,
+            "min": 0.959,
+            "max": 52.871
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.252,
+              "p95": 8.612172800000002,
+              "min": 6.776448,
+              "max": 8.75264
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 2,
+        "cell": "F0",
+        "directory": "vulkan-r2-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.963824,
+            "p95": 9.0049264,
+            "min": 7.08784,
+            "max": 9.11184
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.187,
+            "p95": 0.3335,
+            "min": 0.141,
+            "max": 0.389
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.24,
+            "p95": 9.17715,
+            "min": 0.793,
+            "max": 24.427
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.236,
+            "p95": 9.177299999999999,
+            "min": 0.793,
+            "max": 24.427
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.051584,
+              "p95": 7.9180608,
+              "min": 6.175904,
+              "max": 7.970368
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 2,
+        "cell": "D1",
+        "directory": "vulkan-r2-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.610688,
+            "p95": 6.605688,
+            "min": 5.550176,
+            "max": 6.820096
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.23,
+            "p95": 0.2562,
+            "min": 0.179,
+            "max": 0.433
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.8765,
+            "p95": 6.8241000000000005,
+            "min": 5.501,
+            "max": 7.127
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.876,
+            "p95": 6.6991999999999985,
+            "min": 5.501,
+            "max": 7.127
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.62744,
+              "p95": 0.6328128000000001,
+              "min": 0.620768,
+              "max": 0.891552
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.24128,
+              "p95": 4.0244592,
+              "min": 3.231744,
+              "max": 4.053632
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 2,
+        "cell": "D0",
+        "directory": "d3d12-r2-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.220864,
+            "p95": 6.049728,
+            "min": 4.9664,
+            "max": 6.313216
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2975,
+            "p95": 0.39929999999999993,
+            "min": 0.157,
+            "max": 0.491
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.344,
+            "p95": 6.1974,
+            "min": 4.985,
+            "max": 6.574
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.343,
+            "p95": 6.1915,
+            "min": 4.985,
+            "max": 6.492
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.57728,
+              "p95": 0.8717184,
+              "min": 0.565248,
+              "max": 0.879616
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.344128,
+              "p95": 3.9408128,
+              "min": 3.315712,
+              "max": 4.167424
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 2,
+        "cell": "F1",
+        "directory": "d3d12-r2-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.994496,
+            "p95": 9.4805376,
+            "min": 7.634944,
+            "max": 9.73312
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.222,
+            "p95": 0.24905000000000002,
+            "min": 0.17,
+            "max": 0.359
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.229,
+            "p95": 9.61945,
+            "min": 1.046,
+            "max": 85.485
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.231,
+            "p95": 9.6199,
+            "min": 1.046,
+            "max": 85.485
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.912576,
+              "p95": 7.383564799999999,
+              "min": 5.640192,
+              "max": 7.508224
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 2,
+        "cell": "F0",
+        "directory": "d3d12-r2-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.903552,
+            "p95": 8.1497472,
+            "min": 6.43072,
+            "max": 8.44928
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.182,
+            "p95": 0.33805,
+            "min": 0.142,
+            "max": 0.365
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 7.3785,
+            "p95": 8.361450000000001,
+            "min": 0.567,
+            "max": 35.176
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 7.418,
+            "p95": 8.3639,
+            "min": 0.567,
+            "max": 35.176
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.822464,
+              "p95": 6.893824,
+              "min": 5.34784,
+              "max": 7.110912
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 2,
+        "cell": "D1",
+        "directory": "d3d12-r2-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.26496,
+            "p95": 7.343398400000001,
+            "min": 6.010624,
+            "max": 7.40352
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.236,
+            "p95": 0.42319999999999997,
+            "min": 0.188,
+            "max": 0.578
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.4005,
+            "p95": 7.5125,
+            "min": 1.257,
+            "max": 68.581
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.402,
+            "p95": 7.514,
+            "min": 1.257,
+            "max": 68.581
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.57472,
+              "p95": 0.8642688000000001,
+              "min": 0.565248,
+              "max": 0.884224
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.478784,
+              "p95": 4.0875648,
+              "min": 3.448576,
+              "max": 4.324352
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 3,
+        "cell": "F1",
+        "directory": "d3d12-r3-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.995904,
+            "p95": 9.4959104,
+            "min": 7.647232,
+            "max": 9.835008
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2225,
+            "p95": 0.25925,
+            "min": 0.169,
+            "max": 0.401
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.256,
+            "p95": 9.70045,
+            "min": 0.626,
+            "max": 29.696
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.254,
+            "p95": 9.6541,
+            "min": 0.626,
+            "max": 29.696
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.935232,
+              "p95": 7.2941824,
+              "min": 5.654528,
+              "max": 7.602944
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 3,
+        "cell": "D1",
+        "directory": "d3d12-r3-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.308864,
+            "p95": 7.1520128,
+            "min": 6.014976,
+            "max": 7.438336
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.235,
+            "p95": 0.3461,
+            "min": 0.179,
+            "max": 0.44
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.4535,
+            "p95": 7.453600000000001,
+            "min": 0.978,
+            "max": 56.973
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.453,
+            "p95": 7.4552,
+            "min": 0.978,
+            "max": 56.973
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.57344,
+              "p95": 0.863872,
+              "min": 0.565504,
+              "max": 0.886784
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.49376,
+              "p95": 4.0861824,
+              "min": 3.446784,
+              "max": 4.265984
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 3,
+        "cell": "D0",
+        "directory": "d3d12-r3-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.20896,
+            "p95": 6.0550144,
+            "min": 4.993536,
+            "max": 6.108672
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.193,
+            "p95": 0.23654999999999995,
+            "min": 0.147,
+            "max": 0.501
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.359,
+            "p95": 6.2123,
+            "min": 1.055,
+            "max": 93.746
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.358,
+            "p95": 6.2126,
+            "min": 1.055,
+            "max": 93.746
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.57344,
+              "p95": 0.8648191999999999,
+              "min": 0.568064,
+              "max": 0.88064
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.348224,
+              "p95": 3.9383296,
+              "min": 3.332864,
+              "max": 4.156672
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 3,
+        "cell": "F0",
+        "directory": "d3d12-r3-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.780544,
+            "p95": 8.2299648,
+            "min": 6.428672,
+            "max": 9.215488
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.186,
+            "p95": 0.3354,
+            "min": 0.142,
+            "max": 0.385
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.9595,
+            "p95": 8.431799999999999,
+            "min": 1.088,
+            "max": 74.0
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.953,
+            "p95": 8.4356,
+            "min": 1.088,
+            "max": 74.0
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.686528,
+              "p95": 7.0520575999999995,
+              "min": 5.347584,
+              "max": 7.207168
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 3,
+        "cell": "F1",
+        "directory": "vulkan-r3-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 9.077056,
+            "p95": 10.638707199999999,
+            "min": 8.476736,
+            "max": 10.79328
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.222,
+            "p95": 0.24714999999999998,
+            "min": 0.175,
+            "max": 0.469
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 9.1795,
+            "p95": 10.741700000000002,
+            "min": 0.594,
+            "max": 41.871
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 9.189,
+            "p95": 10.7434,
+            "min": 0.594,
+            "max": 41.871
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.372688,
+              "p95": 8.688304,
+              "min": 6.76752,
+              "max": 8.78464
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 3,
+        "cell": "D1",
+        "directory": "vulkan-r3-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.626976,
+            "p95": 6.5656256,
+            "min": 5.544864,
+            "max": 6.83696
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.231,
+            "p95": 0.24305000000000002,
+            "min": 0.178,
+            "max": 0.276
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.8635,
+            "p95": 6.7360999999999995,
+            "min": 5.58,
+            "max": 7.059
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.862,
+            "p95": 6.7382,
+            "min": 5.58,
+            "max": 7.059
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.625904,
+              "p95": 0.63472,
+              "min": 0.619264,
+              "max": 0.638048
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.259616,
+              "p95": 4.024544,
+              "min": 3.232512,
+              "max": 4.074784
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 3,
+        "cell": "D0",
+        "directory": "vulkan-r3-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 4.739488,
+            "p95": 5.646688,
+            "min": 4.707936,
+            "max": 5.795424
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2105,
+            "p95": 0.31165,
+            "min": 0.156,
+            "max": 0.413
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 4.8945,
+            "p95": 6.0516000000000005,
+            "min": 0.814,
+            "max": 183.547
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 4.889,
+            "p95": 6.0531999999999995,
+            "min": 0.814,
+            "max": 183.547
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.627456,
+              "p95": 0.9202496,
+              "min": 0.617728,
+              "max": 0.93888
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.200832,
+              "p95": 3.76832,
+              "min": 3.182688,
+              "max": 3.878368
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 3,
+        "cell": "F0",
+        "directory": "vulkan-r3-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.955216,
+            "p95": 8.9952592,
+            "min": 7.092224,
+            "max": 9.172288
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2455,
+            "p95": 0.355,
+            "min": 0.142,
+            "max": 0.477
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.1955,
+            "p95": 9.19685,
+            "min": 0.766,
+            "max": 32.166
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.19,
+            "p95": 9.197700000000001,
+            "min": 0.766,
+            "max": 32.166
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.023264,
+              "p95": 7.942336,
+              "min": 6.186336,
+              "max": 8.022272
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 4,
+        "cell": "D1",
+        "directory": "vulkan-r4-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.607392,
+            "p95": 6.5789696,
+            "min": 5.551872,
+            "max": 6.837152
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.229,
+            "p95": 0.24749999999999997,
+            "min": 0.18,
+            "max": 0.532
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.864,
+            "p95": 6.663099999999999,
+            "min": 5.534,
+            "max": 7.115
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.864,
+            "p95": 6.6652,
+            "min": 5.534,
+            "max": 7.115
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.62744,
+              "p95": 0.6335455999999999,
+              "min": 0.62032,
+              "max": 0.636064
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.259952,
+              "p95": 4.0407632,
+              "min": 3.233024,
+              "max": 4.066304
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 4,
+        "cell": "F0",
+        "directory": "vulkan-r4-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.951552,
+            "p95": 9.1187056,
+            "min": 7.07088,
+            "max": 9.32384
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.1985,
+            "p95": 0.34805,
+            "min": 0.146,
+            "max": 0.375
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.1795,
+            "p95": 9.31475,
+            "min": 0.509,
+            "max": 70.17
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.18,
+            "p95": 9.3165,
+            "min": 0.509,
+            "max": 70.17
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.027056,
+              "p95": 8.0115536,
+              "min": 6.165376,
+              "max": 8.187904
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "vulkan",
+        "round": 4,
+        "cell": "F1",
+        "directory": "vulkan-r4-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 8.992784,
+            "p95": 10.5057456,
+            "min": 8.454112,
+            "max": 10.790848
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.2585,
+            "p95": 0.42729999999999996,
+            "min": 0.179,
+            "max": 0.523
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 9.1545,
+            "p95": 10.653,
+            "min": 0.591,
+            "max": 35.623
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 9.157,
+            "p95": 10.66,
+            "min": 0.591,
+            "max": 35.623
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 7.26152,
+              "p95": 8.6325728,
+              "min": 6.75984,
+              "max": 8.69776
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "vulkan",
+        "round": 4,
+        "cell": "D0",
+        "directory": "vulkan-r4-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 4.745216,
+            "p95": 5.6191184,
+            "min": 4.708032,
+            "max": 5.837888
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.202,
+            "p95": 0.3372,
+            "min": 0.15,
+            "max": 0.371
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 4.9645,
+            "p95": 5.9247,
+            "min": 0.524,
+            "max": 75.55
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 4.954,
+            "p95": 5.9304,
+            "min": 0.524,
+            "max": 75.55
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.62576,
+              "p95": 0.9250368,
+              "min": 0.617408,
+              "max": 0.93456
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.196544,
+              "p95": 3.7520464,
+              "min": 3.181376,
+              "max": 3.774624
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 4,
+        "cell": "D1",
+        "directory": "d3d12-r4-D1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.261632,
+            "p95": 7.348608,
+            "min": 6.01472,
+            "max": 7.407616
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.243,
+            "p95": 0.45435,
+            "min": 0.185,
+            "max": 0.55
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.4185,
+            "p95": 7.461,
+            "min": 1.119,
+            "max": 73.396
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.422,
+            "p95": 7.461,
+            "min": 1.119,
+            "max": 73.396
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.572928,
+              "p95": 0.862208,
+              "min": 0.565248,
+              "max": 0.87808
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.478272,
+              "p95": 4.0685568,
+              "min": 3.446784,
+              "max": 4.091136
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 4,
+        "cell": "F0",
+        "directory": "d3d12-r4-F0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 6.758272,
+            "p95": 8.2090624,
+            "min": 6.441984,
+            "max": 8.445952
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.179,
+            "p95": 0.19,
+            "min": 0.139,
+            "max": 0.215
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 6.8975,
+            "p95": 8.36575,
+            "min": 0.51,
+            "max": 36.501
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 6.897,
+            "p95": 8.3551,
+            "min": 0.51,
+            "max": 36.501
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.666944,
+              "p95": 6.8986111999999995,
+              "min": 5.353472,
+              "max": 7.135232
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      },
+      {
+        "driver": "d3d12",
+        "round": 4,
+        "cell": "F1",
+        "directory": "d3d12-r4-F1",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 7.972608,
+            "p95": 9.306764800000002,
+            "min": 7.70048,
+            "max": 9.848832
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.235,
+            "p95": 0.40829999999999994,
+            "min": 0.174,
+            "max": 0.498
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 8.13,
+            "p95": 9.38035,
+            "min": 0.94,
+            "max": 55.497
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 8.129,
+            "p95": 9.384699999999999,
+            "min": 0.94,
+            "max": 55.497
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "forward_opaque": {
+              "n": 120,
+              "p50": 5.93088,
+              "p95": 6.824473599999999,
+              "min": 5.66272,
+              "max": 7.57504
+            }
+          }
+        },
+        "ssr_ready_frames": 120
+      },
+      {
+        "driver": "d3d12",
+        "round": 4,
+        "cell": "D0",
+        "directory": "d3d12-r4-D0",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 120
+        },
+        "timing": {
+          "gpu_ms": {
+            "n": 120,
+            "p50": 5.136768,
+            "p95": 6.0765696,
+            "min": 4.97408,
+            "max": 6.13248
+          },
+          "cpu_ms": {
+            "n": 120,
+            "p50": 0.188,
+            "p95": 0.21014999999999998,
+            "min": 0.148,
+            "max": 0.375
+          },
+          "cpu_submit_gap_ms": {
+            "n": 120,
+            "p50": 5.3535,
+            "p95": 6.21115,
+            "min": 1.021,
+            "max": 139.052
+          },
+          "cpu_in_batch_submit_gap_ms": {
+            "n": 119,
+            "p50": 5.343,
+            "p95": 6.2123,
+            "min": 1.021,
+            "max": 139.052
+          },
+          "yield_boundary_samples": 1,
+          "segments_gpu_ms": {
+            "gbuffer": {
+              "n": 120,
+              "p50": 0.573184,
+              "p95": 0.8586624,
+              "min": 0.56704,
+              "max": 0.875264
+            },
+            "lighting": {
+              "n": 120,
+              "p50": 3.349504,
+              "p95": 3.93216,
+              "min": 3.317504,
+              "max": 4.155392
+            }
+          }
+        },
+        "ssr_ready_frames": 0
+      }
+    ],
+    "groups": {
+      "d3d12": {
+        "gpu_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  6.76864,
+                  6.903552,
+                  6.780544,
+                  6.758272
+                ],
+                "median_ms": 6.774592,
+                "same_cell_span_ms": 0.14528000000000052
+              },
+              "D0": {
+                "round_ms": [
+                  5.247616,
+                  5.220864,
+                  5.20896,
+                  5.136768
+                ],
+                "median_ms": 5.214912,
+                "same_cell_span_ms": 0.11084799999999984
+              },
+              "F1": {
+                "round_ms": [
+                  7.932288,
+                  7.994496,
+                  7.995904,
+                  7.972608
+                ],
+                "median_ms": 7.9835519999999995,
+                "same_cell_span_ms": 0.06361600000000056
+              },
+              "D1": {
+                "round_ms": [
+                  6.276096,
+                  6.26496,
+                  6.308864,
+                  6.261632
+                ],
+                "median_ms": 6.2705280000000005,
+                "same_cell_span_ms": 0.04723200000000016
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -1.5210240000000006,
+                  -1.6826880000000006,
+                  -1.5715839999999996,
+                  -1.6215039999999998
+                ],
+                "median_ms": -1.5965439999999997
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -1.6561919999999999,
+                  -1.7295359999999995,
+                  -1.6870400000000005,
+                  -1.7109760000000005
+                ],
+                "median_ms": -1.6990080000000005
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  1.02848,
+                  1.0440960000000006,
+                  1.0999039999999995,
+                  1.1248639999999996
+                ],
+                "median_ms": 1.072
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.1636479999999993,
+                  1.0909439999999995,
+                  1.2153600000000004,
+                  1.2143360000000003
+                ],
+                "median_ms": 1.1889919999999998
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.1351679999999993,
+                  -0.04684799999999889,
+                  -0.11545600000000089,
+                  -0.08947200000000066
+                ],
+                "median_ms": -0.10246400000000078
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  8.0480768,
+                  8.1497472,
+                  8.2299648,
+                  8.2090624
+                ],
+                "median_ms": 8.1794048,
+                "same_cell_span_ms": 0.18188799999999894
+              },
+              "D0": {
+                "round_ms": [
+                  6.0880768,
+                  6.049728,
+                  6.0550144,
+                  6.0765696
+                ],
+                "median_ms": 6.065792,
+                "same_cell_span_ms": 0.03834879999999963
+              },
+              "F1": {
+                "round_ms": [
+                  9.357504,
+                  9.4805376,
+                  9.4959104,
+                  9.306764800000002
+                ],
+                "median_ms": 9.4190208,
+                "same_cell_span_ms": 0.18914559999999803
+              },
+              "D1": {
+                "round_ms": [
+                  7.3146368,
+                  7.343398400000001,
+                  7.1520128,
+                  7.348608
+                ],
+                "median_ms": 7.3290176,
+                "same_cell_span_ms": 0.19659519999999997
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -1.9600000000000009,
+                  -2.1000192,
+                  -2.1749503999999993,
+                  -2.1324928000000005
+                ],
+                "median_ms": -2.1162560000000004
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -2.0428672000000008,
+                  -2.137139199999999,
+                  -2.3438976,
+                  -1.958156800000002
+                ],
+                "median_ms": -2.0900032
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  1.22656,
+                  1.2936704000000008,
+                  1.0969983999999995,
+                  1.2720383999999996
+                ],
+                "median_ms": 1.2492991999999998
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.3094272,
+                  1.3307903999999997,
+                  1.2659456000000002,
+                  1.097702400000001
+                ],
+                "median_ms": 1.2876864000000001
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.08286719999999992,
+                  -0.03711999999999893,
+                  -0.16894720000000074,
+                  0.1743359999999985
+                ],
+                "median_ms": -0.059993599999999425
+              }
+            }
+          }
+        },
+        "cpu_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  0.18,
+                  0.182,
+                  0.186,
+                  0.179
+                ],
+                "median_ms": 0.181,
+                "same_cell_span_ms": 0.007000000000000006
+              },
+              "D0": {
+                "round_ms": [
+                  0.196,
+                  0.2975,
+                  0.193,
+                  0.188
+                ],
+                "median_ms": 0.1945,
+                "same_cell_span_ms": 0.10949999999999999
+              },
+              "F1": {
+                "round_ms": [
+                  0.2235,
+                  0.222,
+                  0.2225,
+                  0.235
+                ],
+                "median_ms": 0.223,
+                "same_cell_span_ms": 0.012999999999999984
+              },
+              "D1": {
+                "round_ms": [
+                  0.231,
+                  0.236,
+                  0.235,
+                  0.243
+                ],
+                "median_ms": 0.2355,
+                "same_cell_span_ms": 0.011999999999999983
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  0.016000000000000014,
+                  0.11549999999999999,
+                  0.007000000000000006,
+                  0.009000000000000008
+                ],
+                "median_ms": 0.012500000000000011
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  0.007500000000000007,
+                  0.013999999999999985,
+                  0.012499999999999983,
+                  0.008000000000000007
+                ],
+                "median_ms": 0.010249999999999995
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.035,
+                  -0.0615,
+                  0.04199999999999998,
+                  0.05499999999999999
+                ],
+                "median_ms": 0.03849999999999999
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  0.04350000000000001,
+                  0.04000000000000001,
+                  0.036500000000000005,
+                  0.055999999999999994
+                ],
+                "median_ms": 0.04175000000000001
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.008500000000000008,
+                  -0.1015,
+                  0.005499999999999977,
+                  -0.0010000000000000009
+                ],
+                "median_ms": -0.004750000000000004
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  0.19705,
+                  0.33805,
+                  0.3354,
+                  0.19
+                ],
+                "median_ms": 0.266225,
+                "same_cell_span_ms": 0.14805000000000001
+              },
+              "D0": {
+                "round_ms": [
+                  0.3431,
+                  0.39929999999999993,
+                  0.23654999999999995,
+                  0.21014999999999998
+                ],
+                "median_ms": 0.289825,
+                "same_cell_span_ms": 0.18914999999999996
+              },
+              "F1": {
+                "round_ms": [
+                  0.25139999999999996,
+                  0.24905000000000002,
+                  0.25925,
+                  0.40829999999999994
+                ],
+                "median_ms": 0.25532499999999997,
+                "same_cell_span_ms": 0.15924999999999992
+              },
+              "D1": {
+                "round_ms": [
+                  0.25315,
+                  0.42319999999999997,
+                  0.3461,
+                  0.45435
+                ],
+                "median_ms": 0.38465,
+                "same_cell_span_ms": 0.2012
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  0.14605,
+                  0.061249999999999916,
+                  -0.09885000000000002,
+                  0.020149999999999973
+                ],
+                "median_ms": 0.040699999999999945
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  0.0017500000000000293,
+                  0.17414999999999994,
+                  0.08685000000000004,
+                  0.046050000000000035
+                ],
+                "median_ms": 0.06645000000000004
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  -0.08995000000000003,
+                  0.023900000000000032,
+                  0.10955000000000006,
+                  0.2442
+                ],
+                "median_ms": 0.06672500000000005
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  0.054349999999999954,
+                  -0.089,
+                  -0.07615,
+                  0.21829999999999994
+                ],
+                "median_ms": -0.01090000000000002
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.14429999999999998,
+                  0.11290000000000003,
+                  0.18570000000000006,
+                  0.025900000000000062
+                ],
+                "median_ms": 0.06940000000000004
+              }
+            }
+          }
+        },
+        "cpu_in_batch_submit_gap_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  6.939,
+                  7.418,
+                  6.953,
+                  6.897
+                ],
+                "median_ms": 6.946,
+                "same_cell_span_ms": 0.5209999999999999
+              },
+              "D0": {
+                "round_ms": [
+                  5.416,
+                  5.343,
+                  5.358,
+                  5.343
+                ],
+                "median_ms": 5.3505,
+                "same_cell_span_ms": 0.0730000000000004
+              },
+              "F1": {
+                "round_ms": [
+                  8.072,
+                  8.231,
+                  8.254,
+                  8.129
+                ],
+                "median_ms": 8.18,
+                "same_cell_span_ms": 0.18200000000000038
+              },
+              "D1": {
+                "round_ms": [
+                  6.415,
+                  6.402,
+                  6.453,
+                  6.422
+                ],
+                "median_ms": 6.4185,
+                "same_cell_span_ms": 0.051000000000000156
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -1.5229999999999997,
+                  -2.075,
+                  -1.5950000000000006,
+                  -1.5540000000000003
+                ],
+                "median_ms": -1.5745000000000005
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -1.6569999999999991,
+                  -1.8289999999999997,
+                  -1.8009999999999993,
+                  -1.7069999999999999
+                ],
+                "median_ms": -1.7539999999999996
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.9989999999999997,
+                  1.0590000000000002,
+                  1.0950000000000006,
+                  1.0789999999999997
+                ],
+                "median_ms": 1.069
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.1329999999999991,
+                  0.8129999999999997,
+                  1.3009999999999993,
+                  1.2319999999999993
+                ],
+                "median_ms": 1.1824999999999992
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.13399999999999945,
+                  0.24600000000000044,
+                  -0.20599999999999863,
+                  -0.15299999999999958
+                ],
+                "median_ms": -0.14349999999999952
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  8.2953,
+                  8.3639,
+                  8.4356,
+                  8.3551
+                ],
+                "median_ms": 8.3595,
+                "same_cell_span_ms": 0.14030000000000165
+              },
+              "D0": {
+                "round_ms": [
+                  6.2103,
+                  6.1915,
+                  6.2126,
+                  6.2123
+                ],
+                "median_ms": 6.2113,
+                "same_cell_span_ms": 0.021100000000000563
+              },
+              "F1": {
+                "round_ms": [
+                  9.6322,
+                  9.6199,
+                  9.6541,
+                  9.384699999999999
+                ],
+                "median_ms": 9.62605,
+                "same_cell_span_ms": 0.26940000000000097
+              },
+              "D1": {
+                "round_ms": [
+                  7.473199999999999,
+                  7.514,
+                  7.4552,
+                  7.461
+                ],
+                "median_ms": 7.4671,
+                "same_cell_span_ms": 0.05880000000000063
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -2.084999999999999,
+                  -2.1723999999999997,
+                  -2.2230000000000008,
+                  -2.1428000000000003
+                ],
+                "median_ms": -2.1576
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -2.159,
+                  -2.105899999999999,
+                  -2.1989,
+                  -1.9236999999999984
+                ],
+                "median_ms": -2.1324499999999995
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  1.2628999999999992,
+                  1.3225000000000007,
+                  1.2425999999999995,
+                  1.2487000000000004
+                ],
+                "median_ms": 1.2557999999999998
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.3369,
+                  1.2560000000000002,
+                  1.2184999999999988,
+                  1.0295999999999985
+                ],
+                "median_ms": 1.2372499999999995
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.07400000000000073,
+                  0.06650000000000045,
+                  0.024100000000000676,
+                  0.21910000000000185
+                ],
+                "median_ms": 0.04530000000000056
+              }
+            }
+          }
+        }
+      },
+      "vulkan": {
+        "gpu_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  7.964192,
+                  7.963824,
+                  7.955216,
+                  7.951552
+                ],
+                "median_ms": 7.9595199999999995,
+                "same_cell_span_ms": 0.012639999999999318
+              },
+              "D0": {
+                "round_ms": [
+                  4.709264,
+                  4.71408,
+                  4.739488,
+                  4.745216
+                ],
+                "median_ms": 4.726784,
+                "same_cell_span_ms": 0.035951999999999984
+              },
+              "F1": {
+                "round_ms": [
+                  8.975536,
+                  8.964336,
+                  9.077056,
+                  8.992784
+                ],
+                "median_ms": 8.98416,
+                "same_cell_span_ms": 0.11272000000000126
+              },
+              "D1": {
+                "round_ms": [
+                  5.609968,
+                  5.610688,
+                  5.626976,
+                  5.607392
+                ],
+                "median_ms": 5.610328,
+                "same_cell_span_ms": 0.019584000000000046
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -3.2549279999999996,
+                  -3.2497439999999997,
+                  -3.2157280000000004,
+                  -3.2063360000000003
+                ],
+                "median_ms": -3.232736
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -3.3655679999999997,
+                  -3.3536479999999997,
+                  -3.4500800000000007,
+                  -3.3853920000000004
+                ],
+                "median_ms": -3.37548
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.9007040000000002,
+                  0.8966079999999996,
+                  0.8874880000000003,
+                  0.8621759999999998
+                ],
+                "median_ms": 0.892048
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.0113440000000002,
+                  1.0005119999999996,
+                  1.1218400000000006,
+                  1.041232
+                ],
+                "median_ms": 1.026288
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.11064000000000007,
+                  -0.103904,
+                  -0.23435200000000034,
+                  -0.1790560000000001
+                ],
+                "median_ms": -0.1448480000000001
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  8.9664528,
+                  9.0049264,
+                  8.9952592,
+                  9.1187056
+                ],
+                "median_ms": 9.000092800000001,
+                "same_cell_span_ms": 0.1522527999999994
+              },
+              "D0": {
+                "round_ms": [
+                  5.598843199999999,
+                  5.753355200000001,
+                  5.646688,
+                  5.6191184
+                ],
+                "median_ms": 5.632903199999999,
+                "same_cell_span_ms": 0.15451200000000131
+              },
+              "F1": {
+                "round_ms": [
+                  10.5583104,
+                  10.6853152,
+                  10.638707199999999,
+                  10.5057456
+                ],
+                "median_ms": 10.5985088,
+                "same_cell_span_ms": 0.17956960000000066
+              },
+              "D1": {
+                "round_ms": [
+                  6.628099199999999,
+                  6.605688,
+                  6.5656256,
+                  6.5789696
+                ],
+                "median_ms": 6.5923288,
+                "same_cell_span_ms": 0.062473599999999685
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -3.3676096000000015,
+                  -3.2515712,
+                  -3.3485711999999994,
+                  -3.4995872000000006
+                ],
+                "median_ms": -3.3580904000000005
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -3.9302112000000005,
+                  -4.0796272,
+                  -4.073081599999999,
+                  -3.9267759999999994
+                ],
+                "median_ms": -4.0016464
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  1.0292560000000002,
+                  0.8523327999999992,
+                  0.9189375999999996,
+                  0.9598512000000001
+                ],
+                "median_ms": 0.9393943999999999
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.591857599999999,
+                  1.6803887999999993,
+                  1.6434479999999994,
+                  1.387039999999999
+                ],
+                "median_ms": 1.6176527999999992
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.5626015999999989,
+                  -0.8280560000000001,
+                  -0.7245103999999998,
+                  -0.4271887999999988
+                ],
+                "median_ms": -0.6435559999999994
+              }
+            }
+          }
+        },
+        "cpu_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  0.191,
+                  0.187,
+                  0.2455,
+                  0.1985
+                ],
+                "median_ms": 0.19475,
+                "same_cell_span_ms": 0.058499999999999996
+              },
+              "D0": {
+                "round_ms": [
+                  0.2,
+                  0.1905,
+                  0.2105,
+                  0.202
+                ],
+                "median_ms": 0.201,
+                "same_cell_span_ms": 0.01999999999999999
+              },
+              "F1": {
+                "round_ms": [
+                  0.3665,
+                  0.249,
+                  0.222,
+                  0.2585
+                ],
+                "median_ms": 0.25375000000000003,
+                "same_cell_span_ms": 0.1445
+              },
+              "D1": {
+                "round_ms": [
+                  0.246,
+                  0.23,
+                  0.231,
+                  0.229
+                ],
+                "median_ms": 0.2305,
+                "same_cell_span_ms": 0.016999999999999987
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  0.009000000000000008,
+                  0.003500000000000003,
+                  -0.035,
+                  0.003500000000000003
+                ],
+                "median_ms": 0.003500000000000003
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -0.1205,
+                  -0.01899999999999999,
+                  0.009000000000000008,
+                  -0.0295
+                ],
+                "median_ms": -0.024249999999999994
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.045999999999999985,
+                  0.03950000000000001,
+                  0.020500000000000018,
+                  0.026999999999999996
+                ],
+                "median_ms": 0.03325
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  0.1755,
+                  0.062,
+                  -0.023499999999999993,
+                  0.06
+                ],
+                "median_ms": 0.061
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.1295,
+                  -0.022499999999999992,
+                  0.04400000000000001,
+                  -0.033
+                ],
+                "median_ms": -0.027749999999999997
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  0.30725,
+                  0.3335,
+                  0.355,
+                  0.34805
+                ],
+                "median_ms": 0.34077500000000005,
+                "same_cell_span_ms": 0.04774999999999996
+              },
+              "D0": {
+                "round_ms": [
+                  0.36434999999999995,
+                  0.20225,
+                  0.31165,
+                  0.3372
+                ],
+                "median_ms": 0.32442499999999996,
+                "same_cell_span_ms": 0.16209999999999994
+              },
+              "F1": {
+                "round_ms": [
+                  0.4811,
+                  0.42810000000000004,
+                  0.24714999999999998,
+                  0.42729999999999996
+                ],
+                "median_ms": 0.42769999999999997,
+                "same_cell_span_ms": 0.23395000000000005
+              },
+              "D1": {
+                "round_ms": [
+                  0.43729999999999997,
+                  0.2562,
+                  0.24305000000000002,
+                  0.24749999999999997
+                ],
+                "median_ms": 0.25184999999999996,
+                "same_cell_span_ms": 0.19424999999999995
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  0.05709999999999993,
+                  -0.13125,
+                  -0.04335,
+                  -0.010850000000000026
+                ],
+                "median_ms": -0.027100000000000013
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -0.04380000000000006,
+                  -0.17190000000000005,
+                  -0.004099999999999965,
+                  -0.1798
+                ],
+                "median_ms": -0.10785000000000006
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.07295000000000001,
+                  0.05394999999999997,
+                  -0.06859999999999997,
+                  -0.08970000000000003
+                ],
+                "median_ms": -0.007324999999999998
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  0.17385,
+                  0.09460000000000002,
+                  -0.10785,
+                  0.07924999999999993
+                ],
+                "median_ms": 0.08692499999999997
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.10089999999999999,
+                  -0.04065000000000005,
+                  0.039250000000000035,
+                  -0.16894999999999996
+                ],
+                "median_ms": -0.07077500000000002
+              }
+            }
+          }
+        },
+        "cpu_in_batch_submit_gap_ms": {
+          "p50": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  8.199,
+                  8.236,
+                  8.19,
+                  8.18
+                ],
+                "median_ms": 8.1945,
+                "same_cell_span_ms": 0.05600000000000094
+              },
+              "D0": {
+                "round_ms": [
+                  4.919,
+                  4.851,
+                  4.889,
+                  4.954
+                ],
+                "median_ms": 4.904,
+                "same_cell_span_ms": 0.10299999999999976
+              },
+              "F1": {
+                "round_ms": [
+                  9.092,
+                  9.169,
+                  9.189,
+                  9.157
+                ],
+                "median_ms": 9.163,
+                "same_cell_span_ms": 0.09699999999999953
+              },
+              "D1": {
+                "round_ms": [
+                  5.863,
+                  5.876,
+                  5.862,
+                  5.864
+                ],
+                "median_ms": 5.8635,
+                "same_cell_span_ms": 0.014000000000000234
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -3.2800000000000002,
+                  -3.3850000000000007,
+                  -3.3009999999999993,
+                  -3.226
+                ],
+                "median_ms": -3.2904999999999998
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -3.229,
+                  -3.293,
+                  -3.327,
+                  -3.293
+                ],
+                "median_ms": -3.293
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.9440000000000008,
+                  1.0250000000000004,
+                  0.9729999999999999,
+                  0.9100000000000001
+                ],
+                "median_ms": 0.9585000000000004
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  0.8930000000000007,
+                  0.9329999999999998,
+                  0.9990000000000006,
+                  0.9770000000000003
+                ],
+                "median_ms": 0.9550000000000001
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  0.051000000000000156,
+                  0.09200000000000053,
+                  -0.02600000000000069,
+                  -0.06700000000000017
+                ],
+                "median_ms": 0.012499999999999734
+              }
+            }
+          },
+          "p95": {
+            "cells": {
+              "F0": {
+                "round_ms": [
+                  9.114199999999999,
+                  9.177299999999999,
+                  9.197700000000001,
+                  9.3165
+                ],
+                "median_ms": 9.1875,
+                "same_cell_span_ms": 0.20230000000000103
+              },
+              "D0": {
+                "round_ms": [
+                  5.8691,
+                  6.0461,
+                  6.0531999999999995,
+                  5.9304
+                ],
+                "median_ms": 5.98825,
+                "same_cell_span_ms": 0.18409999999999904
+              },
+              "F1": {
+                "round_ms": [
+                  10.7629,
+                  10.713,
+                  10.7434,
+                  10.66
+                ],
+                "median_ms": 10.7282,
+                "same_cell_span_ms": 0.10289999999999999
+              },
+              "D1": {
+                "round_ms": [
+                  6.8077,
+                  6.6991999999999985,
+                  6.7382,
+                  6.6652
+                ],
+                "median_ms": 6.718699999999999,
+                "same_cell_span_ms": 0.14250000000000007
+              }
+            },
+            "paired_delta": {
+              "deferred_minus_forward_off": {
+                "round_ms": [
+                  -3.245099999999998,
+                  -3.131199999999999,
+                  -3.1445000000000016,
+                  -3.3861
+                ],
+                "median_ms": -3.1948
+              },
+              "deferred_minus_forward_on": {
+                "round_ms": [
+                  -3.9552000000000005,
+                  -4.013800000000001,
+                  -4.005199999999999,
+                  -3.9948000000000006
+                ],
+                "median_ms": -4.0
+              },
+              "deferred_reflection_adder": {
+                "round_ms": [
+                  0.9385999999999992,
+                  0.6530999999999985,
+                  0.6850000000000005,
+                  0.7347999999999999
+                ],
+                "median_ms": 0.7099000000000002
+              },
+              "forward_reflection_adder": {
+                "round_ms": [
+                  1.6487000000000016,
+                  1.5357000000000003,
+                  1.5456999999999983,
+                  1.3435000000000006
+                ],
+                "median_ms": 1.5406999999999993
+              },
+              "deferred_minus_forward_reflection_adder": {
+                "round_ms": [
+                  -0.7101000000000024,
+                  -0.8826000000000018,
+                  -0.8606999999999978,
+                  -0.6087000000000007
+                ],
+                "median_ms": -0.7854000000000001
+              }
+            }
+          }
+        }
+      }
+    },
+    "retained_project_copies": [
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r1-F0/project-j6niv9i5",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r1-F0//project-j6niv9i5'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r1-D0/project-hzjx68sl",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r1-D0//project-hzjx68sl'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r1-D1/project-rmh172qz",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r1-D1//project-rmh172qz'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r1-F1/project-_kjeycru",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r1-F1//project-_kjeycru'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r2-D0/project-8ylch9r7",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r2-D0//project-8ylch9r7'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r2-F1/project-4kenlyzy",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r2-F1//project-4kenlyzy'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r2-F0/project-e2u7fad7",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r2-F0//project-e2u7fad7'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r2-D1/project-ddp_4vb0",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r2-D1//project-ddp_4vb0'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r3-F1/project-kvmbqlkr",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r3-F1//project-kvmbqlkr'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r3-D1/project-91iccevk",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r3-D1//project-91iccevk'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r3-D0/project-8kgo60kq",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r3-D0//project-8kgo60kq'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r3-F0/project-m00nrttz",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r3-F0//project-m00nrttz'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r4-D1/project-4br24z8d",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r4-D1//project-4br24z8d'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r4-F0/project-lpbuukud",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r4-F0//project-lpbuukud'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r4-F1/project-5zjrycq7",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r4-F1//project-5zjrycq7'"
+      },
+      {
+        "project": "test-output/terrain-combined-timing/vulkan-r4-D0/project-5gbg31xb",
+        "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//terrain-combined-timing//vulkan-r4-D0//project-5gbg31xb'"
+      }
+    ]
+  },
+  "paired_noise": {
+    "d3d12": {
+      "gpu_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.14528000000000052,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.06361600000000056,
+            "paired_delta_clears_observed_span": true
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.18188799999999894,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.19659519999999997,
+            "paired_delta_clears_observed_span": true
+          }
+        }
+      },
+      "cpu_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.10949999999999999,
+            "paired_delta_clears_observed_span": false
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.012999999999999984,
+            "paired_delta_clears_observed_span": false
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.18914999999999996,
+            "paired_delta_clears_observed_span": false
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.2012,
+            "paired_delta_clears_observed_span": false
+          }
+        }
+      },
+      "cpu_in_batch_submit_gap_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.5209999999999999,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.18200000000000038,
+            "paired_delta_clears_observed_span": true
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.14030000000000165,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.26940000000000097,
+            "paired_delta_clears_observed_span": true
+          }
+        }
+      }
+    },
+    "vulkan": {
+      "gpu_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.035951999999999984,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.11272000000000126,
+            "paired_delta_clears_observed_span": true
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.15451200000000131,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.17956960000000066,
+            "paired_delta_clears_observed_span": true
+          }
+        }
+      },
+      "cpu_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.058499999999999996,
+            "paired_delta_clears_observed_span": false
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.1445,
+            "paired_delta_clears_observed_span": false
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.16209999999999994,
+            "paired_delta_clears_observed_span": false
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.23395000000000005,
+            "paired_delta_clears_observed_span": false
+          }
+        }
+      },
+      "cpu_in_batch_submit_gap_ms": {
+        "p50": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.10299999999999976,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.09699999999999953,
+            "paired_delta_clears_observed_span": true
+          }
+        },
+        "p95": {
+          "off": {
+            "max_repeated_cell_span_ms": 0.20230000000000103,
+            "paired_delta_clears_observed_span": true
+          },
+          "on": {
+            "max_repeated_cell_span_ms": 0.14250000000000007,
+            "paired_delta_clears_observed_span": true
+          }
+        }
+      }
+    }
+  }
+}

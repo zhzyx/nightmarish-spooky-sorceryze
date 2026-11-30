@@ -1,0 +1,112 @@
+{
+  "engine_exe": "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+  "engine_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "scene": "opaque",
+  "size": [
+    320,
+    180
+  ],
+  "frames": 300,
+  "warmup": 180,
+  "smoke": false,
+  "timing_batch_size": 128,
+  "runs": [
+    {
+      "repeat": 1,
+      "request": "forward",
+      "lights": 64,
+      "phase": "capture",
+      "directory": "r1-forward-064-capture",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 1
+        },
+        "hdr_stage": "post_transparent_pre_tonemap",
+        "roi": [
+          157,
+          87,
+          7,
+          7
+        ],
+        "roi_all_lights": 0.709886290258291,
+        "roi_dark": 0.0320863067626953,
+        "roi_verified_lights": 64,
+        "roi_additivity_error": 0.000408669047452737,
+        "hdr_alpha_coverage": 0.609375
+      }
+    },
+    {
+      "repeat": 1,
+      "request": "deferred",
+      "lights": 64,
+      "phase": "capture",
+      "directory": "r1-deferred-064-capture",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 1
+        },
+        "hdr_stage": "post_transparent_pre_tonemap",
+        "roi": [
+          157,
+          87,
+          7,
+          7
+        ],
+        "roi_all_lights": 0.709681879783163,
+        "roi_dark": 0.0320568908691406,
+        "roi_verified_lights": 64,
+        "roi_additivity_error": 0.00043909376494855,
+        "hdr_alpha_coverage": 0.609375
+      }
+    }
+  ],
+  "hdr_comparisons": [
+    {
+      "repeat": 1,
+      "lights": 64,
+      "sample_stride": 1,
+      "interior_relative_rgb": {
+        "n": 53916,
+        "p50": 0.00041050903119868636,
+        "p95": 0.000877963125548727,
+        "min": 0.0,
+        "max": 0.003686635944700461
+      },
+      "alpha_coverage_mismatch_pixels": 0,
+      "edge_relative_rgb": {
+        "n": 2688,
+        "p50": 0.000564652738565782,
+        "p95": 0.0026833042445615993,
+        "min": 0.0,
+        "max": 0.0033112582781456954
+      },
+      "roi_relative_rgb": {
+        "n": 49,
+        "p50": 0.0005694760820045558,
+        "p95": 0.0005714285714285715,
+        "min": 0.0,
+        "max": 0.0005717552887364208
+      },
+      "alpha_max_absolute": 0.0,
+      "goal_p95": 0.02,
+      "pass": true,
+      "feature_controls": {}
+    }
+  ],
+  "repeat_comparisons": {
+    "64": null
+  },
+  "retained_project_copies": [
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-capture-omnis/r1-forward-064-capture/project-qtyxbvkv",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-capture-omnis//r1-forward-064-capture//project-qtyxbvkv'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-capture-omnis/r1-deferred-064-capture/project-3vrtjxyu",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-capture-omnis//r1-deferred-064-capture//project-3vrtjxyu'"
+    }
+  ],
+  "failures": 0
+}

@@ -1,0 +1,642 @@
+{
+  "d3d12/deferred": {
+    "exit": 0,
+    "report": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask": 0,
+          "model": 0,
+          "roughness": 0.5
+        },
+        "excluded": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "matched": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "unlit": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        }
+      },
+      "ok": true,
+      "requested": 1,
+      "rows": [
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.00150000001303852
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0179999992251396
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.499949991703033
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.500050008296967
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 1.0
+        },
+        {
+          "emissive": 10000.0,
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.400000005960464
+        }
+      ]
+    }
+  },
+  "d3d12/forward": {
+    "exit": 0,
+    "report": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "excluded": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        },
+        "matched": {
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ]
+        },
+        "unlit": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        }
+      },
+      "ok": true,
+      "requested": 0,
+      "rows": [
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4
+        }
+      ]
+    }
+  },
+  "vulkan/deferred": {
+    "exit": 0,
+    "report": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask": 0,
+          "model": 0,
+          "roughness": 0.5
+        },
+        "excluded": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "matched": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "unlit": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        }
+      },
+      "ok": true,
+      "requested": 1,
+      "rows": [
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.00150000001303852
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0179999992251396
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.499949991703033
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.500050008296967
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 1.0
+        },
+        {
+          "emissive": 10000.0,
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.400000005960464
+        }
+      ]
+    }
+  },
+  "vulkan/forward": {
+    "exit": 0,
+    "report": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "excluded": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        },
+        "matched": {
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ]
+        },
+        "unlit": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        }
+      },
+      "ok": true,
+      "requested": 0,
+      "rows": [
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4
+        }
+      ]
+    }
+  }
+}

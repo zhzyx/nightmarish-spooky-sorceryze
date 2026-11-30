@@ -1,0 +1,1056 @@
+{
+  "issue": 2251,
+  "system": {
+    "os": "Windows 10 Pro 10.0.19045",
+    "cpu": "AMD Ryzen 9 5950X",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "memory_mib": 8192,
+    "driver": "591.59",
+    "vulkan": "1.4.325",
+    "engine": {
+      "build": "custom_build",
+      "hash": "ef9f2878f32477c72d6f7229fcf0de469989bdc3",
+      "hex": 264192,
+      "major": 4,
+      "minor": 8,
+      "patch": 0,
+      "status": "beta",
+      "string": "4.8-beta (custom_build)",
+      "timestamp": 1795684581
+    },
+    "executable_sha256": "78b67f9f6b9d87479b050a3475558d2944c62ef72373c6e8dbc0784241002586"
+  },
+  "protocol": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "warmup_submissions": 750,
+    "measured_submissions_per_run": 600,
+    "repetitions": 3,
+    "timing_submit_batch": 128,
+    "scene": "Fixed orthographic camera. Static Burley/GGX plate and sphere. All requested Omni overlap a 7x7 ROI.",
+    "gpu_ms": "Viewport GPU timestamp interval. Per-configuration medians of three run percentiles.",
+    "cpu_ms": "Viewport CPU render/submit interval.",
+    "rd_peak_bytes": "Highest RD allocator snapshot following a measured submit. Excludes unobserved intervals and external allocations."
+  },
+  "timing": {
+    "before": {
+      "exe_sha256": "af4a6552bc201670cb82db0f3fc4638561fb7d31d9f4b2469150a32cb715980d",
+      "lights": {
+        "1": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 0.428064,
+              "gpu_ms_p95": 0.4320368,
+              "cpu_ms_p50": 0.062,
+              "cpu_ms_p95": 0.102,
+              "per_run_gpu_ms_p50": [
+                0.425392,
+                0.428064,
+                0.428688
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 0.219808
+              }
+            },
+            "deferred": {
+              "gpu_ms_p50": 0.46576,
+              "gpu_ms_p95": 0.4701456,
+              "cpu_ms_p50": 0.062,
+              "cpu_ms_p95": 0.07904999999999995,
+              "per_run_gpu_ms_p50": [
+                0.462464,
+                0.46576,
+                0.466048
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.133824,
+                "lighting": 0.1248
+              }
+            }
+          },
+          "deferred_gpu_time_reduction_percent": -8.806159826567992,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": -0.037360000000000004,
+            "max_same_path_p50_span_ms": 0.0035840000000000316,
+            "deferred_win_beyond_repeat_noise": false
+          }
+        },
+        "64": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 3.339984,
+              "gpu_ms_p95": 3.7158751999999997,
+              "cpu_ms_p50": 0.096,
+              "cpu_ms_p95": 0.1460999999999999,
+              "per_run_gpu_ms_p50": [
+                3.582384,
+                3.339984,
+                3.1076
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 2.503696
+              }
+            },
+            "deferred": {
+              "gpu_ms_p50": 2.77968,
+              "gpu_ms_p95": 3.4811503999999998,
+              "cpu_ms_p50": 0.099,
+              "cpu_ms_p95": 0.146,
+              "per_run_gpu_ms_p50": [
+                2.764704,
+                2.77968,
+                2.797888
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.134016,
+                "lighting": 2.04672
+              }
+            }
+          },
+          "deferred_gpu_time_reduction_percent": 16.775649224666942,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": 0.5603039999999999,
+            "max_same_path_p50_span_ms": 0.47478399999999965,
+            "deferred_win_beyond_repeat_noise": true
+          }
+        },
+        "256": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 16.901536,
+              "gpu_ms_p95": 17.331936,
+              "cpu_ms_p50": 0.153,
+              "cpu_ms_p95": 0.23304999999999995,
+              "per_run_gpu_ms_p50": [
+                16.717744,
+                16.901536,
+                16.902752
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 14.822144
+              }
+            },
+            "deferred": {
+              "gpu_ms_p50": 11.693536,
+              "gpu_ms_p95": 12.0888976,
+              "cpu_ms_p50": 0.173,
+              "cpu_ms_p95": 0.30104999999999993,
+              "per_run_gpu_ms_p50": [
+                11.57128,
+                11.693536,
+                11.90544
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.135232,
+                "lighting": 9.578048
+              }
+            }
+          },
+          "deferred_gpu_time_reduction_percent": 30.813767458768247,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": 5.146464,
+            "max_same_path_p50_span_ms": 0.3341600000000007,
+            "deferred_win_beyond_repeat_noise": true
+          }
+        }
+      }
+    },
+    "single_omni": {
+      "exe_sha256": "a18493ac7e4d10dbb8a124d8e58c28163e9ab1d5c27418e57e2c9d4ae2f302fb",
+      "lights": {
+        "1": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 0.425216,
+              "gpu_ms_p95": 0.429088,
+              "cpu_ms_p50": 0.058,
+              "cpu_ms_p95": 0.10204999999999996,
+              "per_run_gpu_ms_p50": [
+                0.425552,
+                0.424896,
+                0.425216
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 0.217888
+              }
+            },
+            "deferred": {
+              "gpu_ms_p50": 0.436864,
+              "gpu_ms_p95": 0.44121920000000003,
+              "cpu_ms_p50": 0.063,
+              "cpu_ms_p95": 0.079,
+              "per_run_gpu_ms_p50": [
+                0.43696,
+                0.436768,
+                0.436864
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.132256,
+                "lighting": 0.096064
+              }
+            }
+          },
+          "deferred_gpu_time_reduction_percent": -2.7393136664659825,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": -0.011647999999999992,
+            "max_same_path_p50_span_ms": 0.0006559999999999899,
+            "gpu_p50_beyond_repeat_noise": false
+          }
+        }
+      }
+    },
+    "final": {
+      "exe_sha256": "78b67f9f6b9d87479b050a3475558d2944c62ef72373c6e8dbc0784241002586",
+      "lights": {
+        "1": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 0.42784,
+              "gpu_ms_p95": 0.4317152,
+              "cpu_ms_p50": 0.058,
+              "cpu_ms_p95": 0.10104999999999996,
+              "per_run_gpu_ms_p50": [
+                0.426048,
+                0.427936,
+                0.42784
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 0.219712
+              },
+              "rd_peak_bytes": 77165696
+            },
+            "deferred": {
+              "gpu_ms_p50": 0.433232,
+              "gpu_ms_p95": 0.437408,
+              "cpu_ms_p50": 0.062,
+              "cpu_ms_p95": 0.077,
+              "per_run_gpu_ms_p50": [
+                0.430976,
+                0.43376,
+                0.433232
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.127296,
+                "lighting": 0.096256
+              },
+              "rd_peak_bytes": 147944576
+            }
+          },
+          "deferred_gpu_time_reduction_percent": -1.2602842183994034,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": -0.005392000000000008,
+            "max_same_path_p50_span_ms": 0.002783999999999953,
+            "gpu_p50_beyond_repeat_noise": false
+          }
+        },
+        "64": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 3.1156,
+              "gpu_ms_p95": 3.7541903999999997,
+              "cpu_ms_p50": 0.093,
+              "cpu_ms_p95": 0.146,
+              "per_run_gpu_ms_p50": [
+                3.59576,
+                3.091648,
+                3.1156
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 2.505616
+              },
+              "rd_peak_bytes": 77165696
+            },
+            "deferred": {
+              "gpu_ms_p50": 2.768784,
+              "gpu_ms_p95": 3.4742975999999994,
+              "cpu_ms_p50": 0.101,
+              "cpu_ms_p95": 0.1510999999999999,
+              "per_run_gpu_ms_p50": [
+                2.765968,
+                2.768784,
+                2.796592
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.128144,
+                "lighting": 2.050048
+              },
+              "rd_peak_bytes": 147944576
+            }
+          },
+          "deferred_gpu_time_reduction_percent": 11.131595840287586,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": 0.32286400000000004,
+            "max_same_path_p50_span_ms": 0.5041119999999997,
+            "gpu_p50_beyond_repeat_noise": false
+          }
+        },
+        "256": {
+          "modes": {
+            "forward": {
+              "gpu_ms_p50": 16.912096,
+              "gpu_ms_p95": 17.2548912,
+              "cpu_ms_p50": 0.157,
+              "cpu_ms_p95": 0.271,
+              "per_run_gpu_ms_p50": [
+                17.03712,
+                16.912096,
+                16.828352
+              ],
+              "segments_gpu_ms_p50": {
+                "forward_opaque": 14.75944
+              },
+              "rd_peak_bytes": 77165696
+            },
+            "deferred": {
+              "gpu_ms_p50": 11.66128,
+              "gpu_ms_p95": 12.1244224,
+              "cpu_ms_p50": 0.158,
+              "cpu_ms_p95": 0.2540999999999999,
+              "per_run_gpu_ms_p50": [
+                11.66128,
+                11.543376,
+                11.98288
+              ],
+              "segments_gpu_ms_p50": {
+                "gbuffer": 0.129408,
+                "lighting": 9.559984
+              },
+              "rd_peak_bytes": 147944576
+            }
+          },
+          "deferred_gpu_time_reduction_percent": 31.04769509349994,
+          "paired_repeats": {
+            "pairs": 3,
+            "gpu_p50_forward_minus_deferred_ms": 5.368719999999998,
+            "max_same_path_p50_span_ms": 0.43950399999999945,
+            "gpu_p50_beyond_repeat_noise": true
+          }
+        }
+      }
+    }
+  },
+  "quality": {
+    "capture": {
+      "size": [
+        1920,
+        1080
+      ],
+      "comparisons": [
+        {
+          "repeat": 1,
+          "lights": 1,
+          "sample_stride": 3,
+          "interior_relative_rgb": {
+            "n": 229223,
+            "p50": 0.0006103515625,
+            "p95": 0.0006103515625,
+            "min": 0.0,
+            "max": 0.001863932898415657
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 1177,
+            "p50": 0.0006103515625,
+            "p95": 0.0006103515625,
+            "min": 0.0,
+            "max": 0.0017452006980802793
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0006103515625,
+            "p95": 0.0006103515625,
+            "min": 0.0,
+            "max": 0.0006103515625
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        },
+        {
+          "repeat": 1,
+          "lights": 64,
+          "sample_stride": 3,
+          "interior_relative_rgb": {
+            "n": 229143,
+            "p50": 0.0004098360655737705,
+            "p95": 0.0009057971014492754,
+            "min": 0.0,
+            "max": 0.0038314176245210726
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 1257,
+            "p50": 0.000564652738565782,
+            "p95": 0.0011360023864269836,
+            "min": 0.0,
+            "max": 0.003169572107765452
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0005694760820045558,
+            "p95": 0.0005698005698005698,
+            "min": 0.0,
+            "max": 0.0005698005698005698
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        },
+        {
+          "repeat": 1,
+          "lights": 256,
+          "sample_stride": 3,
+          "interior_relative_rgb": {
+            "n": 229222,
+            "p50": 0.00040064102564102563,
+            "p95": 0.0009090909090909091,
+            "min": 0.0,
+            "max": 0.0037914691943127963
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 1178,
+            "p50": 0.0005415651629153539,
+            "p95": 0.001735976254700916,
+            "min": 0.0,
+            "max": 0.003289473684210526
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0005787037037037037,
+            "p95": 0.0005790387955993051,
+            "min": 0.0,
+            "max": 0.0005790387955993051
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        }
+      ],
+      "runs": [
+        {
+          "run": "r1-deferred-001-capture",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 1
+          },
+          "roi_verified_lights": 1,
+          "roi_additivity_error": 0.0
+        },
+        {
+          "run": "r1-deferred-064-capture",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 1
+          },
+          "roi_verified_lights": 64,
+          "roi_additivity_error": 0.000437237548828628
+        },
+        {
+          "run": "r1-deferred-256-capture",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 1
+          },
+          "roi_verified_lights": 256,
+          "roi_additivity_error": 0.00180668297592979
+        },
+        {
+          "run": "r1-forward-001-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": 1,
+          "roi_additivity_error": 0.0
+        },
+        {
+          "run": "r1-forward-064-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": 64,
+          "roi_additivity_error": 0.000416160801478771
+        },
+        {
+          "run": "r1-forward-256-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": 256,
+          "roi_additivity_error": 0.0015771166120242
+        }
+      ]
+    },
+    "transparent": {
+      "size": [
+        1920,
+        1080
+      ],
+      "comparisons": [
+        {
+          "repeat": 1,
+          "lights": 64,
+          "sample_stride": 3,
+          "interior_relative_rgb": {
+            "n": 228722,
+            "p50": 0.00038880248833592535,
+            "p95": 0.0009049773755656109,
+            "min": 0.0,
+            "max": 0.0038314176245210726
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 1678,
+            "p50": 0.0005337603796237154,
+            "p95": 0.0009589107899661943,
+            "min": 0.0,
+            "max": 0.003169572107765452
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0005694760820045558,
+            "p95": 0.0005698005698005698,
+            "min": 0.0,
+            "max": 0.0005698005698005698
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        }
+      ],
+      "runs": [
+        {
+          "run": "r1-deferred-064-capture",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-deferred-064-timing",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 120
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-timing",
+          "requested": 0,
+          "path_counts": {
+            "forward": 120
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        }
+      ],
+      "overlap": {
+        "x": 1240,
+        "y": 440,
+        "width": 80,
+        "height": 80,
+        "relative_rgb_p95": 0.0009140767824497258,
+        "relative_rgb_max": 0.00101010101010101
+      }
+    },
+    "fallback": {
+      "size": [
+        320,
+        180
+      ],
+      "comparisons": [
+        {
+          "repeat": 1,
+          "lights": 64,
+          "sample_stride": 1,
+          "interior_relative_rgb": {
+            "n": 53074,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 3530,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        }
+      ],
+      "runs": [
+        {
+          "run": "r1-deferred-064-capture",
+          "requested": 1,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-deferred-064-timing",
+          "requested": 1,
+          "path_counts": {
+            "forward": 12
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-timing",
+          "requested": 0,
+          "path_counts": {
+            "forward": 12
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        }
+      ]
+    },
+    "smoke": {
+      "size": [
+        320,
+        180
+      ],
+      "comparisons": [
+        {
+          "repeat": 1,
+          "lights": 64,
+          "sample_stride": 1,
+          "interior_relative_rgb": {
+            "n": 53084,
+            "p50": 0.000390015600624025,
+            "p95": 0.0008718395815170009,
+            "min": 0.0,
+            "max": 0.003686635944700461
+          },
+          "alpha_coverage_mismatch_pixels": 0,
+          "edge_relative_rgb": {
+            "n": 3520,
+            "p50": 0.000491159254045852,
+            "p95": 0.0025711583510416723,
+            "min": 0.0,
+            "max": 0.0033112582781456954
+          },
+          "roi_relative_rgb": {
+            "n": 49,
+            "p50": 0.0005694760820045558,
+            "p95": 0.0005714285714285715,
+            "min": 0.0,
+            "max": 0.0005717552887364208
+          },
+          "alpha_max_absolute": 0.0,
+          "goal_p95": 0.02,
+          "pass": true
+        }
+      ],
+      "runs": [
+        {
+          "run": "r1-deferred-064-capture",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-deferred-064-timing",
+          "requested": 1,
+          "path_counts": {
+            "deferred": 12
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-capture",
+          "requested": 0,
+          "path_counts": {
+            "forward": 1
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        },
+        {
+          "run": "r1-forward-064-timing",
+          "requested": 0,
+          "path_counts": {
+            "forward": 12
+          },
+          "roi_verified_lights": null,
+          "roi_additivity_error": null
+        }
+      ]
+    },
+    "surface_forward": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "excluded": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        },
+        "matched": {
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ]
+        },
+        "unlit": {
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00732040405273438,
+            0.00195884704589844,
+            1.0
+          ]
+        }
+      },
+      "ok": true,
+      "requested": 0,
+      "rows": [
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.18017578125,
+            0.04144287109375,
+            0.0110931396484375,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061279296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005
+        },
+        {
+          "finite": true,
+          "hdr": [
+            0.1854248046875,
+            0.046600341796875,
+            0.016265869140625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0
+        },
+        {
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4
+        }
+      ]
+    },
+    "surface_deferred": {
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+      "layers_after_resize": {
+        "background": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask": 0,
+          "model": 0,
+          "roughness": 0.5
+        },
+        "excluded": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00731658935546875,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "matched": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2308349609375,
+            0.09197998046875,
+            0.0616455078125,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        "unlit": {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.031829833984375,
+            0.00731658935546875,
+            0.00195884704589844,
+            1.0
+          ],
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        }
+      },
+      "ok": true,
+      "requested": 1,
+      "rows": [
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.0015,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.00149917602539062
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.1800537109375,
+            0.041412353515625,
+            0.0110855102539062,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.018,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.0179901123046875
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.09161376953125,
+            0.061309814453125,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.49995,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.499755859375
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.5,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.2303466796875,
+            0.091552734375,
+            0.061248779296875,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 0.50005,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.5
+        },
+        {
+          "emissive": 0.0,
+          "finite": true,
+          "hdr": [
+            0.185302734375,
+            0.04656982421875,
+            0.0162506103515625,
+            1.0
+          ],
+          "high_emission": false,
+          "input": 1.0,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 1.0
+        },
+        {
+          "emissive": 10000.0,
+          "finite": true,
+          "hdr": [
+            10000.0,
+            10000.0,
+            10000.0,
+            1.0
+          ],
+          "high_emission": true,
+          "input": 0.4,
+          "mask": 524288,
+          "model": 1,
+          "roughness": 0.39990234375
+        }
+      ]
+    },
+    "cold_start": {
+      "warmup": 12,
+      "samples": 12,
+      "observed": {
+        "deferred": 1,
+        "forward": 11
+      },
+      "warm_retest": "transparent",
+      "short_retest": "smoke"
+    }
+  }
+}

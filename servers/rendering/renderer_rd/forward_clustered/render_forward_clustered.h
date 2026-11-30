@@ -39,10 +39,13 @@
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
 #include "servers/rendering/renderer_rd/effects/ss_effects.h"
 #include "servers/rendering/renderer_rd/effects/taa.h"
+#include "servers/rendering/renderer_rd/forward_clustered/DeferredOpaqueRD.h"
 #include "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl.gen.h"
+
+#include <cstddef>
 
 #ifdef METAL_ENABLED
 #include "servers/rendering/renderer_rd/effects/metal_fx.h"
@@ -106,6 +109,9 @@ public:
 
 	public:
 		uint64_t nHistoryGeneration = UINT64_MAX;
+		String strDeferredFallback;
+		bool bReportedOpaquePath = false;
+		bool bLastTemporalDeferred = false;
 		RendererRD::TemporalUpscaler stTemporalUpscaler;
 		ClusterBuilderRD *cluster_builder = nullptr;
 
@@ -115,6 +121,9 @@ public:
 
 			Projection ssr_last_frame_projections[RendererSceneRender::MAX_RENDER_VIEWS];
 			Transform3D ssr_last_frame_transform;
+			RID ssr_history;
+			uint64_t ssr_history_generation = UINT64_MAX;
+			bool ssr_history_half_size = false;
 
 			RendererRD::SSEffects::SSILRenderBuffers ssil;
 			RendererRD::SSEffects::SSAORenderBuffers ssao;
@@ -229,6 +238,8 @@ private:
 		GeometryInstanceSurfaceDataCache **elements = nullptr;
 		RenderElementInfo *element_info = nullptr;
 		int element_count = 0;
+		bool bSubmittedTerrain = false;
+		bool bRawTerrainWithVelocity = false;
 		bool reverse_cull = false;
 		PassMode pass_mode = PASS_MODE_COLOR;
 		uint32_t color_pass_flags = 0;
@@ -334,6 +345,10 @@ private:
 			float volumetric_fog_detail_spread;
 			uint32_t volumetric_fog_pad;
 		};
+		static_assert(offsetof(UBO, ss_effects_flags) == 16);
+		static_assert(offsetof(UBO, ssao_light_affect) == 20);
+		static_assert(offsetof(UBO, ssao_ao_affect) == 24);
+		static_assert(offsetof(UBO, pad1) == 28);
 
 		struct PushConstantUbershader {
 			SceneShaderForwardClustered::ShaderSpecialization specialization;
@@ -469,7 +484,7 @@ private:
 
 	static RenderForwardClustered *singleton;
 
-	uint32_t _setup_environment(const RenderDataRD *p_render_data, bool p_no_fog, const Size2i &p_screen_size, const Size2 &p_viewport_size, const Color &p_default_bg_color, bool p_opaque_render_buffers = false, bool p_apply_alpha_multiplier = false, bool p_pancake_shadows = false);
+	uint32_t _setup_environment(const RenderDataRD *p_render_data, bool p_no_fog, const Size2i &p_screen_size, const Size2 &p_viewport_size, const Color &p_default_bg_color, bool p_opaque_render_buffers = false, bool p_apply_alpha_multiplier = false, bool p_pancake_shadows = false, bool p_ssao_ready = false, bool p_ssil_ready = false, bool p_ssr_ready = false, bool p_ssr_resolve = false);
 	void _setup_voxelgis(const PagedArray<RID> &p_voxelgis);
 	void _setup_lightmaps(const RenderDataRD *p_render_data, const PagedArray<RID> &p_lightmaps, const Transform3D &p_cam_transform);
 
@@ -491,13 +506,47 @@ private:
 		uint32_t repeat;
 	};
 
+	struct DeferredDraw {
+		RID ridPipeline;
+		RID ridVertexArray;
+		RID ridIndexArray;
+		SceneShaderForwardClustered::MaterialData *pMaterial = nullptr;
+		RID ridMaterialSet;
+		RID ridTransforms;
+		RID ridIndirect;
+		uint32_t nIndirectOffset = 0;
+		uint32_t nCurrentOffset = 0;
+		uint32_t nPreviousOffset = 0;
+		uint32_t nBaseIndex = 0;
+		uint32_t nInstances = 0;
+		bool bPrelit = false;
+		bool bTerrain = false;
+	};
+	RendererRD::DeferredOpaqueRD stDeferredOpaque;
+	bool bDeferredRequested = false;
+	bool bForceVertexShading = false;
+	static bool ColorDrawIncludes(const GeometryInstanceSurfaceDataCache &stSurface, uint32_t nColorFlags);
+	const char *GetDeferredViewFallback(const RenderDataRD &stView);
+	String PrepareDeferredDraws(RenderListParameters &stParams, RID ridFramebuffer, LocalVector<DeferredDraw> &out_arrDraws);
+	void DrawDeferredGeometry(const RenderListParameters &stParams, const LocalVector<DeferredDraw> &arrDraws,
+			RID ridFramebuffer, bool bDepthPrepass, bool bClearVelocity, const Rect2i &stRegion);
+
 	static_assert(std::is_trivially_destructible_v<RenderElementInfo>);
 	static_assert(std::is_trivially_constructible_v<RenderElementInfo>);
 
 	template <PassMode p_pass_mode, uint32_t p_color_pass_flags = 0>
 	_FORCE_INLINE_ void _render_list_template(RenderingDevice::DrawListID p_draw_list, RenderingDevice::FramebufferFormatID p_framebuffer_Format, RenderListParameters *p_params, uint32_t p_from_element, uint32_t p_to_element);
 	void _render_list(RenderingDevice::DrawListID p_draw_list, RenderingDevice::FramebufferFormatID p_framebuffer_Format, RenderListParameters *p_params, uint32_t p_from_element, uint32_t p_to_element);
-	void _render_list_with_draw_list(RenderListParameters *p_params, RID p_framebuffer, BitField<RD::DrawFlags> p_draw_flags = RD::DRAW_DEFAULT_ALL, const Vector<Color> &p_clear_color_values = Vector<Color>(), float p_clear_depth_value = 0.0, uint32_t p_clear_stencil_value = 0, const Rect2 &p_region = Rect2());
+	void _render_list_with_draw_list(RenderListParameters *p_params, RID p_framebuffer, BitField<RD::DrawFlags> p_draw_flags = RD::DRAW_DEFAULT_ALL, const Vector<Color> &p_clear_color_values = Vector<Color>(), float p_clear_depth_value = 0.0, uint32_t p_clear_stencil_value = 0, const Rect2 &p_region = Rect2(), RenderListType eTerrainList = RENDER_LIST_OPAQUE);
+
+#pragma region Engine ZXB
+	// [ZXB] GPU-driven terrain: issues draw_list_draw_indirect for every registered terrain entry
+	// whose pass mode matches (color, depth variants, shadow). Reads RSG::scene (RendererSceneCull).
+	HashMap<RID, uint32_t> mapRawTerrainInstances[RENDER_LIST_MAX];
+	bool IsNativeTerrainDraw(const GeometryInstanceSurfaceDataCache &stSurface) const;
+	String RenderGpuDrivenTerrains(RenderingDevice::DrawListID nDrawList, RenderingDevice::FramebufferFormatID nFramebufferFormat, RenderListParameters *pParams,
+			RenderListType eTerrainList, LocalVector<DeferredDraw> *out_pDeferred = nullptr);
+#pragma endregion
 
 #pragma region Engine ZXB
 	// [ZXB] GPU-driven terrain: issues draw_list_draw_indirect for every registered terrain entry
@@ -533,6 +582,7 @@ private:
 			FLAG_USES_PARTICLE_TRAILS = 65536,
 			FLAG_USES_MOTION_VECTOR = 131072,
 			FLAG_USES_STENCIL = 262144,
+			FLAG_DEFERRED_MATERIAL_CHAIN = 524288,
 		};
 
 		union {
@@ -693,7 +743,7 @@ private:
 
 	void _update_global_pipeline_data_requirements_from_project();
 	void _update_global_pipeline_data_requirements_from_light_storage();
-	void _geometry_instance_add_surface_with_material(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, uint32_t p_material_id, uint32_t p_shader_id, RID p_mesh);
+	void _geometry_instance_add_surface_with_material(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, uint32_t p_material_id, uint32_t p_shader_id, RID p_mesh, bool bMaterialChain);
 	void _geometry_instance_add_surface_with_material_chain(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, SceneShaderForwardClustered::MaterialData *p_material, RID p_mat_src, RID p_mesh);
 	void _geometry_instance_add_surface(GeometryInstanceForwardClustered *ginstance, uint32_t p_surface, RID p_material, RID p_mesh);
 	void _geometry_instance_update(RenderGeometryInstance *p_geometry_instance);
@@ -806,12 +856,19 @@ private:
 	void _render_shadow_end();
 
 	/* Render Scene */
-	void _process_ssao(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_buffers, const Projection *p_projections);
+	RID _process_ssao(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_buffers, const Projection *p_projections);
 	void _process_ssil(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_buffers, const Projection *p_projections, const Transform3D &p_transform);
-	void _process_ssr(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_slices, const Projection *p_projections, const Vector3 *p_eye_offsets, const Transform3D &p_transform);
 	void _process_sscs(Ref<RenderSceneBuffersRD> p_render_buffers, const Projection *p_projections, const Transform3D &p_transform, const LocalVector<int> &p_contact_shadows, const RenderShadowData *p_render_shadows, float p_taa_frame_count);
-	void _copy_framebuffer_to_ss_effects(Ref<RenderSceneBuffersRD> p_render_buffers, bool p_use_ssil, bool p_use_ssr);
-	void _pre_opaque_render(RenderDataRD *p_render_data, bool p_use_ssao, bool p_use_ssil, bool p_use_ssr, bool p_use_sscs, bool p_use_gi, const RID *p_normal_roughness_slices, RID p_voxel_gi_buffer);
+	struct PreOpaqueEffects {
+		RID ssao;
+		RID ssr_color;
+		RID ssr_mip;
+		RID ssr_history_target;
+		bool ssr_warming = false;
+		bool ssil_ready = false;
+	};
+	void _process_ssr(const RenderDataRD *p_render_data, const RID *p_normal_slices, PreOpaqueEffects &r_effects);
+	PreOpaqueEffects _pre_opaque_render(RenderDataRD *p_render_data, bool p_use_ssao, bool p_use_ssil, bool p_use_ssr, bool p_use_sscs, bool p_use_gi, const RID *p_normal_roughness_slices, RID p_voxel_gi_buffer, bool p_depth_prepass);
 	void _process_sss(Ref<RenderSceneBuffersRD> p_render_buffers, const Projection &p_camera);
 
 	/* Debug */

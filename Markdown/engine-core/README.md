@@ -43,3 +43,9 @@
 - 编辑器 UI 语义操作进入 `../editor-control/README.md`。
 - 编译、链接和构建产物证据进入 `../build/README.md`。
 - 只有跨宿主的核心公共契约、生命周期和迁移规则保留在本模块。
+
+## Godot 桌面不透明渲染
+
+需要在桌面 Forward+ 渲染器内按项目选用 Deferred 不透明着色，并复用现有材质、光簇、阴影和地形提交。视口通过 `rendering/renderer/forward_plus/opaque_shading` 请求路径。标准不透明和受支持的 GPU 地形写入 GBuffer，按当前视口的光簇全屏着色。需要自定义逐光照计算的材质先保留前向着色结果，透明及探针六面抓取沿用 Forward+。
+
+屏幕空间效果只使用本视口有效的输入。SSAO 从当前深度和法线生成，SSR 读取本视口上一份有效 HDR，冷帧与屏幕外反射由探针和天空提供。用同一配置交错对照 Forward+ 与 Deferred，分别测量轻负载与多光源地形的时间，并用读回确认实际像素和回退。[架构与实测](../../design-docs/godot-deferred-implementation-framework-20261129.md)

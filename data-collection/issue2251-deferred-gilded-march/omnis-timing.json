@@ -1,0 +1,420 @@
+{
+  "engine_exe": "bin/deferred-2251-v3.1/godot.windows.editor.x86_64.exe",
+  "engine_sha256": "226410c23f52fba3cc85c4a733552e7574bd254f910e2f104a846c5bb33af0f6",
+  "scene": "opaque",
+  "size": [
+    1920,
+    1080
+  ],
+  "frames": 300,
+  "warmup": 450,
+  "smoke": false,
+  "timing_batch_size": 128,
+  "runs": [
+    {
+      "repeat": 1,
+      "request": "forward",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r1-forward-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 300
+        },
+        "timing": {
+          "forward": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 3.08824,
+              "p95": 3.6264752000000002,
+              "min": 3.074848,
+              "max": 3.926592
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.089,
+              "p95": 0.1284500000000001,
+              "min": 0.07,
+              "max": 0.351
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 3.3525,
+              "p95": 3.94125,
+              "min": 0.35,
+              "max": 14.453
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 3.354,
+              "p95": 3.94175,
+              "min": 0.35,
+              "max": 14.453
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "forward_opaque": {
+                "n": 300,
+                "p50": 2.48688,
+                "p95": 3.0232096,
+                "min": 2.477856,
+                "max": 3.320832
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 76115072,
+        "rd_peak_after_submit_bytes": 77165696,
+        "rd_memory_at_end_bytes": 76115072
+      }
+    },
+    {
+      "repeat": 1,
+      "request": "deferred",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r1-deferred-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 300
+        },
+        "timing": {
+          "deferred": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 2.772464,
+              "p95": 3.423688,
+              "min": 2.738944,
+              "max": 3.552768
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.109,
+              "p95": 0.17315000000000003,
+              "min": 0.076,
+              "max": 0.28
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 2.865,
+              "p95": 3.6635,
+              "min": 0.339,
+              "max": 13.494
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 2.8645,
+              "p95": 3.6645,
+              "min": 0.339,
+              "max": 13.494
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "gbuffer": {
+                "n": 300,
+                "p50": 0.128736,
+                "p95": 0.1311696,
+                "min": 0.125536,
+                "max": 0.143776
+              },
+              "lighting": {
+                "n": 300,
+                "p50": 2.039824,
+                "p95": 2.4791776000000003,
+                "min": 2.011456,
+                "max": 2.582848
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 146893952,
+        "rd_peak_after_submit_bytes": 147944576,
+        "rd_memory_at_end_bytes": 146893952
+      }
+    },
+    {
+      "repeat": 2,
+      "request": "deferred",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r2-deferred-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 300
+        },
+        "timing": {
+          "deferred": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 2.776864,
+              "p95": 3.4584912,
+              "min": 2.727392,
+              "max": 3.89744
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.098,
+              "p95": 0.15335000000000007,
+              "min": 0.079,
+              "max": 0.304
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 2.8705,
+              "p95": 3.7392,
+              "min": 0.385,
+              "max": 13.543
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 2.87,
+              "p95": 3.7396,
+              "min": 0.385,
+              "max": 13.543
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "gbuffer": {
+                "n": 300,
+                "p50": 0.12856,
+                "p95": 0.131336,
+                "min": 0.12512,
+                "max": 0.133024
+              },
+              "lighting": {
+                "n": 300,
+                "p50": 2.042096,
+                "p95": 2.4944927999999997,
+                "min": 2.004384,
+                "max": 2.744256
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 146893952,
+        "rd_peak_after_submit_bytes": 147944576,
+        "rd_memory_at_end_bytes": 146893952
+      }
+    },
+    {
+      "repeat": 2,
+      "request": "forward",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r2-forward-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 300
+        },
+        "timing": {
+          "forward": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 3.091936,
+              "p95": 3.6565392,
+              "min": 3.075072,
+              "max": 3.84384
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.128,
+              "p95": 0.227,
+              "min": 0.078,
+              "max": 0.341
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 3.3645,
+              "p95": 3.9960500000000003,
+              "min": 0.513,
+              "max": 62.627
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 3.3625,
+              "p95": 3.9923,
+              "min": 0.513,
+              "max": 62.627
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "forward_opaque": {
+                "n": 300,
+                "p50": 2.48864,
+                "p95": 3.0474368,
+                "min": 2.480864,
+                "max": 3.233504
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 76115072,
+        "rd_peak_after_submit_bytes": 77165696,
+        "rd_memory_at_end_bytes": 76115072
+      }
+    },
+    {
+      "repeat": 3,
+      "request": "forward",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r3-forward-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "forward": 300
+        },
+        "timing": {
+          "forward": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 3.099104,
+              "p95": 3.6436832000000003,
+              "min": 3.068576,
+              "max": 3.854208
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.095,
+              "p95": 0.16905,
+              "min": 0.07,
+              "max": 0.223
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 3.349,
+              "p95": 3.94505,
+              "min": 0.522,
+              "max": 14.36
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 3.3465,
+              "p95": 3.94515,
+              "min": 0.522,
+              "max": 14.36
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "forward_opaque": {
+                "n": 300,
+                "p50": 2.50296,
+                "p95": 3.0452672,
+                "min": 2.480672,
+                "max": 3.25808
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 76115072,
+        "rd_peak_after_submit_bytes": 77165696,
+        "rd_memory_at_end_bytes": 76115072
+      }
+    },
+    {
+      "repeat": 3,
+      "request": "deferred",
+      "lights": 64,
+      "phase": "timing",
+      "directory": "r3-deferred-064-timing",
+      "result": {
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER",
+        "path_counts": {
+          "deferred": 300
+        },
+        "timing": {
+          "deferred": {
+            "gpu_ms": {
+              "n": 300,
+              "p50": 2.76296,
+              "p95": 3.4134864,
+              "min": 2.72944,
+              "max": 3.97424
+            },
+            "cpu_ms": {
+              "n": 300,
+              "p50": 0.095,
+              "p95": 0.12225000000000005,
+              "min": 0.075,
+              "max": 0.25
+            },
+            "cpu_submit_gap_ms": {
+              "n": 300,
+              "p50": 2.8535,
+              "p95": 3.68315,
+              "min": 0.25,
+              "max": 13.058
+            },
+            "cpu_in_batch_submit_gap_ms": {
+              "n": 298,
+              "p50": 2.853,
+              "p95": 3.6834499999999997,
+              "min": 0.25,
+              "max": 13.058
+            },
+            "yield_boundary_samples": 2,
+            "segments_gpu_ms": {
+              "gbuffer": {
+                "n": 300,
+                "p50": 0.128656,
+                "p95": 0.13072319999999998,
+                "min": 0.125344,
+                "max": 0.132064
+              },
+              "lighting": {
+                "n": 300,
+                "p50": 2.04256,
+                "p95": 2.4721776,
+                "min": 2.012256,
+                "max": 2.834432
+              }
+            }
+          }
+        },
+        "rd_memory_at_warmup_bytes": 146893952,
+        "rd_peak_after_submit_bytes": 147944576,
+        "rd_memory_at_end_bytes": 146893952
+      }
+    }
+  ],
+  "hdr_comparisons": [],
+  "repeat_comparisons": {
+    "64": {
+      "pairs": 3,
+      "gpu_p50_forward_minus_deferred_ms": 0.31577600000000006,
+      "max_same_path_p50_span_ms": 0.013904000000000138,
+      "gpu_p50_beyond_repeat_noise": true
+    }
+  },
+  "retained_project_copies": [
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r1-forward-064-timing/project-u4jkoj8d",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r1-forward-064-timing//project-u4jkoj8d'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r1-deferred-064-timing/project-z82esaj5",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r1-deferred-064-timing//project-z82esaj5'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r2-deferred-064-timing/project-e5tya5d6",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r2-deferred-064-timing//project-e5tya5d6'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r2-forward-064-timing/project-ae76x38h",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r2-forward-064-timing//project-ae76x38h'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r3-forward-064-timing/project-zcq946yd",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r3-forward-064-timing//project-zcq946yd'"
+    },
+    {
+      "project": "test-output/.planning/2026-11-29-deferred-march-integration/v4-omnis/r3-deferred-064-timing/project-ca9ogblu",
+      "error": "[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'test-output//.planning//2026-11-29-deferred-march-integration//v4-omnis//r3-deferred-064-timing//project-ca9ogblu'"
+    }
+  ],
+  "failures": 0
+}

@@ -1,0 +1,1553 @@
+{
+  "queue_failures": {
+    "13c-release-atlas-resize": {
+      "exit": 1,
+      "elapsed_s": 31.347881317138672,
+      "command": [
+        "<local>/python.exe",
+        "test-output/when-ready.py",
+        "test-output/optimized-build.sha256",
+        "<local>/python.exe",
+        "-X",
+        "utf8",
+        "samples/deferred-benchmark/run_reflection_trial.py",
+        "--exe",
+        "bin/deferred-2251-reflections-atlas/godot.windows.editor.x86_64.exe",
+        "--drivers",
+        "d3d12",
+        "vulkan",
+        "--probe-resize",
+        "--output",
+        "test-output/release-atlas-resize"
+      ]
+    }
+  },
+  "analysis_failures": {
+    "release-atlas-resize/d3d12/resize": [
+      "static probe was not visibly published: forward_128",
+      "static probe was not visibly published: forward_256",
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "static probe was not visibly published: deferred_128",
+      "static probe was not visibly published: deferred_256",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ],
+    "release-atlas-resize/vulkan/resize": [
+      "static probe was not visibly published: forward_128",
+      "static probe was not visibly published: forward_256",
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "static probe was not visibly published: deferred_128",
+      "static probe was not visibly published: deferred_256",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ],
+    "pre-fix-atlas-resize/d3d12/resize": [
+      "static probe was not visibly published: forward_128",
+      "static probe was not visibly published: forward_256",
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "static probe was not visibly published: deferred_128",
+      "static probe was not visibly published: deferred_256",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ],
+    "pre-fix-atlas-resize/vulkan/resize": [
+      "static probe was not visibly published: forward_128",
+      "static probe was not visibly published: forward_256",
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "static probe was not visibly published: deferred_128",
+      "static probe was not visibly published: deferred_256",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ],
+    "pre-fix-atlas-resize-r2/d3d12/resize": [
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ],
+    "pre-fix-atlas-resize-r2/vulkan/resize": [
+      "resized atlas differs from native reference: forward/all",
+      "resized atlas differs from native reference: forward/top_right",
+      "resized atlas differs from native reference: forward/bottom_left",
+      "resized atlas differs from native reference: deferred/all",
+      "resized atlas differs from native reference: deferred/top_right",
+      "resized atlas differs from native reference: deferred/bottom_left"
+    ]
+  },
+  "engine_messages": {
+    "08-final-probe/vulkan/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "08-final-probe/vulkan/deferred_reverse/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "08-final-probe/vulkan/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "09-final-ssr/d3d12/full/deferred/engine.log": [
+      {
+        "line": 156,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/d3d12/full/forward/engine.log": [
+      {
+        "line": 150,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/d3d12/half/deferred/engine.log": [
+      {
+        "line": 188,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/d3d12/half/forward/engine.log": [
+      {
+        "line": 178,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/vulkan/full/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 171,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/vulkan/full/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 166,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/vulkan/half/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 188,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "09-final-ssr/vulkan/half/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 177,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "10-final-eviction/vulkan/eviction/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "10-final-eviction/vulkan/eviction/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "final-ssao-regression/vulkan/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "final-ssao-regression/vulkan/deferred_reverse/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "final-ssao-regression/vulkan/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-both/vulkan-deferred-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-both/vulkan-forward-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-probes/vulkan-deferred-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-probes/vulkan-forward-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-ssr/vulkan-deferred-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-original-ssr/vulkan-forward-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-phased-original-both/vulkan-deferred-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-phased-original-both/vulkan-forward-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-taa-both/vulkan-deferred-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "march-taa-both/vulkan-forward-1/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "pre-fix-atlas-resize/d3d12/resize/deferred_128/engine.log": [
+      {
+        "line": 126,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize/d3d12/resize/forward_128/engine.log": [
+      {
+        "line": 123,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize/vulkan/resize/deferred_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 159,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize/vulkan/resize/deferred_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "pre-fix-atlas-resize/vulkan/resize/forward_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 156,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize/vulkan/resize/forward_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/d3d12/resize/deferred_128/engine.log": [
+      {
+        "line": 126,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/d3d12/resize/forward_128/engine.log": [
+      {
+        "line": 123,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/vulkan/resize/deferred_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 159,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/vulkan/resize/deferred_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/vulkan/resize/forward_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 156,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "pre-fix-atlas-resize-r2/vulkan/resize/forward_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "probe-eviction/vulkan/eviction/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "probe-eviction/vulkan/eviction/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "probe-r2-pixels/vulkan/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "probe-r2-pixels/vulkan/deferred_reverse/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "probe-r2-pixels/vulkan/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-atlas-resize/d3d12/resize/deferred_128/engine.log": [
+      {
+        "line": 126,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize/d3d12/resize/forward_128/engine.log": [
+      {
+        "line": 123,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize/vulkan/resize/deferred_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 159,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize/vulkan/resize/deferred_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-atlas-resize/vulkan/resize/forward_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 156,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize/vulkan/resize/forward_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-atlas-resize-r2/d3d12/resize/deferred_128/engine.log": [
+      {
+        "line": 127,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize-r2/d3d12/resize/forward_128/engine.log": [
+      {
+        "line": 138,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize-r2/vulkan/resize/deferred_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 160,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize-r2/vulkan/resize/deferred_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-atlas-resize-r2/vulkan/resize/forward_128/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 162,
+        "message": "WARNING: ReflectionProbes set to UPDATE_ALWAYS must have an atlas size of 256. Please update the atlas size in the ProjectSettings.",
+        "next": "   at: RendererRD::LightStorage::reflection_probe_instance_begin_render (servers\\rendering\\renderer_rd\\storage_rd\\light_storage.cpp:1738)",
+        "classification": "expected_atlas_resize_trigger"
+      }
+    ],
+    "release-atlas-resize-r2/vulkan/resize/forward_256/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-eviction/vulkan/eviction/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-eviction/vulkan/eviction/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-probe/vulkan/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-probe/vulkan/deferred_reverse/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-probe/vulkan/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-ssao/vulkan/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-ssao/vulkan/deferred_reverse/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-ssao/vulkan/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      }
+    ],
+    "release-ssr/d3d12/full/deferred/engine.log": [
+      {
+        "line": 156,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/d3d12/full/forward/engine.log": [
+      {
+        "line": 150,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/d3d12/half/deferred/engine.log": [
+      {
+        "line": 187,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/d3d12/half/forward/engine.log": [
+      {
+        "line": 178,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/vulkan/full/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 171,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/vulkan/full/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 166,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/vulkan/half/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 185,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "release-ssr/vulkan/half/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 177,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/d3d12/full/deferred/engine.log": [
+      {
+        "line": 156,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/d3d12/full/forward/engine.log": [
+      {
+        "line": 150,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/d3d12/half/deferred/engine.log": [
+      {
+        "line": 189,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/d3d12/half/forward/engine.log": [
+      {
+        "line": 178,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/vulkan/full/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 171,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/vulkan/full/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 179,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/vulkan/half/deferred/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 188,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ],
+    "ssr-effective/vulkan/half/forward/engine.log": [
+      {
+        "line": 5,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win32.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 10,
+        "message": "ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\tloader_get_json: Failed to open JSON file <local>/EOSOverlayVkLayer-Win64.json",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 15,
+        "message": "WARNING: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message",
+        "next": "\twindows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.",
+        "classification": "known_host_vulkan_overlay_registration"
+      },
+      {
+        "line": 180,
+        "message": "WARNING: Screen-space reflections are not supported in viewports with a transparent background. Disabling SSR in transparent viewport.",
+        "next": "   at: RendererSceneRenderImplementation::RenderForwardClustered::_render_scene (servers\\rendering\\renderer_rd\\forward_clustered\\render_forward_clustered.cpp:3013)",
+        "classification": "expected_transparent_ssr_negative_case"
+      }
+    ]
+  }
+}

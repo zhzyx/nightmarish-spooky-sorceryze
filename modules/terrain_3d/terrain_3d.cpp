@@ -45,6 +45,7 @@
 #include "core/config/project_settings.h"
 #include "core/io/resource_loader.h"
 #include "core/os/os.h"
+#include "scene/3d/camera_3d.h"
 #include "scene/3d/label_3d.h"
 #include "scene/main/viewport.h"
 #include "scene/resources/3d/primitive_meshes.h"
@@ -369,6 +370,18 @@ void Terrain3D::UpdateQuadtreeMaps() {
 	if (pGpuDriven) {
 		pGpuDriven->MarkVtDirty();
 		pGpuDriven->UpdateInstance();
+		// The height texture may have changed in place. The previous surface
+		// can no longer be reconstructed from the current GPU tile list.
+		if (is_inside_tree() && is_visible_in_tree()) {
+			const Ref<World3D> refWorld = get_world_3d();
+			if (refWorld.is_valid()) {
+				for (Camera3D *pCamera : refWorld->get_cameras()) {
+					if (pCamera->is_current() && (pCamera->get_cull_mask() & get_render_layers())) {
+						pCamera->get_viewport()->ResetUpscalingHistory();
+					}
+				}
+			}
+		}
 	}
 }
 
