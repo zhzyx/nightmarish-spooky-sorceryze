@@ -188,5 +188,7 @@
   "head": "9d2cc2b520d4379db094069377396c639fb2a467",
   "ci_url": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/actions/runs/42677472676/job/129362873687",
   "diagnosis": "Get-FileHash unavailable during first policy pin check; policy_verified/provider_started false. Exact module/environment root cause unknown. Prior 3process+5journal passed;6 preceding deployment cases executed; newpositive/negative/launcher/native acceptance not passed.",
-  "repair": "Policy pin hash and same installer dependency use .NET SHA256 over raw OpenRead streams, preserving hashes/rejection and disposing resources. NewWindows verification pending."
+  "repair": "Policy pin hash and same installer dependency use .NET SHA256 over raw OpenRead streams, preserving hashes/rejection and disposing resources. NewWindows verification pending.",
+  "original_process_log_sha256": "bfbd212dc896369f784c1a8a65ff62b7b4812fe5e5bb735290114d84efc62b4e",
+  "public_log_derivation": "UTF8 text, normalized line endings and one final newline; original log remains in exactCI artifact and task-private download"
 }
