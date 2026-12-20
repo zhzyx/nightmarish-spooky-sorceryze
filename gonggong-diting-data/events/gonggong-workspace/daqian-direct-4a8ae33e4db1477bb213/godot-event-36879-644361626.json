@@ -1,0 +1,42 @@
+{
+  "agent": {
+    "definition_sha256": "6df507ad1da031830f4032cb32f6bfa690af8a3781b0ef0b7038997367ad9a4a",
+    "id": "sinan",
+    "origin": "gonggong-framework",
+    "version": "0.1.4"
+  },
+  "event_id": "godot-event-36879-644361626",
+  "evidence_refs": [],
+  "kind": "message",
+  "occurred_at": "2026-11-06T16:44:46Z",
+  "payload": {
+    "binding": {
+      "actor": "350401007",
+      "agent": {
+        "definition_sha256": "6df507ad1da031830f4032cb32f6bfa690af8a3781b0ef0b7038997367ad9a4a",
+        "id": "sinan",
+        "origin": "gonggong-framework",
+        "version": "0.1.4"
+      },
+      "agent_snapshot_ref": "sinan@0.1.4#7ad67a941a60c41cc75287deca0d9127af11ed968fc9cf238df0a143cfe45b61",
+      "authority_ref": "godot-editor:user-chat:48803f4a4d1bd6d6cdabeeabab0ff485",
+      "outbox_path": ".gonggong-outbox/chat",
+      "path_base": "workspace_root",
+      "request_ref": "daqian-direct-4a8ae33e4db1477bb213",
+      "sink_ref": "gonggong-diting-data",
+      "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/195",
+      "source_sha256": "531d153746e5110509ae8fef24a41bae94ee86daa60f8f64b40215eb26c09ecf",
+      "tenant_id": "gonggong-workspace"
+    },
+    "input_tokens": null,
+    "output_tokens": null,
+    "phase": "tool_result",
+    "reason": "Host lifecycle metadata only; provider token usage is not measured by this connector",
+    "status": "received_metadata_only"
+  },
+  "request_id": "daqian-direct-4a8ae33e4db1477bb213",
+  "schema_version": 1,
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/195",
+  "tenant_id": "gonggong-workspace",
+  "sha256": "8989c5897205027862343a91b5c0f6c86460a77ba2843c3bc1e68c6107dab06f"
+}
