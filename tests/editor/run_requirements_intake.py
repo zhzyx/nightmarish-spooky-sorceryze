@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import http.server
+import importlib.util
 import json
 import os
 import shutil
@@ -11,9 +12,12 @@ import sys
 import tempfile
 import threading
 import time
+import uuid
 from pathlib import Path
 
 from editor_test_isolation import copy_editor
+from runtime_policy_fixture import copy_runtime_policy
+from runtime_selector_fixture import native_selector
 
 ROOT = Path(__file__).resolve().parents[2]
 GH_FIXTURE = """import json,sys,re,os
@@ -50,17 +54,46 @@ else: raise SystemExit('unsupported fixture command')
 """
 
 
+def run_editor(command, root, env):
+    if os.name != "nt":
+        return subprocess.run(command, cwd=root, env=env, capture_output=True, timeout=240)
+    # Reuse the existing suspended-before-assignment Job boundary. Cleanup is
+    # restricted to this invocation, including children left after editor exit.
+    spec = importlib.util.spec_from_file_location(
+        "requirements_owned_process", ROOT / "tools/editor_provenance_process.py"
+    )
+    processes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(processes)
+    with processes.WindowsJob(uuid.uuid4().hex) as job:
+        child = job.spawn(command, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            stdout, stderr = child.communicate(timeout=240)
+        finally:
+            job.quiesce()
+            child.wait(timeout=5)
+        return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--runtime-source", type=Path)
+    parser.add_argument("--runtime-python", type=Path)
+    parser.add_argument("--runtime-node", type=Path)
+    parser.add_argument("--runtime-git", type=Path)
     args = parser.parse_args()
+    direct_runtime = all((args.runtime_python, args.runtime_node, args.runtime_git))
+    if any((args.runtime_python, args.runtime_node, args.runtime_git)) and not direct_runtime:
+        parser.error("--runtime-python, --runtime-node and --runtime-git must be supplied together")
+    if os.name != "nt" and (args.runtime_source or direct_runtime):
+        parser.error("Runtime deployment/selector acceptance requires Windows")
     requests = []
     normal = 0
     tool_roundtrips = 0
+    catalog_requests = []
     with tempfile.TemporaryDirectory(prefix="requirements-native-") as folder:
-        root = Path(folder)
+        root = Path(folder).resolve()
         shutil.copytree(ROOT / "framework", root / "framework", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copyfile(ROOT / "CURRENT_FRAMEWORK.json", root / "CURRENT_FRAMEWORK.json")
         shutil.copytree(ROOT / "customizations", root / "customizations", ignore=shutil.ignore_patterns("__pycache__"))
@@ -72,6 +105,9 @@ def main():
         shutil.copyfile(ROOT / "tools/gonggong_bridge.py", root / "tools/gonggong_bridge.py")
         shutil.copyfile(ROOT / "tools/gonggong_runtime_config.py", root / "tools/gonggong_runtime_config.py")
         shutil.copyfile(ROOT / "tools/configure_gonggong_runtime.ps1", root / "tools/configure_gonggong_runtime.ps1")
+        shutil.copyfile(ROOT / "tools/run_gonggong_config_agent.ps1", root / "tools/run_gonggong_config_agent.ps1")
+        shutil.copyfile(ROOT / "tools/check_gonggong_github.ps1", root / "tools/check_gonggong_github.ps1")
+        shutil.copyfile(ROOT / "tools/install_gonggong_github_cli.ps1", root / "tools/install_gonggong_github_cli.ps1")
         shutil.copyfile(ROOT / "work-items.json", root / "work-items.json")
         for name in ["auth", "api", "issue"]:
             (root / name).write_text(GH_FIXTURE, encoding="utf-8")
@@ -112,6 +148,7 @@ def main():
         shutil.copyfile(ROOT / "SConstruct", installation / "SConstruct")
         for directory in ("customizations", "tools", "integrations"):
             shutil.copytree(root / directory, installation / directory)
+        copy_runtime_policy(ROOT, installation)
         project = root / "project"
         project.mkdir()
         # The editor changes cwd to the opened project before invoking Python.
@@ -124,6 +161,18 @@ def main():
         (project / "workflow_probe.txt").write_text("NATIVE_WORKFLOW_READ_OK", encoding="utf-8")
 
         class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                catalog_requests.append(self.path)
+                if self.path != "/v1/models":
+                    self.send_error(404)
+                    return
+                body = json.dumps({"data": [{"id": "fixture", "object": "model"}]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
             def do_POST(self):
                 nonlocal normal, tool_roundtrips
                 data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -157,27 +206,21 @@ def main():
                         return
                     decision = (
                         "continue"
-                        if existing
-                        and (
-                            "Refine" in text
-                            or ("Clarify pending" in text and "用户补充" in text)
-                            or ("second feature" in text and existing["number"] == 8002)
-                        )
+                        if existing and ("Refine" in text or ("second feature" in text and existing["number"] == 8002))
                         else "new"
                     )
                     requests[-1].update(
                         outcome=text, existing_issue=existing["number"] if existing else None, decision=decision
                     )
+                    incomplete = "Clarify pending" in text and "用户补充" not in text
                     body = json.dumps({
                         "decision": decision,
                         "title": text.splitlines()[0],
                         "category": "development",
-                        "goal": text,
-                        "scope": ["One requested change"],
-                        "acceptance": ["Observable requested result"],
-                        "questions": ["INTAKE_CLARIFICATION_REQUIRED"]
-                        if "Clarify pending" in text and "用户补充" not in text
-                        else [],
+                        "goal": "" if incomplete else text,
+                        "scope": [] if incomplete else ["One requested change"],
+                        "acceptance": [] if incomplete else ["Observable requested result"],
+                        "questions": ["INTAKE_CLARIFICATION_REQUIRED"] if incomplete else [],
                     })
                 elif tool_continuation:
                     assert latest["tool_call_id"] == "intake-workflow-read"
@@ -231,20 +274,42 @@ def main():
             os.environ,
             GONGGONG_WORKSPACE=str(root),
             GONGGONG_TEST_WORKSPACE=str(root),
-            GONGGONG_PYTHON=sys.executable,
+            GONGGONG_TEST_PYTHON=sys.executable,
             GONGGONG_GH=sys.executable,
             GONGGONG_TEST_ENDPOINT=f"http://127.0.0.1:{server.server_port}/v1/chat/completions",
             GONGGONG_FRAMEWORK_SOURCE=str(root / "absent-upstream"),
         )
-        if args.runtime_source:
-            env["GONGGONG_TEST_RUNTIME_SOURCE"] = str(args.runtime_source.resolve())
+        env.pop("GONGGONG_PYTHON", None)
+        if args.runtime_source or direct_runtime:
+            runtime_source = args.runtime_source.resolve() if args.runtime_source else None
+            env["GONGGONG_RUNTIME_SOURCE"] = str(runtime_source) if runtime_source else ""
+            env["GONGGONG_TEST_RUNTIME_PYTHON"] = (
+                str(args.runtime_python.resolve()) if direct_runtime else str(runtime_source / "python/python.exe")
+            )
+            env["GONGGONG_TEST_RUNTIME_NODE"] = (
+                str(args.runtime_node.resolve()) if direct_runtime else str(runtime_source / "node/node.exe")
+            )
+            env["GONGGONG_TEST_RUNTIME_GIT"] = (
+                str(args.runtime_git.resolve()) if direct_runtime else str(runtime_source / "git/cmd/git.exe")
+            )
+            fake_codex, _marker = native_selector(
+                root / "native-selector",
+                {
+                    "python": env["GONGGONG_TEST_RUNTIME_PYTHON"],
+                    "node": env["GONGGONG_TEST_RUNTIME_NODE"],
+                    "git": env["GONGGONG_TEST_RUNTIME_GIT"],
+                    "gh": env["GONGGONG_GH"],
+                },
+            )
+            env["GONGGONG_TEST_CODEX"] = str(fake_codex)
+
         for name in ["OPENAI_API_KEY", "GODOT_AI_API_KEY"]:
             env.pop(name, None)
         for name in ["APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_DATA_HOME"]:
             env[name] = str(root / name)
             (root / name).mkdir()
         try:
-            result = subprocess.run(
+            result = run_editor(
                 [
                     str(isolated_editor),
                     "--headless",
@@ -254,10 +319,8 @@ def main():
                     "--script",
                     "res://gate.gd",
                 ],
-                cwd=root,
-                env=env,
-                capture_output=True,
-                timeout=240,
+                root,
+                env,
             )
         finally:
             server.shutdown()
@@ -269,6 +332,11 @@ def main():
             json.dumps(
                 {
                     "requests": requests,
+                    "catalog_requests": catalog_requests,
+                    "setup_reports": [
+                        {"name": p.name, "result": json.loads(p.read_text(encoding="utf-8-sig"))}
+                        for p in (installation / "editor_data").rglob("gonggong-setup-*.json")
+                    ],
                     "journals": [
                         json.loads(p.read_text(encoding="utf-8"))
                         for p in (root / ".gonggong-outbox/requirements").glob("*.json")
@@ -327,7 +395,9 @@ def main():
         report = {
             "ok": True,
             "native_page": True,
-            "runtime_setup_and_resume": bool(args.runtime_source),
+            "runtime_setup_and_resume": bool(args.runtime_source or direct_runtime),
+            "catalog_requests": catalog_requests,
+            "windows_owned_process_cleanup": "verified Job empty" if os.name == "nt" else "not applicable",
             "actual_native_read_tool_roundtrips": tool_roundtrips,
             "actual_yanshi_admission": True,
             "model_and_github": "isolated loopback/CLI fixtures only",
@@ -350,6 +420,8 @@ def main():
             "editor_sha256": hashlib.sha256(args.godot.read_bytes()).hexdigest(),
             "fixture_events_imported": False,
         }
+        if args.runtime_source or direct_runtime:
+            report["cases"].insert(0, "missing runtime starts an independent AI Agent and resumes the original request")
         args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report))
 
