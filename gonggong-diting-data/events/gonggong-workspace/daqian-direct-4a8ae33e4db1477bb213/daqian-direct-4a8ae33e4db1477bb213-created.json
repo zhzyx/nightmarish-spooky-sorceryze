@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "event_id": "daqian-direct-4a8ae33e4db1477bb213-created",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "daqian-direct-4a8ae33e4db1477bb213",
+  "kind": "request",
+  "occurred_at": "2026-11-06T15:06:11Z",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/195",
+  "agent": {
+    "id": "godot-daqian",
+    "version": "1",
+    "origin": "external-authorized-host",
+    "definition_sha256": "844003605562b5779bc99a7e8fb606c53c33600e770176ab6adb18dcbb956458"
+  },
+  "payload": {
+    "event": "request.created",
+    "draft_id": "draft_4a8ae33e4db1477bb213",
+    "actor_id": "350401007",
+    "document": "design-docs/daqian-direct-4a8ae33e4db1477bb213.md",
+    "document_sha256": "d9ca12438f746cc387bb77717bd1b11dc30c8364c98c5a28a3c9a836d4b042ea",
+    "path_base": "repository_root",
+    "status": "planned",
+    "revision": "2026-11-06T15:06:11Z",
+    "execution": "not_dispatched"
+  },
+  "evidence_refs": [],
+  "sha256": "cafa09eff6a95132124df90045a1bfa11657545aa763473923947d5872249fdc"
+}
