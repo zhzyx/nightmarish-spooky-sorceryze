@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "issue": 1086,
+  "recorded_at": "2026-11-14T03:50:22.832396+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "input_blobs": {
+    "ai_core/WorkflowRuntime.h": "73458c94e42523059a7bdde70a9f337b23e5520a",
+    "ai_core/WorkflowRuntime.cpp": "d6215e4d2d9c8aae152fdf261a9411b11da85fe5",
+    "ai_core/README.md": "a88bcdbbdd2680e86a2730a1656add13ec4b0b91",
+    "editor/AIWorkflowRuntime.h": "91f6569046a99ef6ee07ca8427c8439243964f9f",
+    "editor/AIWorkflowRuntime.cpp": "a92f68c04202e4377dcfab443094b0b039fbc211",
+    "tests/ai_core/WorkflowRuntimeTest.cc": "2d83d2867f1e083fb150f5ca485fd6a4f9bc4795",
+    "tests/editor/TestAIWorkflowRuntime.cpp": "16b356736f51231ba991d69de1eded631fe95fc1",
+    "editor/SCsub": "88f17932c4e9413e878cae5ef34a7e6906ec8c43",
+    "editor/register_editor_types.cpp": "30fb1829ba91f985ed38f23b6bf1bc8ce75de9d7"
+  },
+  "checks": {
+    "standalone_cpp17": {
+      "command": "clang++ -std=c++17 -fno-exceptions -fno-rtti -Wall -Wextra -Werror -pthread -I. ai_core/WorkflowRuntime.cpp tests/ai_core/WorkflowRuntimeTest.cc -o TASK_OUTPUT/WorkflowRuntimeTest; TASK_OUTPUT/WorkflowRuntimeTest",
+      "observed": "PASS: identity, idempotency, isolation, state transitions, cancellation, late events, deduplication, frozen snapshots, recovery boundary, 12-thread linearization",
+      "passed": true
+    },
+    "native_invalidation": {
+      "command": "scons platform=macos target=editor arch=arm64 dev_build=yes tests=yes debug_symbols=no vulkan=no accesskit=no -j8; python3 tests/editor/run_ai_workflow_controllers.py --godot bin/godot.macos.editor.dev.arm64 --out TASK_OUTPUT/native-contracts",
+      "observed": "Changing public model metadata to support image_model caused SCons to compile ai_core/WorkflowRuntime.cpp and TestAIWorkflowRuntime.cpp, rebuild editor archive and relink. Prior native binary rejected the auxiliary model as private_metadata; rebuilt native editor accepted it and the Controller started. Real editor-plugin fixtures passed 26 Tianshu and 8 Maliang assertions with native_runtime=true. This validates macOS SCons dependency invalidation; Windows artifact cache is not claimed.",
+      "passed": true,
+      "before_executable": "aa24a0ae492cc2af1967b9def3aca0d7dfa8110e5b3f0d383177c56ce902b759",
+      "after_executable": "a5be4d64197ecefb4ae665b192b7628fff390a85d6f58956cb639d7f998cdc10"
+    }
+  },
+  "not_executed": [
+    "Windows/MSVC exact candidate",
+    "Final AIChat background owner integration and whole 1086 acceptance",
+    "Provider/production calls"
+  ],
+  "cleanup": {
+    "retained": [
+      "Source-bound native and standalone validation logs; private review binary; active integration worktree"
+    ],
+    "reason": "User requested wrap-up without further expansion. Incomplete integration worktree and source-bound evidence retained for continuation."
+  },
+  "slice_validation": {
+    "base": "8f3eaac66e67537fad415cf9db0edfdcba912714",
+    "scope": "Shared runtime, Tianshu and Maliang only; AIChat changes excluded",
+    "native_core": {
+      "exit_code": 0,
+      "binary_sha256": "ba792ea163d1ef57ecffea7238c53ad00cba939d46cdf145e24dba68b84052b0",
+      "passed": true
+    },
+    "controllers": [
+      {
+        "workflow": "tianshu",
+        "passed": true,
+        "exit_code": 0,
+        "result": [
+          {
+            "checks": 27,
+            "failures": [],
+            "native_runtime": true
+          }
+        ],
+        "binary_sha256": "ba792ea163d1ef57ecffea7238c53ad00cba939d46cdf145e24dba68b84052b0",
+        "source_sha256": "5f3b9eb32d8f24acd4fdbc0892ab10488e7160eebfa7baebf901dc266a47ec04",
+        "controller_sha256": "cd9cdf6eb51edcc5b5e6b2da6ed55f26b54ff0ef95c4cd69867f4edd6426b622"
+      },
+      {
+        "workflow": "maliang",
+        "passed": true,
+        "exit_code": 0,
+        "result": [
+          {
+            "checks": 8,
+            "failures": [],
+            "native_runtime": true
+          }
+        ],
+        "binary_sha256": "ba792ea163d1ef57ecffea7238c53ad00cba939d46cdf145e24dba68b84052b0",
+        "source_sha256": "455b37a9dfffe3d17fa8d00cf3cac0548bca3f8bd67652444d0d8bb30298105d",
+        "controller_sha256": "c87f8e8090f9b6b1fc65ff4b81b57f84a0e61969c735eaa51438fd5ceee85898"
+      }
+    ]
+  }
+}

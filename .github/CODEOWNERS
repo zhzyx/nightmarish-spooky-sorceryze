@@ -558,3 +558,6 @@
 /modules/gameplay/doc_classes/                  @kaiyunxue @godotengine/documentation
 /modules/gameplay/tests/                        @kaiyunxue @godotengine/tests
 /deploy/ @zhzyx
+
+# Shared AI runtime maintained by this fork.
+/ai_core/ @zhzyx @godotengine/buildsystem

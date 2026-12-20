@@ -8,7 +8,7 @@ class Workspace extends "res://editor/docks/daqian/workspace.gd":
 	func _queue_save() -> void: pass
 	func _exit_tree() -> void: pass
 
-class ReboundWorkspace extends Workspace:
+class ReboundController extends "res://editor/docks/daqian/workflow_controller.gd":
 	signal continue_read
 	func _legacy_failed_owner(_folder: String, _item: Dictionary, _request: String) -> String:
 		await continue_read
@@ -93,16 +93,21 @@ func run() -> void:
 		DirAccess.remove_absolute(directory.path_join(name))
 	DirAccess.remove_absolute(directory)
 	if Engine.is_editor_hint():
-		var switched := ReboundWorkspace.new()
+		var switched := Workspace.new()
+		var controller := ReboundController.new()
+		switched.controller = controller
 		var chat := Chat.new()
 		switched.chat = chat
 		switched.fresh_progress = true
 		switched.actor = {"user_id":"8","repo":"fixture/repo"}
+		switched._workflow_controller().attach_chat(chat)
 		switched._restore_execution_failure(item)
 		switched.actor = {"user_id":"9","repo":"fixture/repo"}
-		switched.continue_read.emit()
+		switched._workflow_controller()
+		controller.continue_read.emit()
 		check(not chat.looked_up and not switched.saved.has("execution_errors"), "Async legacy read crossed an account switch")
 		switched.free()
+		controller.free()
 		chat.free()
 	w.free()
 	for id in Node.get_orphan_node_ids():

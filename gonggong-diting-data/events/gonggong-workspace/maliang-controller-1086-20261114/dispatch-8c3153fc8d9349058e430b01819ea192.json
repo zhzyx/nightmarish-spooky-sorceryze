@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event_id": "dispatch-8c3153fc8d9349058e430b01819ea192",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "maliang-controller-1086-20261114",
+  "kind": "handoff",
+  "occurred_at": "2026-11-14T03:45:15.042839+00:00",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/1212",
+  "agent": {
+    "id": "codex-current-operator-host",
+    "version": "0.1.0",
+    "definition_sha256": "3d92aa9c26b6194c4a91c177e356929d5c2670012714750f13fd495ad41104e6",
+    "origin": "external-authorized-host"
+  },
+  "payload": {
+    "record": {
+      "ticket": "github:zhzyx/nightmarish-spooky-sorceryze#1212",
+      "reservation_key": "0ed42f944bfd10c68220ee80c3d3111a41c59a5c8aa239c9d7ad630118788525",
+      "state": "running",
+      "stage": null,
+      "record_sha256": "2b8ed4eeca96dd14159f60bf453a2f15c06f266065650a70ad9db190ac58049a",
+      "source_revision": "9d8995a96af2ec64b93474f4d7b2bc6c9419357509be88e379f449edc4b6fae8",
+      "planned_model": "GPT-6",
+      "requested_model": null,
+      "worker_id": "/root/sinan_758f1517112d4020",
+      "receipt_reference": "agent:/root/sinan_758f1517112d4020",
+      "setup_pending": false,
+      "observed_model": null
+    },
+    "usage": null,
+    "usage_unknown_reason": "native tool usage not exposed"
+  },
+  "evidence_refs": [],
+  "sha256": "d35d44c17cc11ec19c8105bc29249ee287b4cec99788e2c1845d5c8afb8c6cea"
+}

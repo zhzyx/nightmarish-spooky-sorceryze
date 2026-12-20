@@ -25,6 +25,12 @@ repos:
       - id: clang-format
         files: \.(c|h|cpp|hpp|cc|hh|cxx|hxx|m|mm|inc|java)$
         types_or: [text]
+        exclude: ^(ai_core/WorkflowRuntime\.(cpp|h)|editor/AIWorkflowRuntime\.(cpp|h)|tests/ai_core/WorkflowRuntimeTest\.cc|tests/editor/TestAIWorkflowRuntime\.cpp)$
+      - id: clang-format
+        name: clang-format-ai-runtime
+        files: ^(ai_core/WorkflowRuntime\.(cpp|h)|editor/AIWorkflowRuntime\.(cpp|h)|tests/ai_core/WorkflowRuntimeTest\.cc|tests/editor/TestAIWorkflowRuntime\.cpp)$
+        types_or: [text]
+        args: ["-style={BasedOnStyle: InheritParentConfig, BreakBeforeBraces: Allman, AllowShortFunctionsOnASingleLine: None, AllowShortLambdasOnASingleLine: None, Standard: c++17}"]
       - id: clang-format
         name: clang-format-glsl
         files: \.glsl$
