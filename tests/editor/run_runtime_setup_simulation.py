@@ -334,7 +334,7 @@ def main():
             report["tool_versions"] = versions
             for name, script, original, old in [
                 ("baseline", baseline, True, True),
-                ("candidate-replacement", ROOT / "tools/configure_gonggong_runtime.ps1", True, False),
+                ("candidate-replacement-中文", ROOT / "tools/configure_gonggong_runtime.ps1", True, False),
                 ("candidate-fresh", ROOT / "tools/configure_gonggong_runtime.ps1", False, False),
             ]:
                 case = interrupted_case(folder / name, shell, script, package, original=original, baseline=old)

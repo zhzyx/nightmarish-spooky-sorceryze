@@ -45,3 +45,10 @@
 本轮继续按用户收敛后的mac/Windows模拟范围记录：15项点火器测试覆盖project-local/user-level两种选择、无后缀/.exe路径、状态重载、幂等恢复、篡改拒绝和rollback；当前配置读取器9项通过。当前编辑器停止/取消后的第二进程还验证原消息、两条补充的内容顺序、snapshot及后端/端点/模型保留，API key不持久化。
 
 原Windows真实PowerShell部署/失败回退/doctor后恢复原需求的旧证据保留其原二进制和脚本映射（`data-collection/ai-chat-debug-20261104/verification.json`及`issue47-modal-20261105.json`）；本轮没有PowerShell执行入口，未新验真实中断过程、完整包安装/卸载与doctor跨重启的组合。环境选择/绑定模拟不等于包安装。#91保持开放，只挂起这些尚缺的组合验收，不回到Linux或x86_64/Clang14门槛。`data-collection/before300-20261109-followup/validation.json`（路径以仓库根为基准）保留实际与模拟边界。
+
+
+## 2026-11-10 Windows首轮复验与兼容修正
+
+PR643的真实Windows PowerShell5.1回执已确认旧main脚本中断后拒绝回退，baseline原字节SHA保持4fd2e45c…bf206d。候选随后在File.Replace第三参数失败：PowerShell5.1把$null绑定为空字符串。新候选仅将其改为[NullString]::Value，保留原子替换；按静态检查移除纯ASCII脚本的BOM。两行增量已由原独立审查者核查，新Windows正向结果仍待精确候选CI，不提前关闭91。首次失败和工具版本见data-collection/before300-20261109-delivery/runtime91-first-windows-failure.json。
+
+自有回执与包清单按UTF8显式读回，候选替换场景复用原断言覆盖中文工作区；不额外宣称旧编码问题已单独复现。最终增量静态审查无问题，仍以新精确Windows运行回执验收。

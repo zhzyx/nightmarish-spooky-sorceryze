@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$Workspace,
     [Parameter(Mandatory=$true)][string]$Out,
@@ -33,7 +33,7 @@ function Write-Json([string]$Path, $Value) {
         $stream = [IO.File]::Open($temporary, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
         try { $stream.Write($bytes, 0, $bytes.Length); $stream.Flush($true) }
         finally { $stream.Dispose() }
-        if (Test-Path -LiteralPath $Path) { [IO.File]::Replace($temporary, $Path, $null) }
+        if (Test-Path -LiteralPath $Path) { [IO.File]::Replace($temporary, $Path, [NullString]::Value) }
         else { [IO.File]::Move($temporary, $Path) }
     } finally {
         if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
@@ -87,7 +87,7 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $root 'CURRENT_FRAMEWORK.json'))) { throw 'Select the GongGong workspace containing CURRENT_FRAMEWORK.json' }
     if ($Rollback) {
         $file = Assert-Within $Rollback (Join-Path $runtime '.gonggong-setup')
-        $prior = Get-Content -LiteralPath $file -Raw | ConvertFrom-Json
+        $prior = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($prior.workspace -ne $root -or $prior.state -notin @('configured','deploying')) { throw 'No matching active deployment to roll back' }
         if (@($prior.changed).Count) { Restore @($prior.changed) (Split-Path -Parent $file) }
         $prior.state = 'rolled_back'; Write-Json $file $prior
@@ -112,7 +112,7 @@ try {
         if (-not $SourceRuntime) { throw ('Missing ' + $name + ': choose the project/runtime directory from an extracted complete GongGong Windows package') }
         $source = [IO.Path]::GetFullPath($SourceRuntime)
         if ($source.TrimEnd('\','/') -eq ([IO.Path]::GetFullPath($runtime)).TrimEnd('\','/')) { throw 'The selected runtime is incomplete; choose another complete package' }
-        $manifest = Get-Content -LiteralPath (Join-Path $source 'installed.local.json') -Raw | ConvertFrom-Json
+        $manifest = Get-Content -LiteralPath (Join-Path $source 'installed.local.json') -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($manifest.schema_version -ne 1 -or $manifest.path_base -ne 'runtime_directory') { throw 'Unsupported source runtime manifest' }
         $records = @($manifest.files | Where-Object { $_.path.StartsWith($name + '/') })
         if (-not @($records | Where-Object { $_.path -eq $entries[$name] }).Count) { throw ('Source package lacks ' + $name) }
