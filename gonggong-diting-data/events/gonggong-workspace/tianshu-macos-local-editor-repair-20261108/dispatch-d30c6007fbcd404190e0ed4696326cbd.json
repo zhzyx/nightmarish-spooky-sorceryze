@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event_id": "dispatch-d30c6007fbcd404190e0ed4696326cbd",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "tianshu-macos-local-editor-repair-20261108",
+  "kind": "step",
+  "occurred_at": "2026-11-07T18:07:12.716510+00:00",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/493",
+  "agent": {
+    "id": "codex-current-operator-host",
+    "version": "0.1.0",
+    "definition_sha256": "2249bcd744a989a787dae01bbafc6d65b0eec3ee45176dcc379ab7080a1510ee",
+    "origin": "external-authorized-host"
+  },
+  "payload": {
+    "record": {
+      "ticket": "github:zhzyx/nightmarish-spooky-sorceryze#493",
+      "reservation_key": "377e13c3a5fa2ab0c263f3f10c5978427d6642d6297a4260815756206e52daee",
+      "state": "terminal_verified",
+      "stage": null,
+      "record_sha256": "50b4a8cb18ca96ce46645bec6327272079af38d89cd7422a9cb0c72f6f607609",
+      "source_revision": "9c3a595d97ae76d15b4dd3b9026febc6a2b53de5422e36012c3ada20497cbf62",
+      "planned_model": "GPT-6",
+      "requested_model": null,
+      "worker_id": "/root/sinan_4814d54db4e540c1",
+      "receipt_reference": "agent:/root/sinan_4814d54db4e540c1",
+      "setup_pending": false,
+      "observed_model": null
+    },
+    "usage": null,
+    "usage_unknown_reason": "native tool usage not exposed"
+  },
+  "evidence_refs": [],
+  "sha256": "d7a12e8b630c4df1b4adde5ea5bdc67bd38025be19ff3c932fb13cf4bc3358fd"
+}
