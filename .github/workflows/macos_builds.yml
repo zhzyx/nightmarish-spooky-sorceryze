@@ -108,7 +108,7 @@ jobs:
         if: inputs.maliang_save_ui
         run: |
           command -v xcodegen || brew install xcodegen
-          python3 tests/editor/macos_save_panel/run.py --godot ./bin/godot.macos.editor.arm64 --output "$RUNNER_TEMP/maliang-save-ui"
+          python3 tests/editor/run_macos_save_panel.py --godot ./bin/godot.macos.editor.arm64 --output "$RUNNER_TEMP/maliang-save-ui"
 
       - name: Upload Maliang native Save panel evidence
         if: always() && inputs.maliang_save_ui

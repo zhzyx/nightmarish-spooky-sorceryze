@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent / "macos_save_panel"
 REPO = HERE.parents[2]
 FIXTURES = REPO / "samples/ainative-workbench/fixtures"
 
@@ -32,8 +32,17 @@ def prepare(root, binary):
     (contents / "MacOS").mkdir()
     exe = contents / "MacOS/Godot"
     shutil.copy2(binary, exe)
-    for name in ("tianshu-board.json", "tianshu-ui.json"):
-        shutil.copyfile(binary.with_name(name), contents / "Resources" / name)
+    for package in ("board", "ui"):
+        subprocess.run(
+            [
+                sys.executable,
+                REPO / "tools" / f"package_tianshu_{package}.py",
+                "--output",
+                contents / "Resources" / f"tianshu-{package}.json",
+            ],
+            cwd=REPO,
+            check=True,
+        )
     subprocess.run(["codesign", "--force", "--sign", "-", str(app)], check=True)
     (root / "_sc_").touch()
     (root / "exports").mkdir()
@@ -60,7 +69,12 @@ def prepare(root, binary):
     with (root / "import.log").open("w") as log:
         subprocess.run(
             [exe, "--headless", "--editor", "--path", project, "--import"],
-            env=environment, cwd=root, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=120,
+            env=environment,
+            cwd=root,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=120,
         )
     shutil.copyfile(HERE / "probe.gd", project / "probe.gd")
     for name in ("project.yml", "SavePanelTests.swift"):
@@ -81,7 +95,9 @@ def verify(root):
         if [Path(path).resolve() for path in item["file_selected"]] != [target] or item["canceled"] != 0:
             raise ValueError(f"Unexpected destination or cancellation: {item}")
         source = Path(item["source"])
-        if source.resolve() == target or not (target.read_bytes() == source.read_bytes() == (FIXTURES / fixture).read_bytes()):
+        if source.resolve() == target or not (
+            target.read_bytes() == source.read_bytes() == (FIXTURES / fixture).read_bytes()
+        ):
             raise ValueError(f"Export differs from the preview or fixture: {name}")
         files[name] = {"bytes": target.stat().st_size, "sha256": digest(target)}
     if observations[-1]["canceled"] != 1 or observations[-1]["file_selected"]:
@@ -110,11 +126,24 @@ def main():
             subprocess.run(["xcodegen", "generate"], cwd=root, check=True)
             subprocess.run(
                 [
-                    "xcodebuild", "test", "-project", "SavePanel.xcodeproj", "-scheme", "SavePanel",
-                    "-destination", "platform=macOS,arch=arm64", "-derivedDataPath", root / "build",
-                    "-parallel-testing-enabled", "NO", "-resultBundlePath", out / "SavePanel.xcresult",
+                    "xcodebuild",
+                    "test",
+                    "-project",
+                    "SavePanel.xcodeproj",
+                    "-scheme",
+                    "SavePanel",
+                    "-destination",
+                    "platform=macOS,arch=arm64",
+                    "-derivedDataPath",
+                    root / "build",
+                    "-parallel-testing-enabled",
+                    "NO",
+                    "-resultBundlePath",
+                    out / "SavePanel.xcresult",
                 ],
-                cwd=root, timeout=600, check=True,
+                cwd=root,
+                timeout=600,
+                check=True,
             )
             report["exports"] = verify(root)
             report["passed"] = True
