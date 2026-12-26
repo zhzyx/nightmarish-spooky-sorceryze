@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "event_id": "github-0aeb7ef156af1142981867904311a8cb1a4f328598ca9cb5cd54d2ffae98145c",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "kuafu-diting-audit-20261125",
+  "kind": "step",
+  "occurred_at": "2026-11-24T17:03:38.319505+00:00",
+  "source_ref": "github:zhzyx/nightmarish-spooky-sorceryze:issue:2225:event:37154579073",
+  "agent": {
+    "id": "codex-root",
+    "version": "not-reported-by-host",
+    "definition_sha256": "d5957dfbb4508722253fd13d198f5edf11d0f32f1be804b2ba7fe2ac85a02683",
+    "origin": "explicit-github-issue-event-intake"
+  },
+  "payload": {
+    "remote_identity": {
+      "repository": "zhzyx/nightmarish-spooky-sorceryze",
+      "issue": 2225,
+      "event_id": 37154579073
+    },
+    "binding": {
+      "host_id": "codex-root",
+      "tenant_id": "gonggong-workspace",
+      "request_id": "kuafu-diting-audit-20261125",
+      "definition_sha256": "d5957dfbb4508722253fd13d198f5edf11d0f32f1be804b2ba7fe2ac85a02683"
+    },
+    "mapping": {
+      "lifecycle": "open",
+      "category": "type:maintenance",
+      "status": "status:in-progress",
+      "assignees": [],
+      "host_git_account": "Sail-Li",
+      "host_account_source": "issue_body_claim_unverified",
+      "dependencies": [],
+      "dependency_coverage": "explicit_markers_only",
+      "decision_required": false,
+      "coordination": "associate_only_no_dispatch",
+      "parent_auto_close": false,
+      "processed_workspace": "gonggong",
+      "other_workspace_processed": false
+    },
+    "remote_event": {
+      "id": 37154579073,
+      "node_id": "LE_lADOVegMdc8AAAABiJhrzs8AAAAIppXigQ",
+      "event": "labeled",
+      "created_at": "2026-11-24T16:36:06Z"
+    },
+    "remote_event_actor_login": "Sail-Li",
+    "revision_marker": {
+      "key": "0aeb7ef156af1142981867904311a8cb1a4f328598ca9cb5cd54d2ffae98145c",
+      "issue_updated_at": "2026-11-24T17:00:23Z",
+      "issue_body_sha256": "d57032414b07222c8c774952b740e99de1e0f15cae7984256e263e58fa8d353d",
+      "recognition": "observed_event_and_current_issue_snapshot; no_atomic_remote_update_claim"
+    },
+    "issue_updated_at": "2026-11-24T17:00:23Z",
+    "issue_body_sha256": "d57032414b07222c8c774952b740e99de1e0f15cae7984256e263e58fa8d353d",
+    "observed_at": "2026-11-24T17:03:38.319505+00:00",
+    "snapshot_scope": "Issue state at explicit read time, not reconstructed historical state",
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_reason": "Not measured",
+    "sinan_source_registered": false,
+    "diting_consumption_confirmed": false,
+    "host_authority_authenticated": false
+  },
+  "evidence_refs": [],
+  "sha256": "642f2a0d22d7a8554ca81ba903558ab23cf46ffb952b179f17089ecd65b70476"
+}

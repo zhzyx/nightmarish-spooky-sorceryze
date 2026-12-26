@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "codex-root",
+    "version": "not-reported-by-host",
+    "definition_sha256": "d5957dfbb4508722253fd13d198f5edf11d0f32f1be804b2ba7fe2ac85a02683",
+    "origin": "explicit-github-issue-event-intake"
+  },
+  "request_id": "kuafu-diting-audit-20261125",
+  "tenant_id": "gonggong-workspace",
+  "kind": "request",
+  "occurred_at": "2026-11-24T16:36:03Z",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2225",
+  "event_id": "request-2225-kuafu-diting-audit",
+  "evidence_refs": [
+    "github-0aeb7ef156af1142981867904311a8cb1a4f328598ca9cb5cd54d2ffae98145c"
+  ],
+  "payload": {
+    "title": "核查夸父历史日志并优化谛听分析读取",
+    "issue_number": 2225
+  },
+  "sha256": "4a790edf9bbe277bcfa6e939da0492425047e8a010fe9de34d52b8f75e9ea153"
+}

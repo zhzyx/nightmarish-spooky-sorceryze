@@ -1,0 +1,17 @@
+{
+  "request_id": "kuafu-diting-audit-20261125",
+  "issue_url": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2225",
+  "baseline": "1c7c0e27f10c665f6dc882ec34e1b4a00a964bab",
+  "tenant": "gonggong-workspace",
+  "snapshot_sha256": "107f5e0f0c9712910556c01b63821d0f2ad3e175336fdac881f1a03ada152ea7",
+  "events": 10612,
+  "current_events": 8626,
+  "kuafu_events_including_superseded": 990,
+  "unique_incidents": 844,
+  "matched_local_detections": 388,
+  "matched_local_original_operation_reverifications": 21,
+  "coverage": "unknown",
+  "full_output_bytes": 15814540,
+  "summary_output_bytes": 63120,
+  "summary_matches_all_non_record_fields": true
+}
