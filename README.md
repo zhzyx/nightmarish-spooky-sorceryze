@@ -125,6 +125,8 @@ python tools/verify_workspace.py --require-committed
 python customizations/platforms/data-collection/git-files/storage/diting_files.py analyze --repo . --tenant gonggong-workspace
 ```
 
+第二条输出每一条事件的正文。只需数量、快照摘要和覆盖状态时，使用[谛听来源更正与摘要读取](data-collection/diting-source-correction-2225.md)，避免输出整库正文。
+
 更新分发登记时，将变动路径逐项对应到已复核的框架提交和包清单，单独审查登记差异。实际执行由当前宿主核实操作者、工单授权和工作者回执。协作与交付入口见 [AGENTS.md](AGENTS.md)。
 
 谛听事件须记录实际 Agent 快照、来源和时间，未知用量保留为 null。远端交付结果按目标分支回读。

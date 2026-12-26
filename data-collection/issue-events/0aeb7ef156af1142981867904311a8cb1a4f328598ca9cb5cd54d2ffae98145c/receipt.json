@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "remote_identity": {
+    "repository": "zhzyx/nightmarish-spooky-sorceryze",
+    "issue": 2225,
+    "event_id": 37154579073
+  },
+  "envelope_sha256": "2443212569ccb755fd8607afb851b3f58ee4f93b9bfca2233ccb5a6d43f24791",
+  "state": "recorded_file",
+  "diting_event_id": "github-0aeb7ef156af1142981867904311a8cb1a4f328598ca9cb5cd54d2ffae98145c",
+  "git_committed": false,
+  "diting_consumption_confirmed": false,
+  "coordination": "associate_only_no_dispatch"
+}

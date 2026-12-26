@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event_id": "kuafu-39a311c42c0b478efc3c662c91386994c655ea05",
+  "tenant_id": "gonggong-workspace",
+  "request_id": "kuafu-diting-audit-20261125",
+  "kind": "quality_issue",
+  "source_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2225",
+  "agent": {
+    "id": "kuafu",
+    "origin": "authenticated_host_role",
+    "version": "0.5.1",
+    "definition_sha256": "56c55d54d40923f673ce84d2f02f53c43aa7d06605b1f5a3612cde690b2349cb"
+  },
+  "evidence_refs": [],
+  "payload": {
+    "incident": "4f9a22b711afabc99c1778e8e74c04204b068463cedb196e289f447bcbfcd585",
+    "source_issue": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2225",
+    "bug": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2227",
+    "action": "validation",
+    "detection_head": "1c7c0e27f10c665f6dc882ec34e1b4a00a964bab",
+    "context_sha256": "10d700d74ff9560d932373c3be7c694feaf299c8a9d449ef60f2ea18f1b622ab",
+    "operator": "Sail-Li",
+    "worker": "codex-root",
+    "authority_ref": "https://github.com/zhzyx/nightmarish-spooky-sorceryze/issues/2225",
+    "evidence": "issue_gate.py:204 check_collection",
+    "diagnosis": "既有采集说明与来源索引属于只追加证据，门禁正确拒绝原位改写。",
+    "next_action": "采用新更正文件并在根说明链接，本候选重新运行正式门禁。",
+    "original_operation_reverified": false,
+    "first_failure_at": "2026-11-24T16:59:49.079747+00:00",
+    "attempted": null,
+    "repair_owner": null,
+    "continuable": null
+  },
+  "occurred_at": "2026-11-24T17:06:38.481309+00:00",
+  "sha256": "284b8d879039036b6e99de493eb3177de8050307d448c7380893e93954d72fbd"
+}
