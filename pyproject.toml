@@ -86,6 +86,8 @@ skip = [
 	# Preserve exact #1414 learning and review records with their checksums.
 	"data-collection/duobao-native-workspace-delivery-review-1414.json",
 	"gonggong-diting-data/events/gonggong-workspace/learning-native-storage-resource-boundary/learn-610996a7d6b4721252da94e26ce31edd5e72312911ad9aab5e8e9fc815bfb7fe.json",
+	# Preserve the exact old identifier in the immutable #951 preflight evidence.
+	"data-collection/editor-continuation-preflight-951.json",
 	".mailmap",
 	"*.desktop",
 	"*.gitignore",
