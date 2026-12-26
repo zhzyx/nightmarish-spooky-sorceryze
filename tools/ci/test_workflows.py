@@ -47,6 +47,9 @@ class WorkflowContractTests(unittest.TestCase):
             "Runtime deployment interruption and original request recovery",
             "Parent binding survives interrupted editor shutdown",
             "Original design reconfirmation and independent continuation",
+            "Independent review missing execution evidence contract",
+            "Persistent preparation and original dependent job recovery",
+            "Upload parent recovery reports",
         ):
             block = text.split(f"- name: {name}", 1)[1].split("\n      - name:", 1)[0]
             self.assertIn("inputs.validation_profile == 'editor'", block, name)
